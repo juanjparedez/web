@@ -5,7 +5,7 @@ import { laserColor } from '@/lib/spectrum/color';
 import { sci, sig } from '@/lib/spectrum/format';
 import { bouncesPerMetre, FIBERS, modalDispersionNsPerKm, traceFiber } from '@/lib/spectrum/fiber/trace';
 import { createFiberRenderer } from '@/lib/spectrum/fiber/render';
-import { useRenderer } from './useRenderer';
+import { useCanvasResize, useRenderer } from './useRenderer';
 import styles from './spectrum.module.css';
 
 const LASERS: readonly [number, string][] = [[650, 'Rojo 650 nm'], [532, 'Verde 532 nm']];
@@ -24,11 +24,11 @@ export function FiberLab() {
   const color = useMemo(() => laserColor(laser), [laser]);
   const { canvasRef, rendererRef, mode } = useRenderer(createFiberRenderer);
   useEffect(() => {
-    const draw = () => rendererRef.current?.render({ core: fiber.core, cladding: fiber.cladding, acceptanceDeg: result.acceptanceDeg, color, segments: result.segments });
-    draw();
-    window.addEventListener('resize', draw);
-    return () => window.removeEventListener('resize', draw);
+    rendererRef.current?.render({ core: fiber.core, cladding: fiber.cladding, acceptanceDeg: result.acceptanceDeg, color, segments: result.segments });
   }, [fiber, result, color, mode, rendererRef]);
+  useCanvasResize(canvasRef, () => {
+    rendererRef.current?.render({ core: fiber.core, cladding: fiber.cladding, acceptanceDeg: result.acceptanceDeg, color, segments: result.segments });
+  });
 
   return (
     <div className={styles.wave} data-testid="fiber-lab" data-renderer={mode} data-guided={result.guided}>

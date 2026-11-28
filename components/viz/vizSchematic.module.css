@@ -1,0 +1,85 @@
+.frame {
+  display: grid;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--surface-radius, 12px);
+  border: 1px solid var(--hios-border);
+  background: var(--hios-bg-secondary);
+  box-shadow: var(--panel-bevel, none);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.hint {
+  margin: 0;
+  font-size: 12px;
+  color: var(--hios-text-secondary);
+}
+
+.zoomGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.zoomBtn {
+  min-width: 30px;
+  min-height: 30px;
+  padding: 2px 8px;
+  border-radius: var(--control-radius-sm, 6px);
+  border: 1px solid var(--hios-border);
+  background: var(--hios-bg);
+  color: var(--hios-text);
+  font: 600 12px/1 var(--font-stack-mono);
+  cursor: pointer;
+  transition: border-color 0.14s ease, color 0.14s ease;
+}
+
+.zoomBtn:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.zoomBtn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.zoomBtn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.zoomValue {
+  min-width: 46px;
+  text-align: center;
+  font: 600 11px/1 var(--font-stack-mono);
+  color: var(--hios-text-muted);
+}
+
+.viewport {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border-radius: var(--control-radius, 10px);
+  background: var(--hios-bg);
+  border: 1px solid var(--hios-border);
+  padding: 10px;
+}
+
+.inner {
+  transform-origin: top center;
+  transition: transform 0.16s var(--studio-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inner {
+    transition: none;
+  }
+}

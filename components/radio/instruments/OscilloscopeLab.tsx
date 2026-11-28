@@ -11,6 +11,7 @@ import {
   type ScopeSignalId,
 } from '@/lib/radio/benchInstrumentsSim';
 import { InstrumentFigure } from './InstrumentFigure';
+import { OscilloscopeCanvas } from '@/components/viz/BenchDisplays';
 import styles from './multimeter.module.css';
 
 const SIGNALS: readonly { id: ScopeSignalId; badge: string; title: string }[] = [
@@ -153,7 +154,7 @@ export function OscilloscopeLab() {
                 aria-pressed={triggerLocked}
                 className={`${styles.placementBtn} ${triggerLocked ? styles.placementBtnActive : ''}`}
               >
-                {triggerLocked ? '⚡ Trigger Enganchado (50 %)' : '⚠ Trigger Fuera de Nivel'}
+                {triggerLocked ? 'Trigger Enganchado (50 %)' : 'Trigger Fuera de Nivel (FREE RUN)'}
               </button>
               <button
                 type="button"
@@ -161,7 +162,7 @@ export function OscilloscopeLab() {
                 aria-pressed={groundClip === 'hot-node'}
                 className={`${styles.placementBtn} ${groundClip === 'hot-node' ? styles.jackRedActive : ''}`}
               >
-                {groundClip === 'circuit-gnd' ? 'Masa BNC en 0 V Chasis' : '💥 Cocodrilo BNC en Nodo Vivo'}
+                {groundClip === 'circuit-gnd' ? 'Masa BNC en 0 V Chasis' : 'Cocodrilo BNC en Nodo Vivo'}
               </button>
             </div>
           </div>
@@ -173,16 +174,12 @@ export function OscilloscopeLab() {
               <span>CH1: {coupling.toUpperCase()} · {probeRatio.toUpperCase()}</span>
               <span>TRIG: {triggerLocked ? 'EDGE ↑ LOCKED' : 'FREE RUN'}</span>
             </div>
-            <svg viewBox="0 0 320 120" width="100%" height="125" role="img" aria-label="Retícula de osciloscopio">
-              <line x1="0" y1="60" x2="320" y2="60" stroke="var(--hios-border)" strokeDasharray="4 4" />
-              <line x1="160" y1="0" x2="160" y2="120" stroke="var(--hios-border)" strokeDasharray="4 4" />
-              <polyline
-                fill="none"
-                stroke="var(--accent-2-text)"
-                strokeWidth="2.5"
-                points={result.tracePoints}
-              />
-            </svg>
+            <OscilloscopeCanvas
+              tracePoints={result.tracePoints}
+              triggerLocked={triggerLocked}
+              status={result.status}
+              label="Retícula calibrada de osciloscopio"
+            />
             <div className={styles.lcdSub} data-testid="oscilloscope-vpp">
               Excursión en pantalla: <strong>{result.vppText}</strong> · {result.vrmsDmmText}
             </div>

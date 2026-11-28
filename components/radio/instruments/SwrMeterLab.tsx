@@ -8,6 +8,7 @@ import {
   type SwrTxMode,
 } from '@/lib/radio/benchInstrumentsSim';
 import { InstrumentFigure } from './InstrumentFigure';
+import { SwrBarMeter } from '@/components/viz/BenchDisplays';
 import styles from './multimeter.module.css';
 
 const TERMINATIONS: readonly { id: SwrTerminationId; badge: string; title: string }[] = [
@@ -122,6 +123,7 @@ export function SwrMeterLab() {
               Directa (FWD): <strong>{result.pFwdW.toFixed(2).replace('.', ',')} W</strong> · Reflejada (REF):{' '}
               <strong>{result.pRefW.toFixed(2).replace('.', ',')} W</strong>
             </div>
+            <SwrBarMeter pFwdW={result.pFwdW} pRefW={result.pRefW} maxPowerW={txPowerW} gamma={result.gamma} />
           </div>
 
           <dl className={styles.metricsList}>

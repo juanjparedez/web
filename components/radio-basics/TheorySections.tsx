@@ -2,8 +2,29 @@
 
 import { useTranslations } from 'next-intl';
 import { MathLine } from '@/components/common/MathLine';
+import { TeachLayers, type TeachLayersContent } from '@/components/learning/TeachLayers';
 import { OhmGraph } from './OhmGraph';
 import styles from './radioBasics.module.css';
+
+const OHM_LAYERS: TeachLayersContent = {
+  physics: {
+    title: 'Linealidad óhmica frente a componentes no lineales',
+    body: 'La ley de Ohm no es una ley universal de la naturaleza sino la relación lineal que cumplen los conductores metálicos cuando su temperatura permanece constante: duplicar el campo eléctrico duplica la corriente (pendiente fija G = 1/R). Los diodos, transistores y lámparas incandescentes no siguen una recta: en un transistor esa curva no lineal es justamente lo que permite mezclar frecuencias o detectar AM, pero si se sobreexcita un amplificador de RF aparecen armónicas y distorsión por intermodulación.',
+  },
+  engineering: {
+    title: 'Ley de Ohm generalizada en corriente alterna e impedancia compleja Z',
+    body: 'En corriente alterna a frecuencia f (pulsación ω = 2πf), las bobinas y los capacitores almacenan energía en campos magnéticos y eléctricos, adelantando o atrasando la corriente respecto de la tensión. La resistencia R pasa a ser la impedancia compleja Z = R + jX, donde la reactancia neta es X = ωL − 1/(ωC). Cuando ωL iguala a 1/(ωC), la parte imaginaria se cancela y el circuito resuena comportándose como una resistencia pura.',
+    equation: 'Z = R + j(ωL − 1/(ωC))   |   |Z| = √(R² + X²) [Ω]   |   φ = arctan(X / R)',
+  },
+  analogy: {
+    title: 'Una canilla lineal y un camino con pendiente',
+    items: [
+      'Con un caño de diámetro fijo, si duplicás la presión de agua a la entrada, sale exactamente el doble de litros por minuto: esa relación proporcional directa es un resistor óhmico.',
+      'Si el caño se deforma o tiene una válvula que solo abre a partir de cierta presión (como un diodo a 0,7 V), la curva deja de ser recta: ya es un dispositivo no lineal.',
+    ],
+    limit: 'En corriente alterna con bobinas y capacitores no alcanza con pensar en «estrechamiento»: la oposición depende de la frecuencia y desfasaje temporal entre tensión y corriente.',
+  },
+};
 
 function OhmWorkedExample() {
   const t = useTranslations('RadioBasics.ohm');
@@ -42,17 +63,7 @@ export function OhmSection({ showTitle = true }: { showTitle?: boolean }) {
         <OhmGraph />
         <figcaption>{t('graphText')}</figcaption>
       </figure>
-      <div className={styles.worked} data-testid="dual-approach-ohm">
-        <h3>Enfoque 1 · Linealidad óhmica vs. dispositivos no lineales de RF</h3>
-        <p>
-          Un resistor metálico a temperatura constante es un componente lineal: su pendiente I/V (conductancia G = 1/R) es fija y no deforma la forma de onda. En cambio, los diodos y transistores tienen curvas I–V no lineales: esa alinealidad es indispensable para mezclar señales (heterodinaje) y detectar envolventes, pero si sobreexcitás un amplificador de RF genera distorsión armónica e intermodulación (IMD).
-        </p>
-        <h3>Enfoque 2 · Ley de Ohm generalizada en AC/RF (Fasores e Impedancia compleja Z)</h3>
-        <p>
-          En corriente alterna de frecuencia f (pulsación ω = 2πf), bobinas y capacitores almacenan energía en campos magnéticos y eléctricos, introduciendo un desfasaje φ entre tensión y corriente. La resistencia R se generaliza a la impedancia compleja Z = R + jX, donde X = XL − XC = ωL − 1/(ωC):
-        </p>
-        <MathLine className={styles.formula}>Z = R + j(ωL − 1/(ωC))   |   |Z| = √(R² + X²) [Ω]   |   φ = arctan(X / R)</MathLine>
-      </div>
+      <TeachLayers content={OHM_LAYERS} testId="dual-approach-ohm" />
     </section>
   );
 }

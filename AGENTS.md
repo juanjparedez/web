@@ -10,6 +10,10 @@ HIOS (HI Open Systems) web platform - showcases open hardware projects with docu
 
 **Navigation & Information Architecture:** Follow `docs/ai-context/navigation-architecture.md` (4 unified pillars: Hardware, Herramientas, Laboratorio, Guías). Register new simulators in `config/lab-catalog.ts` and new guides/courses in `config/guides-catalog.ts` so `/laboratorio`, `/guias`, `/explore`, and `Cmd+K` stay in sync. Radio and measurement pages use the unified OpenHIOS single-column layout and top contextual ribbon rather than an isolated sidebar.
 
+**Visualization & Technical Writing:** Follow `docs/ai-context/viz-and-manual-standards.md` (`lib/viz/` + `components/viz/` for focus-aware zero-idle-cost canvases/WebGL/schematics, and `TeachLayers` 3-layer human-tone prose: Physics → Engineering → Analogies with explicit limits).
+
+**Testing Discipline:** Only add or run tests when genuinely necessary for the change; prioritize code quality, UX/UI, and fast verification (`npx tsc --noEmit`, `npm run lint`, `npm run build`) instead of expanding or repeatedly running large E2E suites.
+
 **Live site:** https://openhios.dev/
 
 ## Commands

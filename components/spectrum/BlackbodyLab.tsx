@@ -7,7 +7,7 @@ import { length, sci, sig } from '@/lib/spectrum/format';
 import { planck, planckFraction, radiantExitance, wienPeak } from '@/lib/spectrum/physics';
 import { createPlanck, PLOT_X, PLOT_Y, REFERENCES } from '@/lib/spectrum/planckScene';
 import { BlackbodyAxes } from './BlackbodyAxes';
-import { useRenderer } from './useRenderer';
+import { useCanvasResize, useRenderer } from './useRenderer';
 import styles from './spectrum.module.css';
 
 const PRESETS: readonly [number, string][] = [
@@ -26,11 +26,7 @@ export function BlackbodyLab() {
   const kelvin = 10 ** logT;
   const { canvasRef, rendererRef, mode } = useRenderer(createPlanck);
   useEffect(() => { rendererRef.current?.render(kelvin); }, [kelvin, mode, rendererRef]);
-  useEffect(() => {
-    const redraw = () => rendererRef.current?.render(10 ** logT);
-    window.addEventListener('resize', redraw);
-    return () => window.removeEventListener('resize', redraw);
-  }, [logT, rendererRef]);
+  useCanvasResize(canvasRef, () => rendererRef.current?.render(10 ** logT));
 
   const peak = wienPeak(kelvin);
   const visibleShare = planckFraction(kelvin, 380e-9, 750e-9);

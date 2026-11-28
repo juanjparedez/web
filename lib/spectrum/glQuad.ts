@@ -1,7 +1,9 @@
+import { createGlTracker, createUniformCache } from '../viz/glContext.ts';
+
 /**
- * Minimal full-screen fragment-shader renderer on WebGL 1 (GLSL ES 1.00 runs everywhere,
- * including old phones). Returns null when the browser has no WebGL so the caller can draw
- * its Canvas 2D fallback.
+ * Full-screen fragment-shader renderer on WebGL 1 (GLSL ES 1.00).
+ * Tracks and deletes all GPU objects on dispose, handles context loss cleanly,
+ * and avoids preserveDrawingBuffer overhead.
  */
 type UniformValue = number | readonly number[];
 
@@ -10,7 +12,6 @@ export interface Quad {
   uniform: (name: string, value: UniformValue) => void;
   lut: (name: string, unit: number, values: Uint8Array) => void;
   draw: () => void;
-  /** Syncs the drawing buffer to the CSS size; returns the pixel ratio used. */
   resize: () => number;
   dispose: () => void;
 }
@@ -28,22 +29,6 @@ function compile(gl: WebGLRenderingContext, type: number, source: string) {
   return shader;
 }
 
-function link(gl: WebGLRenderingContext, fragment: string) {
-  const program = gl.createProgram()!;
-  gl.attachShader(program, compile(gl, gl.VERTEX_SHADER, VERTEX));
-  gl.attachShader(program, compile(gl, gl.FRAGMENT_SHADER, `precision highp float;\nvarying vec2 vUv;\n${fragment}`));
-  gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program) ?? 'link');
-  gl.useProgram(program);
-  const buffer = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-  const loc = gl.getAttribLocation(program, 'p');
-  gl.enableVertexAttribArray(loc);
-  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  return program;
-}
-
 function setUniform(gl: WebGLRenderingContext, location: WebGLUniformLocation | null, value: UniformValue) {
   if (!location) return;
   if (typeof value === 'number') gl.uniform1f(location, value);
@@ -52,33 +37,56 @@ function setUniform(gl: WebGLRenderingContext, location: WebGLUniformLocation | 
   else gl.uniform4f(location, value[0], value[1], value[2], value[3]);
 }
 
-function uploadLut(gl: WebGLRenderingContext, unit: number, values: Uint8Array) {
-  const texture = gl.createTexture();
-  gl.activeTexture(gl.TEXTURE0 + unit);
-  gl.bindTexture(gl.TEXTURE_2D, texture);
-  gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, values.length, 1, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, values);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-}
-
 export function createQuad(canvas: HTMLCanvasElement, fragment: string): Quad | null {
-  const gl = canvas.getContext('webgl', { antialias: false, premultipliedAlpha: false, preserveDrawingBuffer: true });
+  const gl = canvas.getContext('webgl', { antialias: false, premultipliedAlpha: false, preserveDrawingBuffer: false });
   if (!gl) return null;
+  const tracker = createGlTracker(gl, canvas);
   let program: WebGLProgram;
-  try { program = link(gl, fragment); } catch (error) { console.warn('[spectrum] shader', error); return null; }
-  const locations = new Map<string, WebGLUniformLocation | null>();
-  const at = (name: string) => {
-    if (!locations.has(name)) locations.set(name, gl.getUniformLocation(program, name));
-    return locations.get(name) ?? null;
-  };
+  try {
+    program = tracker.program(gl.createProgram()!);
+    const vs = tracker.shader(compile(gl, gl.VERTEX_SHADER, VERTEX));
+    const fs = tracker.shader(compile(gl, gl.FRAGMENT_SHADER, `precision highp float;\nvarying vec2 vUv;\n${fragment}`));
+    gl.attachShader(program, vs);
+    gl.attachShader(program, fs);
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program) ?? 'link');
+    gl.useProgram(program);
+    const buffer = tracker.buffer(gl.createBuffer()!);
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(program, 'p');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  } catch (error) {
+    console.warn('[spectrum] shader', error);
+    tracker.dispose();
+    return null;
+  }
+
+  const at = createUniformCache(gl, program);
   return {
     canvas,
-    uniform: (name, value) => setUniform(gl, at(name), value),
-    lut: (name, unit, values) => { uploadLut(gl, unit, values); gl.uniform1i(at(name), unit); },
-    draw: () => { gl.viewport(0, 0, canvas.width, canvas.height); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); },
+    uniform: (name, value) => {
+      if (!gl.isContextLost()) setUniform(gl, at(name), value);
+    },
+    lut: (name, unit, values) => {
+      if (gl.isContextLost()) return;
+      const texture = tracker.texture(gl.createTexture()!);
+      gl.activeTexture(gl.TEXTURE0 + unit);
+      gl.bindTexture(gl.TEXTURE_2D, texture);
+      gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, values.length, 1, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, values);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.uniform1i(at(name), unit);
+    },
+    draw: () => {
+      if (gl.isContextLost()) return;
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    },
     resize: () => {
       const ratio = Math.min(window.devicePixelRatio || 1, 2);
       const w = Math.max(1, Math.round(canvas.clientWidth * ratio));
@@ -87,6 +95,6 @@ export function createQuad(canvas: HTMLCanvasElement, fragment: string): Quad | 
       if (canvas.height !== h) canvas.height = h;
       return ratio;
     },
-    dispose: () => { gl.getExtension('WEBGL_lose_context')?.loseContext(); },
+    dispose: tracker.dispose,
   };
 }

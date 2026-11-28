@@ -7,13 +7,13 @@ import { projectPoint } from './qpskSimulation.ts';
  */
 export function drawScopeGrid(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   ctx.clearRect(0, 0, w, h);
-  ctx.strokeStyle = 'rgba(0, 255, 170, 0.08)';
   ctx.lineWidth = 1;
 
   const cols = 12;
   const rows = 8;
   for (let i = 1; i < cols; i++) {
     const x = (w / cols) * i;
+    ctx.strokeStyle = i === cols / 2 ? 'rgba(165, 200, 235, 0.22)' : 'rgba(130, 170, 215, 0.1)';
     ctx.beginPath();
     ctx.moveTo(x, 0);
     ctx.lineTo(x, h);
@@ -21,6 +21,7 @@ export function drawScopeGrid(ctx: CanvasRenderingContext2D, w: number, h: numbe
   }
   for (let j = 1; j < rows; j++) {
     const y = (h / rows) * j;
+    ctx.strokeStyle = j === rows / 2 ? 'rgba(165, 200, 235, 0.22)' : 'rgba(130, 170, 215, 0.1)';
     ctx.beginPath();
     ctx.moveTo(0, y);
     ctx.lineTo(w, y);
@@ -127,24 +128,28 @@ function drawCarrierWave(
   cycles: number,
   timeOffset: number,
 ): void {
+  const trace = () => {
+    ctx.beginPath();
+    for (let x = 0; x < w; x++) {
+      const sIdx = Math.min(dibits.length - 1, Math.floor(x / symbolWidth));
+      const totalSym = x / symbolWidth;
+      const wt = 2 * Math.PI * cycles * totalSym - timeOffset;
+      const y = yCh3 - carrierSample(dibits[sIdx], wt) * ampCarrier;
+      if (x === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  };
+
   ctx.save();
+  // Fast two-pass phosphor glow (avoids slow canvas shadowBlur)
+  ctx.strokeStyle = 'rgba(56, 189, 248, 0.22)';
+  ctx.lineWidth = 6.5;
+  trace();
+
   ctx.strokeStyle = CHANNELS[2].color;
   ctx.lineWidth = 2.2;
-  ctx.shadowColor = CHANNELS[2].color;
-  ctx.shadowBlur = 8;
-  ctx.beginPath();
-
-  for (let x = 0; x < w; x++) {
-    const sIdx = Math.min(dibits.length - 1, Math.floor(x / symbolWidth));
-    const totalSym = x / symbolWidth;
-    const wt = 2 * Math.PI * cycles * totalSym - timeOffset;
-
-    const y = yCh3 - carrierSample(dibits[sIdx], wt) * ampCarrier;
-
-    if (x === 0) ctx.moveTo(x, y);
-    else ctx.lineTo(x, y);
-  }
-  ctx.stroke();
+  trace();
   ctx.restore();
 }
 
@@ -158,11 +163,13 @@ function drawPhaseJumpMarkers(
   for (let s = 1; s < dibits.length; s++) {
     if (dibits[s] !== dibits[s - 1]) {
       const x = s * symbolWidth;
-      ctx.fillStyle = '#ff4444';
-      ctx.shadowColor = '#ff4444';
-      ctx.shadowBlur = 6;
+      ctx.fillStyle = 'rgba(248, 113, 113, 0.28)';
       ctx.beginPath();
-      ctx.arc(x, yCh3, 4.5, 0, Math.PI * 2);
+      ctx.arc(x, yCh3, 8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#f87171';
+      ctx.beginPath();
+      ctx.arc(x, yCh3, 4, 0, Math.PI * 2);
       ctx.fill();
     }
   }

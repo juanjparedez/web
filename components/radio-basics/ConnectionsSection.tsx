@@ -2,8 +2,50 @@
 
 import { useLocale, useTranslations } from 'next-intl';
 import { MathLine } from '@/components/common/MathLine';
+import { TeachLayers, type TeachLayersContent } from '@/components/learning/TeachLayers';
 import { ConceptCircuit } from './ConceptCircuit';
 import styles from './radioBasics.module.css';
+
+const CONNECTION_LAYERS: Record<'series' | 'parallel', TeachLayersContent> = {
+  series: {
+    physics: {
+      title: 'Segunda ley de Kirchhoff y conservación de la energía en un lazo',
+      body: 'En un circuito cerrado sin bifurcaciones, cada coulomb de carga atraviesa todos los componentes en fila, por lo que la corriente es idéntica en cualquier punto del lazo. Por conservación de la energía, el potencial que entrega la fuente se reparte exactamente entre las caídas de tensión de cada elemento: al dar una vuelta completa a la malla, la suma algebraica de tensiones es cero.',
+    },
+    engineering: {
+      title: 'Caída de tensión en cables de 13,8 V y divisores resistivos',
+      body: 'Un equipo móvil de HF de 100 W toma alrededor de 20 A en picos de transmisión a 13,8 V. Si el cableado, los fusibles y los conectores suman apenas 0,1 Ω en serie, al apretar el PTT se pierden ΔV = 20 A · 0,1 Ω = 2,0 V en el camino y el equipo recibe solo 11,8 V, recortando picos de voz en SSB. En el lado útil, dos resistores en serie forman un divisor de tensión para adaptar señales de 12 V a la entrada ADC de 3,3 V de un ESP32.',
+      equation: '∑ V_malla = 0   |   Vn = V_total · (Rn / Req)   |   ΔV_cable = I_TX · R_línea',
+    },
+    analogy: {
+      title: 'Peajes consecutivos en una ruta de un solo carril',
+      items: [
+        'Si una ruta no tiene desvíos, pasan los mismos autos por el primer peaje que por el segundo (corriente igual en toda la serie), pero el tiempo total de demora es la suma de todos los peajes (resistencias sumadas).',
+        'Si se corta la ruta en un solo tramo (circuito abierto), se detiene toda la fila de punta a punta.',
+      ],
+      limit: 'En alta frecuencia los tramos largos de cable no se comportan como una resistencia simple sino como una línea de transmisión donde importan la impedancia característica y la fase de la onda.',
+    },
+  },
+  parallel: {
+    physics: {
+      title: 'Primera ley de Kirchhoff y suma de conductancias',
+      body: 'Un nodo eléctrico no puede acumular carga de forma indefinida: la suma de corrientes que llegan siempre iguala a la suma de las que salen. Al conectar varias ramas entre los mismos dos puntos equipotenciales, todas ven exactamente la misma tensión y cada camino suma su conductancia G = 1/R. Por eso la resistencia equivalente en paralelo siempre resulta menor que la resistencia más chica del grupo.',
+    },
+    engineering: {
+      title: 'Cargas fantasma (Dummy Loads) de 50 Ω para probar transmisores',
+      body: 'Para ajustar un transmisor sin salir al aire se necesita una carga no inductiva de 50 Ω capaz de aguantar decenas de vatios. Conectando 20 resistores de película metálica de 1000 Ω y 2 W en paralelo se obtiene Req = 1000 / 20 = 50 Ω con 40 W de disipación total, y al mismo tiempo la inductancia parásita de los terminales queda dividida por veinte.',
+      equation: '∑ I_nodo = 0   |   1 / Req = ∑ (1 / Rk)   |   Req(N iguales) = R / N',
+    },
+    analogy: {
+      title: 'Varias cajas abiertas en un supermercado',
+      items: [
+        'Cada caja nueva que se habilita en paralelo ofrece otro camino independiente: aunque la caja nueva sea más lenta que la primera, el flujo total siempre mejora y la resistencia al paso baja.',
+        'En una casa todos los tomacorrientes están en paralelo: cada aparato recibe 220 V y si desenchufás uno, los demás siguen funcionando.',
+      ],
+      limit: 'En fuentes reales con resistencia interna, agregar demasiadas ramas en paralelo hace caer la tensión común del nodo y puede disparar la protección o quemar el cable principal.',
+    },
+  },
+};
 
 function useWorkedExamples() {
   const locale = useLocale();
@@ -50,31 +92,7 @@ export function ConnectionLesson({ mode }: { mode: 'series' | 'parallel' }) {
       <ConnectionExplanation mode={mode} />
       <p className={styles.takeaway}>{t('remember')}</p>
       <p>{t('open')}</p>
-      {mode === 'series' ? (
-        <div className={styles.worked} data-testid="dual-approach-series">
-          <h3>Enfoque 1 · Segunda Ley de Kirchhoff (LKT) y conservación de la energía</h3>
-          <p>
-            En un lazo cerrado sin bifurcaciones, la carga eléctrica que atraviesa cada sección por unidad de tiempo es idéntica (I = cte). Por conservación de la energía, el trabajo entregado por la fuente se reparte exactamente entre las caídas de potencial de cada elemento pasivo (∑ V_subida − ∑ V_caída = 0).
-          </p>
-          <h3>Enfoque 2 · Impacto en estaciones de radio: caída en líneas de 13,8 V y atenuadores</h3>
-          <p>
-            Un transceptor de HF de 100 W demanda ≈ 20 A en picos de transmisión a 13,8 V. Si el cable de alimentación, la fusiblera y los terminales suman apenas R_serie = 0,1 Ω, al pulsar el PTT cae ΔV = 20 A · 0,1 Ω = 2,0 V en el cable: al equipo le llegan solo 11,8 V, reduciendo la potencia de salida y provocando distorsión por recorte en BLU/SSB.
-          </p>
-          <MathLine className={styles.formula}>∑ V_malla = 0   |   Vn = V_total · (Rn / Req)   |   ΔV_cable = I_TX · R_línea</MathLine>
-        </div>
-      ) : (
-        <div className={styles.worked} data-testid="dual-approach-parallel">
-          <h3>Enfoque 1 · Primera Ley de Kirchhoff (LKC) y suma de conductancias</h3>
-          <p>
-            En un nodo eléctrico no se acumula carga neta: toda corriente que entra debe salir (∑ I_entran = ∑ I_salen). Al conectar ramas entre los mismos dos nodos equipotenciales, cada camino suma su conductancia G = 1/R, por lo que la resistencia equivalente siempre resulta menor que la menor de las ramas individuales.
-          </p>
-          <h3>Enfoque 2 · Construcción de cargas fantasma (Dummy Loads) de 50 Ω para RF</h3>
-          <p>
-            Para ajustar o medir un transmisor sin irradiar al éter se utiliza una carga fantasma no inductiva de 50 Ω. Conectando N resistores iguales de carbón o película metálica en paralelo (por ejemplo, 20 resistores de 1000 Ω / 2 W en paralelo), obtenemos Req = 1000 Ω / 20 = 50 Ω capaces de disipar 40 W totales, y además dividimos por 20 la inductancia parásita serie de cada componente.
-          </p>
-          <MathLine className={styles.formula}>∑ I_nodo = 0   |   Geq = 1 / Req = ∑ (1 / Rk)   |   Req(N iguales) = R / N</MathLine>
-        </div>
-      )}
+      <TeachLayers content={CONNECTION_LAYERS[mode]} testId={`dual-approach-${mode}`} />
     </section>
   );
 }

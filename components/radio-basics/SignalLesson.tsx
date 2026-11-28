@@ -3,6 +3,7 @@
 import { useLocale, useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { MathLine } from '@/components/common/MathLine';
+import { TeachLayers, type TeachLayersContent } from '@/components/learning/TeachLayers';
 import { MorseBranches } from './MorseBranches';
 import styles from './radioBasics.module.css';
 
@@ -39,40 +40,69 @@ function SignalFigure({ topic, caption }: { topic: Topic; caption: string }) {
   );
 }
 
-const DUAL_APPROACH: Record<Topic, { physicalTitle: string; physicalBody: string; rigorTitle: string; rigorBody: string; equation: string }> = {
+const SIGNAL_LAYERS: Record<Topic, TeachLayersContent> = {
   waves: {
-    physicalTitle: 'Enfoque 1 · Física del campo electromagnético (Sin magia)',
-    physicalBody:
-      'Una corriente continua (DC) genera un campo magnético estático y una carga quieta genera un campo eléctrico estático; ninguno de los dos se desprende del conductor. Para radiar al espacio libre las cargas deben acelerarse (corriente alterna de RF). Esa aceleración hace que la variación temporal del campo eléctrico ∂E/∂t engendre un campo magnético rotacional B, y la variación ∂B/∂t regenere a su vez al campo eléctrico E, propagándose de forma autónoma a la velocidad de la luz c.',
-    rigorTitle: 'Enfoque 2 · Rigor Electromagnético (Maxwell, Poynting e Impedancia de Onda)',
-    rigorBody:
-      'En zona lejana (campo radiado, r ≫ λ/2π), los vectores de campo eléctrico E y densidad de flujo magnético B están en fase, son mutuamente ortogonales (E ⊥ B) y transversales a la dirección de propagación k (onda TEM). El flujo de densidad de potencia instantánea lo da el vector de Poynting S, y el cociente E/H define la impedancia intrínseca del vacío Z₀ ≈ 377 Ω:',
-    equation: 'λ = c / f   |   Z₀ = √(μ₀ / ε₀) ≈ 376,73 Ω   |   S = (1 / μ₀) · (E × B)',
+    physics: {
+      title: 'Cargas aceleradas y autosostenimiento de los campos E y B',
+      body: 'Una carga quieta produce solo campo eléctrico estático y una corriente continua constante produce solo campo magnético estático; ninguno se despega del conductor. Para que una onda se desprenda y viaje por el vacío, las cargas de la antena deben acelerarse de un lado a otro (corriente alterna de RF). Entonces un campo eléctrico variable en el tiempo genera un campo magnético rotacional, y ese campo magnético variable regenera al eléctrico, avanzando juntos a la velocidad de la luz c.',
+    },
+    engineering: {
+      title: 'Zona lejana, impedancia del vacío (377 Ω) y tamaño físico de antenas',
+      body: 'Lejos de la antena (r ≫ λ/2π), los campos E y B oscilan en fase, perpendiculares entre sí y a la dirección de propagación k. El cociente E/H fija la impedancia intrínseca del espacio libre Z₀ ≈ 377 Ω, mientras que el flujo de potencia por metro cuadrado lo da el vector de Poynting S = (E × B)/μ₀. Como una antena resonante guarda relación directa con λ = c/f, a 7 MHz (λ ≈ 40 m) un dipolo de media onda mide ~20 m, mientras que a 145 MHz (λ ≈ 2 m) cabe en un metro.',
+      equation: 'λ = c / f   |   Z₀ = √(μ₀ / ε₀) ≈ 376,73 Ω   |   S = (1 / μ₀) · (E × B)',
+    },
+    analogy: {
+      title: 'Una cuerda sacudida desde un extremo y la luz visible',
+      items: [
+        'Si movés la mano rápido de arriba abajo sosteniendo una cuerda tensa, salen ondas cortas; si la movés despacio, salen ondas largas. La velocidad de avance la fija el medio, así que subir la frecuencia siempre acorta la longitud de onda.',
+        'La radio, el Wi-Fi, el infrarrojo y la luz del sol son exactamente el mismo fenómeno físico; solo cambia cuántas veces por segundo oscila el campo.',
+      ],
+      limit: 'La cuerda necesita materia para propagarse y el agua necesita moléculas; una onda electromagnética no necesita aire ni ningún medio material, por eso viaja sin problema desde el Sol o las sondas espaciales.',
+    },
   },
   propagation: {
-    physicalTitle: 'Enfoque 1 · Refracción ionosférica, línea de vista y difracción',
-    physicalBody:
-      'Las ondas de radio no «rebotan como pelotas contra un techo duro». Al entrar en las capas ionizadas D, E, F1 y F2 (gas neutro con electrones libres arrancados por radiación UV/X solar), los electrones oscilan con el campo eléctrico de la onda y cambian el índice de refracción efectivo del medio (n < 1), curvando gradualmente la trayectoria de vuelta hacia la Tierra.',
-    rigorTitle: 'Enfoque 2 · Frecuencia Crítica de Plasma, MUF y Pérdida de Espacio Libre (FSPL)',
-    rigorBody:
-      'Un plasma con densidad electrónica Ne (e⁻/m³) tiene una frecuencia crítica vertical fc ≈ 9·√Ne. Para incidencia oblicua con ángulo cenital θi, la Frecuencia Máxima Utilizable sigue la ley de la secante MUF = fc·sec(θi); por encima de la MUF (como ocurre en VHF/UHF), el índice n → 1 y la onda atraviesa la ionosfera hacia el espacio. En propagación directa, la densidad de potencia cae con 1/r² (esfera de área 4πd²):',
-    equation: 'fc ≈ 9 · √Ne [Hz]   |   MUF = fc / cos(θi)   |   FSPL [dB] = 32,44 + 20·log₁₀(f_MHz) + 20·log₁₀(d_km)',
+    physics: {
+      title: 'Refracción gradual en el plasma ionosférico y atenuación geométrica',
+      body: 'Las ondas de HF no rebotan contra un techo sólido en el cielo. Al entrar en las capas ionizadas D, E, F1 y F2 —donde la radiación ultravioleta solar libera electrones—, el campo eléctrico de la onda hace oscilar esos electrones y reduce el índice de refracción efectivo por debajo de 1. Ese gradiente curva progresivamente la trayectoria hasta devolver la señal hacia la superficie terrestre. Cuando la frecuencia supera la Frecuencia Máxima Utilizable (MUF), los electrones no alcanzan a responder lo bastante rápido y la onda escapa al espacio.',
+    },
+    engineering: {
+      title: 'Frecuencia crítica, ley de la secante (MUF) y pérdida en espacio libre',
+      body: 'Con densidad electrónica Ne (e⁻/m³), la frecuencia crítica vertical es fc ≈ 9·√Ne, y para un ángulo de incidencia oblicuo θi la MUF crece como fc / cos(θi). En VHF/UHF (145 y 435 MHz) la onda atraviesa la ionosfera y el enlace depende de la línea de vista, la altura de las antenas y la pérdida geométrica 1/r² (FSPL): duplicar la distancia agrega exactamente +6 dB de pérdida.',
+      equation: 'fc ≈ 9 · √Ne [Hz]   |   MUF = fc / cos(θi)   |   FSPL [dB] = 32,44 + 20·log₁₀(f_MHz) + 20·log₁₀(d_km)',
+    },
+    analogy: {
+      title: 'Un espejismo en la ruta y el haz de una linterna',
+      items: [
+        'En un día caluroso, el aire pegado al asfalto tiene distinto índice de refracción y curva la luz del cielo hacia arriba haciendo parecer que hay agua: la ionosfera hace lo mismo, pero al revés, doblando las ondas de HF hacia abajo.',
+        'La pérdida en espacio libre funciona como una linterna que se aleja: la misma luz se reparte sobre un círculo cada vez más grande, por lo que llega menos energía a cada centímetro cuadrado.',
+      ],
+      limit: 'El espejismo depende de temperatura del aire neutro, mientras que la ionosfera es un plasma conductor fuertemente alterado por la actividad solar, la hora del día y el campo magnético terrestre.',
+    },
   },
   morse: {
-    physicalTitle: 'Enfoque 1 · Por qué una portadora interrumpida llega donde la voz desaparece',
-    physicalBody:
-      'En telegrafía CW (onda continua modulada en amplitud por todo o nada, OOK), el transmisor solo emite energía cuando cerrás el manipulador. Como no hay que reproducir el timbre complejo de la voz humana, el receptor puede usar un filtro pasabanda de cristal o DSP ultrangosto (150 a 250 Hz), rechazando más del 90 % del ruido térmico de fondo que entraría en un canal de voz SSB (2400 Hz).',
-    rigorTitle: 'Enfoque 2 · Ancho de Banda de Manipulación, Tiempo de Subida y Relación S/N',
-    rigorBody:
-      'La potencia de ruido térmico en el receptor es Pn = kB·T·B. Reducir el ancho de banda B de 2400 Hz (SSB) a 150 Hz (CW) mejora la relación señal a ruido en 10·log₁₀(2400/150) = +12,04 dB (equivalente a multiplicar por 16 la potencia del transmisor). Para evitar clics de manipulación (espurias laterales por transiciones abruptas), la envolvente de RF se conforma con rampas suaves de ~4 a 5 ms:',
-    equation: 'T_dit [ms] = 1200 / WPM   |   B_CW ≈ 4 / T_dit   |   ΔSNR = 10·log₁₀(B_SSB / B_CW) ≈ +12 dB',
+    physics: {
+      title: 'Concentrar toda la energía en un canal ultrangosto',
+      body: 'En telegrafía CW el transmisor emite una portadora limpia únicamente mientras el manipulador está cerrado (modulación todo o nada). Como no necesita transportar los armónicos de la voz humana, toda la potencia se concentra en una franja espectral de apenas 150 a 250 Hz, frente a los ~2400 Hz de voz en SSB o ~12 kHz de FM angosta.',
+    },
+    engineering: {
+      title: 'Ruido térmico kTB, ganancia de +12 dB y conformación de envolvente',
+      body: 'El piso de ruido térmico que entra al receptor es proporcional al ancho de banda (Pn = kB·T·B). Cerrar el filtro de 2400 Hz (SSB) a 150 Hz (CW) reduce el ruido en 10·log₁₀(2400/150) ≈ +12 dB, equivalente a multiplicar por dieciséis la potencia del transmisor. Para no generar «clics» espurios a los costados, la envolvente se suaviza con rampas de subida y bajada de 4 a 5 ms.',
+      equation: 'T_dit [ms] = 1200 / WPM   |   B_CW ≈ 4 / T_dit   |   ΔSNR = 10·log₁₀(B_SSB / B_CW) ≈ +12 dB',
+    },
+    analogy: {
+      title: 'Un silbato en un estadio lleno y un haz de luz concentrado',
+      items: [
+        'En una tribuna ruidosa cuesta entender una frase hablada a cincuenta metros, pero un silbato limpio se distingue al instante: toda su energía cae en una sola frecuencia fácil de separar del murmullo general.',
+        'Si dos personas tienen la misma linterna y una concentra el haz en un punto chico, ilumina mucho más lejos que la que abre el cono a todo el patio.',
+      ],
+      limit: 'Un canal tan angosto transmite mucha menos información por segundo que la voz o los modos digitales de banda ancha: el límite de Shannon siempre intercambia velocidad por resistencia al ruido.',
+    },
   },
 };
 
 export function SignalLesson({ topic }: { topic: Topic }) {
   const t = useTranslations(`RadioCourse.pages.${topic}`);
   const locale = useLocale();
-  const dual = DUAL_APPROACH[topic];
   return (
     <section>
       {topic === 'morse' ? (
@@ -101,16 +131,15 @@ export function SignalLesson({ topic }: { topic: Topic }) {
         <MathLine className={styles.formula}>{t('calculation')}</MathLine>
         <p>{t('answer')}</p>
       </div>
-      <div className={styles.worked} data-testid={`dual-approach-${topic}`}>
-        <h2>{dual.physicalTitle}</h2>
-        <p>{dual.physicalBody}</p>
-        <h3>{dual.rigorTitle}</h3>
-        <p>{dual.rigorBody}</p>
-        <MathLine className={styles.formula}>{dual.equation}</MathLine>
-      </div>
+      <TeachLayers content={SIGNAL_LAYERS[topic]} testId={`dual-approach-${topic}`} />
       {topic === 'morse' && <MorseBranches />}
-      {topic === 'waves' && <Link href={`/${locale}/radio/a-electricidad#alterna`}>{t('link')}</Link>}
-      {topic === 'propagation' && <Link href={`/${locale}/radio/lecciones/bands`}>{t('link')}</Link>}
+      {topic === 'waves' && (
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16 }}>
+          <Link href={`/${locale}/espectro/onda`}>Ver esta onda en 3D (Laboratorio) →</Link>
+          <Link href={`/${locale}/radio/a-electricidad#alterna`}>{t('link')} →</Link>
+        </div>
+      )}
+      {topic === 'propagation' && <Link href={`/${locale}/radio/lecciones/bands`}>{t('link')} →</Link>}
     </section>
   );
 }

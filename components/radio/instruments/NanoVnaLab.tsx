@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { MathLine } from '@/components/common/MathLine';
 import { simulateNanoVna } from '@/lib/radio/benchInstrumentsSim';
 import { InstrumentFigure } from './InstrumentFigure';
+import { NanoVnaCanvas } from '@/components/viz/BenchDisplays';
 import styles from './multimeter.module.css';
 
 export function NanoVnaLab() {
@@ -11,17 +12,6 @@ export function NanoVnaLab() {
   const [elementLengthCm, setElementLengthCm] = useState<number>(51.5);
 
   const result = simulateNanoVna({ calibratedSolt, elementLengthCm });
-
-  const polyPoints = result.sweep
-    .map((pt, idx) => {
-      const x = (idx / (result.sweep.length - 1)) * 300 + 10;
-      const clampedSwr = Math.min(4.0, Math.max(1.0, pt.swr));
-      const y = 105 - ((clampedSwr - 1.0) / 3.0) * 85;
-      return `${x.toFixed(1)},${y.toFixed(1)}`;
-    })
-    .join(' ');
-
-  const targetX = ((145 - 138) / (152 - 138)) * 300 + 10;
   const lcdTone = result.status === 'warning' ? styles.lcdWarning : '';
   const diagTone = result.status === 'warning' ? styles.diagnosisWarning : '';
 
@@ -62,7 +52,7 @@ export function NanoVnaLab() {
                 aria-pressed={calibratedSolt}
                 className={`${styles.placementBtn} ${calibratedSolt ? styles.placementBtnActive : ''}`}
               >
-                ✓ Calibrado: Short · Open · Load 50 Ω
+                Calibrado: Short · Open · Load 50 Ω
               </button>
               <button
                 type="button"
@@ -70,7 +60,7 @@ export function NanoVnaLab() {
                 aria-pressed={!calibratedSolt}
                 className={`${styles.placementBtn} ${!calibratedSolt ? styles.placementBtnActive : ''}`}
               >
-                ⚠ Sin calibrar en punta de cable
+                Sin calibrar en punta de cable
               </button>
             </div>
           </div>
@@ -109,13 +99,13 @@ export function NanoVnaLab() {
               <span>CH0 S11 · SPAN 138–152 MHz</span>
               <span>MKR 145,0 MHz: ROE {result.swrAt145.toFixed(2).replace('.', ',')}</span>
             </div>
-            <svg viewBox="0 0 320 120" width="100%" height="125" role="img" aria-label="Barrido de ROE del NanoVNA">
-              <line x1={targetX} y1="10" x2={targetX} y2="108" stroke="var(--hios-border)" strokeDasharray="3 3" />
-              <text x={targetX + 4} y="20" fill="var(--hios-text-secondary)" fontSize="9">
-                145,0 MHz (Centro 2m)
-              </text>
-              <polyline fill="none" stroke="var(--accent-2-text)" strokeWidth="2.5" points={polyPoints} />
-            </svg>
+            <NanoVnaCanvas
+              sweep={result.sweep}
+              resonantFreqMHz={result.resonantFreqMHz}
+              swrAt145={result.swrAt145}
+              calibrated={calibratedSolt}
+              elementLengthCm={elementLengthCm}
+            />
             <div className={styles.lcdSub} data-testid="nanovna-resonance">
               Valle de resonancia (X = 0): <strong>{result.resonantFreqMHz.toFixed(2).replace('.', ',')} MHz</strong> · S₁₁(145 MHz) ={' '}
               <strong>{result.s11DbAt145.toFixed(1).replace('.', ',')} dB</strong>

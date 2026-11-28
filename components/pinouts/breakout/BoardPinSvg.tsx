@@ -21,11 +21,12 @@ interface Props {
   number: number;
   assign?: AssignMap;
   selected: boolean;
+  dimmed?: boolean;
   onSelect: () => void;
   accessibleName: string;
 }
 
-export function BoardPinSvg({ pin, index, side, edge, number, assign, selected, onSelect, accessibleName }: Props) {
+export function BoardPinSvg({ pin, index, side, edge, number, assign, selected, dimmed = false, onSelect, accessibleName }: Props) {
   const y = PIN_TOP + index * PITCH;
   const left = side === 'left';
   const primary = primaryOf(pin);
@@ -33,8 +34,9 @@ export function BoardPinSvg({ pin, index, side, edge, number, assign, selected, 
   const color = used ? `var(--pw-role-${used.kind})` : funcVar(primary.func);
   const textX = left ? edge - labelWidth(primary.text) - 14 : edge + 14;
   const usedX = left ? textX - labelWidth(used?.name ?? '') - 6 : textX + labelWidth(primary.text) + 6;
+  const opacity = dimmed && !selected ? 0.22 : assign && !used && !selected ? 0.45 : 1;
   return (
-    <g opacity={assign && !used && !selected ? .45 : 1} role="button" tabIndex={0}
+    <g opacity={opacity} role="button" tabIndex={0}
       aria-label={accessibleName} aria-pressed={selected} onClick={onSelect}
       onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); onSelect(); } }}
       style={{ cursor: 'pointer' }} data-board-pin={accessibleName}>

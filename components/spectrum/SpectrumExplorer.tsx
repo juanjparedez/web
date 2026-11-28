@@ -8,7 +8,7 @@ import { LANDMARKS } from '@/lib/spectrum/landmarks';
 import { SpectrumAxes } from './SpectrumAxes';
 import { SpectrumReadout } from './SpectrumReadout';
 import { SpectrumStrip } from './SpectrumStrip';
-import { prefersReducedMotion } from './useRenderer';
+import { readSharedSpectrumFreq, writeSharedSpectrumFreq } from './useRenderer';
 import { useSpectrumView } from './useSpectrumView';
 import styles from './spectrum.module.css';
 
@@ -27,13 +27,22 @@ function useWidth() {
   return { ref, width };
 }
 
-/** The whole spectrum on a log axis: drag to choose a frequency, zoom into any band. */
+/** The whole spectrum on a log axis: static zero-GPU idle by default; opt-in animation. */
 export function SpectrumExplorer() {
   const view = useSpectrumView(SUN);
   const { ref, width } = useWidth();
   const [mode, setMode] = useState<'webgl' | 'canvas' | null>(null);
-  const [running, setRunning] = useState(true);
-  useEffect(() => { if (prefersReducedMotion()) setRunning(false); }, []);
+  const [running, setRunning] = useState(false);
+  const hydrated = useRef(false);
+  useEffect(() => {
+    const saved = readSharedSpectrumFreq(0, 26);
+    if (saved !== null) view.setSelected(saved);
+    hydrated.current = true;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  useEffect(() => {
+    if (hydrated.current) writeSharedSpectrumFreq(view.selected);
+  }, [view.selected]);
   const { locale } = useParams<{ locale: string }>();
   const zoomed = (view.range[1] - view.range[0]).toFixed(1);
   return (

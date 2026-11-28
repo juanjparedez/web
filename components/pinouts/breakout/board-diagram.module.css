@@ -42,11 +42,23 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 3px 10px;
+  padding: 4px 10px;
   border: 1px solid;
-  border-radius: 999px;
+  border-radius: var(--control-radius-sm, 6px);
+  background: transparent;
   font-size: 11px;
   font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.14s ease, opacity 0.14s ease;
+}
+
+.chip:hover {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+.chipActive {
+  background: color-mix(in srgb, currentColor 18%, var(--hios-bg));
+  box-shadow: 0 0 0 1px currentColor;
 }
 
 .dot {

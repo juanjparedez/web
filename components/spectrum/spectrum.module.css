@@ -15,15 +15,16 @@
 .explorer { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px; align-items: start; }
 .panel, .readout, .wave, .blackbody {
   background: var(--sp-panel); color: var(--sp-text); border: 1px solid var(--sp-line);
-  border-radius: var(--surface-radius); min-width: 0;
+  border-radius: var(--surface-radius); box-shadow: var(--panel-bevel, none); min-width: 0;
 }
 .panel { padding: 14px; }
 .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; }
 .zoom, .waveControls > div, .presets, .chips, .landmarks { display: flex; flex-wrap: wrap; gap: 6px; }
 .span { font: 500 0.78rem var(--font-stack-mono); color: var(--sp-dim); }
 .panel button, .wave button, .blackbody button {
-  min-height: 36px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--sp-line);
+  min-height: 36px; padding: 6px 12px; border-radius: var(--control-radius-sm, 8px); border: 1px solid var(--sp-line);
   background: rgba(255, 255, 255, 0.04); color: var(--sp-text); font: 600 0.85rem var(--font-stack-sans); cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
 }
 .panel button:hover:not(:disabled), .wave button:hover:not(:disabled), .blackbody button:hover:not(:disabled) { border-color: var(--sp-accent); }
 .panel button:disabled, .wave button:disabled { opacity: 0.4; cursor: default; }

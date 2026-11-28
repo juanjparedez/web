@@ -1,3 +1,4 @@
+import { createGlTracker, createUniformCache, type GlTracker } from '../../viz/glContext.ts';
 import { GRID_H, GRID_W, driverFor, emitters, maskFor, BARRIER_X, type Driver, type RippleConfig } from './model.ts';
 import { RENDER, STEP, VERTEX } from './shaders.ts';
 
@@ -14,28 +15,28 @@ export interface GpuTank {
 
 type GL = WebGL2RenderingContext;
 
-function program(gl: GL, fragment: string) {
+function program(gl: GL, tracker: GlTracker, fragment: string) {
   const make = (type: number, src: string) => {
-    const sh = gl.createShader(type)!;
+    const sh = tracker.shader(gl.createShader(type)!);
     gl.shaderSource(sh, src); gl.compileShader(sh);
     if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh) ?? 'shader');
     return sh;
   };
-  const p = gl.createProgram()!;
-  gl.attachShader(p, make(gl.VERTEX_SHADER, VERTEX)); gl.attachShader(p, make(gl.FRAGMENT_SHADER, fragment));
-  gl.bindAttribLocation(p, 0, 'p'); gl.linkProgram(p);
+  const p = tracker.program(gl.createProgram()!);
+  gl.attachShader(p, make(gl.VERTEX_SHADER, VERTEX));
+  gl.attachShader(p, make(gl.FRAGMENT_SHADER, fragment));
+  gl.bindAttribLocation(p, 0, 'p');
+  gl.linkProgram(p);
   if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p) ?? 'link');
-  const loc = new Map<string, WebGLUniformLocation | null>();
-  const at = (n: string) => { if (!loc.has(n)) loc.set(n, gl.getUniformLocation(p, n)); return loc.get(n) ?? null; };
-  return { p, at };
+  return { p, at: createUniformCache(gl, p) };
 }
 
-function stateTarget(gl: GL) {
-  const tex = gl.createTexture()!;
+function stateTarget(gl: GL, tracker: GlTracker) {
+  const tex = tracker.texture(gl.createTexture()!);
   gl.bindTexture(gl.TEXTURE_2D, tex);
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, GRID_W, GRID_H, 0, gl.RGBA, gl.FLOAT, null);
   for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, gl.NEAREST);
-  const fb = gl.createFramebuffer()!;
+  const fb = tracker.framebuffer(gl.createFramebuffer()!);
   gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
   gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
   if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) throw new Error('float framebuffer');
@@ -50,34 +51,43 @@ function uploadMask(gl: GL, tex: WebGLTexture, mask: Uint8Array) {
   for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, gl.NEAREST);
 }
 
-/** WebGL 2 ripple tank with float render targets. Returns null when the GPU can't do it. */
+/** WebGL 2 ripple tank with float render targets and tracked GPU cleanup. */
 export function createGpuTank(canvas: HTMLCanvasElement, initial: RippleConfig): GpuTank | null {
-  // Probe on a throwaway canvas so a failure leaves the real one free for the 2D fallback.
   const probe = document.createElement('canvas').getContext('webgl2');
   const ok = !!probe?.getExtension('EXT_color_buffer_float');
   probe?.getExtension('WEBGL_lose_context')?.loseContext();
   if (!ok) return null;
   const gl = canvas.getContext('webgl2', { antialias: false });
   if (!gl || !gl.getExtension('EXT_color_buffer_float')) return null;
-  try { return buildTank(gl, canvas, initial); } catch (error) { console.warn('[ripple]', error); return null; }
+  const tracker = createGlTracker(gl, canvas);
+  try {
+    return buildTank(gl, tracker, canvas, initial);
+  } catch (error) {
+    console.warn('[ripple]', error);
+    tracker.dispose();
+    return null;
+  }
 }
 
-function buildTank(gl: GL, canvas: HTMLCanvasElement, initial: RippleConfig): GpuTank {
-  const step = program(gl, STEP), render = program(gl, RENDER);
-  const buf = gl.createBuffer();
+function buildTank(gl: GL, tracker: GlTracker, canvas: HTMLCanvasElement, initial: RippleConfig): GpuTank {
+  const step = program(gl, tracker, STEP);
+  const render = program(gl, tracker, RENDER);
+  const buf = tracker.buffer(gl.createBuffer()!);
   gl.bindBuffer(gl.ARRAY_BUFFER, buf);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-  let targets = [stateTarget(gl), stateTarget(gl)];
-  const maskTex = gl.createTexture()!;
+  let targets = [stateTarget(gl, tracker), stateTarget(gl, tracker)];
+  const maskTex = tracker.texture(gl.createTexture()!);
   let config = initial, driver: Driver = driverFor(config), t = 0, drop: [number, number] | null = null;
   uploadMask(gl, maskTex, maskFor(config));
+
   const bindState = (prog: ReturnType<typeof program>, tex: WebGLTexture) => {
     gl.useProgram(prog.p);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1i(prog.at('uState'), 0);
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, maskTex); gl.uniform1i(prog.at('uMask'), 1);
   };
   const once = () => {
+    if (gl.isContextLost()) return;
     const [src, dst] = targets;
     bindState(step, src.tex);
     t++;
@@ -94,11 +104,14 @@ function buildTank(gl: GL, canvas: HTMLCanvasElement, initial: RippleConfig): Gp
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     targets = [dst, src];
   };
+
   return {
     steps: (count) => { for (let i = 0; i < count; i++) once(); },
     draw: ({ intensity, theory }) => {
+      if (gl.isContextLost()) return;
       const ratio = Math.min(window.devicePixelRatio || 1, 2);
-      const w = Math.round(canvas.clientWidth * ratio), h = Math.round(canvas.clientHeight * ratio);
+      const w = Math.max(1, Math.round(canvas.clientWidth * ratio));
+      const h = Math.max(1, Math.round(canvas.clientHeight * ratio));
       if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
       bindState(render, targets[0].tex);
       const e = emitters(config);
@@ -112,11 +125,12 @@ function buildTank(gl: GL, canvas: HTMLCanvasElement, initial: RippleConfig): Gp
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     },
     drop: (x, y) => { drop = [x, y]; },
-    configure: (next) => { config = next; driver = driverFor(next); uploadMask(gl, maskTex, maskFor(next)); },
+    configure: (next) => { if (gl.isContextLost()) return; config = next; driver = driverFor(next); uploadMask(gl, maskTex, maskFor(next)); },
     reset: () => {
+      if (gl.isContextLost()) return;
       for (const { fb } of targets) { gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); }
       t = 0;
     },
-    dispose: () => { gl.getExtension('WEBGL_lose_context')?.loseContext(); },
+    dispose: tracker.dispose,
   };
 }

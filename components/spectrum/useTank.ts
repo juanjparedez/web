@@ -3,15 +3,16 @@
 import { useEffect, useRef, useState } from 'react';
 import { GRID_H, GRID_W, type RippleConfig } from '@/lib/spectrum/ripple/model';
 import type { Tank } from '@/lib/spectrum/ripple/tank';
-import { prefersReducedMotion, useActive, useFrameLoop } from './useRenderer';
+import { prefersReducedMotion, useActive, useCanvasResize, useFrameLoop } from './useRenderer';
 
 export interface TankView { intensity: boolean; theory: boolean }
 
-/** Owns the ripple tank: lazy creation, reconfiguration, and a frame loop that sleeps off screen. */
+/** Owns the ripple tank: chunked warm-up (no UI freeze) and focus-aware frame loop. */
 export function useTank(config: RippleConfig, view: TankView) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
   const tankRef = useRef<Tank | null>(null);
+  const warmupRef = useRef(0);
   const [mode, setMode] = useState<'pending' | 'webgl' | 'canvas'>('pending');
   const [running, setRunning] = useState(true);
   const onScreen = useActive(boxRef);
@@ -35,16 +36,25 @@ export function useTank(config: RippleConfig, view: TankView) {
     if (!tank) return;
     tank.configure(config);
     tank.reset();
-    if (config.mode !== 'free') tank.steps(tank.stepsPerFrame * 160);
+    if (config.mode !== 'free') {
+      // Seed immediate visible wave fronts without freezing the main thread; finish warm-up across frames.
+      tank.steps(tank.stepsPerFrame * 28);
+      warmupRef.current = tank.stepsPerFrame * 110;
+    } else {
+      warmupRef.current = 0;
+    }
     tank.draw(viewRef.current);
   }, [config, mode]);
 
   useEffect(() => { tankRef.current?.draw(view); }, [view]);
+  useCanvasResize(boxRef, () => tankRef.current?.draw(viewRef.current));
 
   useFrameLoop(onScreen && running && mode !== 'pending', () => {
     const tank = tankRef.current;
     if (!tank) return;
-    tank.steps(tank.stepsPerFrame);
+    const extra = warmupRef.current > 0 ? Math.min(warmupRef.current, tank.stepsPerFrame * 6) : 0;
+    warmupRef.current -= extra;
+    tank.steps(tank.stepsPerFrame + extra);
     tank.draw(viewRef.current);
   });
 
@@ -55,5 +65,13 @@ export function useTank(config: RippleConfig, view: TankView) {
     if (!running) { tank.steps(tank.stepsPerFrame * 20); tank.draw(viewRef.current); }
   };
 
-  return { canvasRef, boxRef, mode, running, setRunning, drop, reset: () => { tankRef.current?.reset(); tankRef.current?.draw(viewRef.current); } };
+  return {
+    canvasRef,
+    boxRef,
+    mode,
+    running,
+    setRunning,
+    drop,
+    reset: () => { warmupRef.current = 0; tankRef.current?.reset(); tankRef.current?.draw(viewRef.current); },
+  };
 }
