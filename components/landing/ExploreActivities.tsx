@@ -16,11 +16,11 @@ const journeys = {
   ],
   maker: [
     ['pinout:pad', '/pinouts/pad', 'Pinout'],
-    ['page:calculators', '/calculators', 'RCL'],
-    ['tool:ohms-law', '/workbench/ohms-law', 'Ohm'],
+    ['page:calculators', '/calculators', 'Calculadoras RCL'],
+    ['page:medicion', '/medicion', 'Instrumentos (DMM/DSO/VNA)'],
   ],
   audio: [
-    ['tool:chiptune', '/workbench/chiptune', 'Chiptune'],
+    ['tool:chiptune', '/composer', 'Chiptune'],
     ['tool:guitar-tuner', '/workbench/guitar-tuner', 'Tuner'],
     ['tool:spectrum-analyzer', '/workbench/spectrum-analyzer', 'Spectrum'],
   ],
@@ -30,9 +30,9 @@ const journeys = {
     ['tool:esp32-llm-bridge', '/workbench/esp32-llm-bridge', 'ESP32'],
   ],
   knowledge: [
-    ['tool:radio-basics', '/radio', 'Radio'],
+    ['page:guias', '/guias', 'Guías y Cursos'],
+    ['page:espectro', '/espectro', 'Espectro EM (6 labs GPU)'],
     ['page:blog', '/blog', 'Devlog'],
-    ['page:prints', '/prints', 'Maker'],
   ],
   software: [
     ['page:software-pad', '/projects/pad/software', 'HIOS PAD'],
@@ -95,6 +95,20 @@ function StudioSpotlight({ locale }: { locale: string }) {
           <span>808 SUB-BASS</span>
           <span>TRAP / BOOMBAP</span>
           <span>16-STEP PADS</span>
+          <strong className={styles.studioCta}>{w('toolCta')} →</strong>
+        </div>
+      </Link>
+      <Link href={`/${locale}/espectro`} className={styles.studioCard} data-studio="spectrum">
+        <div className={styles.studioMeta}>
+          <span>LAB—GPU / FÍSICA &amp; ONDAS</span>
+          <ArrowUpOutlined rotate={45} />
+        </div>
+        <h3>Espectro EM &amp; Laboratorio</h3>
+        <p>Cubeta de ondas en GPU, placa de Chladni, onda 3D, fibra óptica, instrumentos de banco y simuladores RF.</p>
+        <div className={styles.studioTags}>
+          <span>6 LABS GPU</span>
+          <span>4 INSTRUMENTOS</span>
+          <span>MORSE CW</span>
           <strong className={styles.studioCta}>{w('toolCta')} →</strong>
         </div>
       </Link>

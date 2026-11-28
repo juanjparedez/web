@@ -19,6 +19,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/tools',
     '/workbench',
     '/explore',
+    '/laboratorio',
+    '/guias',
     '/workbench/spaces',
     '/calculators',
     '/composer',

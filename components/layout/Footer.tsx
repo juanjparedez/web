@@ -4,61 +4,32 @@ import React from 'react';
 import { Layout, Typography, Space } from 'antd';
 import { GithubOutlined, MailOutlined } from '@ant-design/icons';
 import NextLink from 'next/link';
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
+import { useNavGroups } from './navConfig';
 import styles from './footer.module.css';
 
 const { Footer: AntFooter } = Layout;
 const { Text, Link } = Typography;
 
+const socialLinks = [
+  { icon: <GithubOutlined />, href: 'https://github.com/juanjparedez/web', label: 'GitHub' },
+  { icon: <MailOutlined />, href: 'mailto:contacto@openhios.dev', label: 'Email' },
+];
+
 export function Footer() {
-  const locale = useLocale();
-  const t = useTranslations('Header');
   const copy = useTranslations('Footer');
-
-  const label = (key: string, fallback: string) => {
-    const value = t(key);
-    return value === key || value === `Header.${key}` ? fallback : value;
-  };
-
-  const navLinks = [
-    { href: `/${locale}/projects`, label: label('projects', 'Proyectos') },
-    { href: `/${locale}/tools`, label: t('tools') },
-    { href: `/${locale}/workbench`, label: t('workbench') },
-    { href: `/${locale}/pinouts`, label: label('pinouts', 'Pinouts') },
-    { href: `/${locale}/calculators`, label: label('calculators', 'Calculadoras') },
-    { href: `/${locale}/composer`, label: t('sections.composer') },
-    { href: `/${locale}/radio`, label: t('sections.radio') },
-    { href: `/${locale}/prints`, label: copy('prints') },
-    { href: `/${locale}/blog`, label: copy('blog') },
-    { href: `/${locale}/stats`, label: copy('stats') },
-    { href: `/${locale}/guestbook`, label: label('guestbook', 'Guestbook') },
-    { href: `/${locale}/colophon`, label: copy('about') },
-  ];
-
-  const socialLinks = [
-    {
-      icon: <GithubOutlined />,
-      href: 'https://github.com/juanjparedez/web',
-      label: 'GitHub',
-    },
-    {
-      icon: <MailOutlined />,
-      href: 'mailto:contacto@openhios.dev',
-      label: 'Email',
-    },
-  ];
+  const groups = useNavGroups();
 
   return (
     <AntFooter
       className={styles.footer}
       style={{
-        textAlign: 'center',
         padding: '48px 24px',
         background: 'var(--hios-bg-secondary)',
         borderTop: '1px solid var(--hios-border)',
       }}
     >
-      <div>
+      <div className={styles.inner}>
         <div className={styles.signature}>
           <span>
             HIOS<span className={styles.dot}>.</span>
@@ -69,49 +40,38 @@ export function Footer() {
             HARDWARE / SOFTWARE
           </span>
         </div>
-        <Space direction="vertical" size="large">
-          <nav className={styles.nav} aria-label={copy('navigation')}>
-            {navLinks.map((link) => (
-              <NextLink key={link.href} href={link.href} prefetch={false} className={styles.navLink}>
-                {link.label}
-              </NextLink>
-            ))}
-          </nav>
 
-          <Space size="large">
+        <nav className={styles.columns} aria-label={copy('navigation')}>
+          {groups.map((group) => (
+            <div key={group.id} className={styles.column}>
+              <span className={styles.columnKicker}>{group.kicker}</span>
+              {[...group.items, ...(group.secondaryItems ?? [])].map((item) => (
+                <NextLink key={item.href} href={item.href} prefetch={false} className={styles.navLink}>
+                  {item.label}
+                </NextLink>
+              ))}
+            </div>
+          ))}
+        </nav>
+
+        <div className={styles.bottom}>
+          <Text style={{ color: 'var(--hios-text-muted)', fontSize: '13px' }}>
+            {copy('description')}
+          </Text>
+          <Space size="middle">
             {socialLinks.map((link) => (
-              <div key={link.label}>
-                <Link
-                  href={link.href}
-                  target={link.href.startsWith('http') ? '_blank' : undefined}
-                  style={{
-                    color: 'var(--hios-text-muted)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '6px',
-                    fontSize: '14px',
-                    transition: 'color 0.2s ease',
-                  }}
-                  aria-label={link.label}
-                >
-                  <span style={{ fontSize: '20px' }}>{link.icon}</span>
-                </Link>
-              </div>
+              <Link
+                key={link.label}
+                href={link.href}
+                target={link.href.startsWith('http') ? '_blank' : undefined}
+                style={{ color: 'var(--hios-text-muted)', fontSize: '18px' }}
+                aria-label={link.label}
+              >
+                {link.icon}
+              </Link>
             ))}
           </Space>
-
-          <div>
-            <Text
-              style={{
-                color: 'var(--hios-text-muted)',
-                fontSize: '13px',
-                display: 'block',
-              }}
-            >
-              {copy('description')}
-            </Text>
-          </div>
-        </Space>
+        </div>
       </div>
     </AntFooter>
   );

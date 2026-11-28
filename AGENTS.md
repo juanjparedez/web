@@ -8,7 +8,7 @@ HIOS (HI Open Systems) web platform - showcases open hardware projects with docu
 
 **AI Context & Internal Notes:** See `docs/ai-context/` for design specs and prompts.
 
-**Radio course design:** Follow `docs/ai-context/radio-course-design.md`. The user chose a short course index, separate pages for each concept, and dedicated laboratory, glossary and band resources. Preserve this design when adding material; change it only at the user's request.
+**Navigation & Information Architecture:** Follow `docs/ai-context/navigation-architecture.md` (4 unified pillars: Hardware, Herramientas, Laboratorio, Guías). Register new simulators in `config/lab-catalog.ts` and new guides/courses in `config/guides-catalog.ts` so `/laboratorio`, `/guias`, `/explore`, and `Cmd+K` stay in sync. Radio and measurement pages use the unified OpenHIOS single-column layout and top contextual ribbon rather than an isolated sidebar.
 
 **Live site:** https://openhios.dev/
 

@@ -53,7 +53,18 @@ El 22 de noviembre el usuario pidió que la medición y los instrumentos saliera
 
 ## Navegación unificada Radio y Medición (2026-11-23)
 
-Juanjo aprobó un solo modelo de navegación para Radioaficionado y Medición:
+Juanjo aprobó un solo modelo de navegación para Radioaficionado y Medición (histórico; **actualizado el 2026-11-28**, ver `docs/ai-context/navigation-architecture.md`):
+
+## Integración a los 4 pilares de OpenHIOS (2026-11-28)
+
+A pedido de Juanjo, se retiró el sidebar lateral aislado de 250 px y la paleta arcoíris con emojis de `SectionNav` / `SectionHub` para que Radioaficionado y Medición no se sientan como "otra página adentro de OpenHIOS":
+
+- Las páginas de `/radio` y `/medicion` usan el layout estándar de columna única (`max-width: 1220px`) con una **cinta contextual superior** (`SectionNav` en modo ribbon) con breadcrumb hacia `Guías` o `Laboratorio`, selector rápido y menú desplegable por grupo, manteniendo `SectionPager` (anterior/siguiente) y el modo offline.
+- Todos los simuladores y entrenadores interactivos (Instrumentos de medición, Consola Morse, Lab DC, simuladores RF y Espectro GPU) se exponen también en el hub unificado `/laboratorio` (`config/lab-catalog.ts`) y en `Cmd+K`.
+- Todo el material de estudio, examen ENACOM y tutoriales se integra también en el hub `/guias` (`config/guides-catalog.ts`).
+- Todas las URLs previas se conservan intactas.
+
+### Notas históricas (2026-11-23)
 
 - Datos en `components/learning/learningNav.ts`: cada sección tiene los mismos cuatro tipos, siempre en este orden y con el mismo color e ícono: Aprender (celeste), Practicar (ámbar), Examen ENACOM (violeta, solo radio) y Consultar (verde).
 - `SectionNav` es el único menú: lateral en escritorio con selector Radioaficionado / Medición arriba; en celular, barra fija "sección › tipo" y un botón Menú que abre el mismo menú como hoja.

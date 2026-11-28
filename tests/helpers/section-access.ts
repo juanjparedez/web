@@ -9,6 +9,8 @@ export const destinations = [
   'workbench/spaces',
   'workbench',
   'explore',
+  'laboratorio',
+  'guias',
   'projects',
   'prints',
   'blog',
@@ -16,6 +18,7 @@ export const destinations = [
   'calculators',
   'composer',
   'espectro',
+  'medicion',
   'tools',
   'stats',
   'guestbook',
@@ -53,7 +56,7 @@ export async function checkSectionAccess(page: Page, locale: keyof typeof transl
       await expect(link).toBeVisible();
       await link.click();
     }
-    await expect(page).toHaveURL(new RegExp(`/${locale}/${path}$`));
+    await expect(page).toHaveURL(new RegExp(`/${locale}/${path}(\\?.*)?$`));
     if (mobile) await expect(page.getByRole('dialog')).toBeHidden();
     await expect(page.getByRole('main').getByRole('heading').first()).toBeVisible();
   }

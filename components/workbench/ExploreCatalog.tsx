@@ -15,6 +15,8 @@ import {
 } from '@ant-design/icons';
 import { useLocale, useTranslations } from 'next-intl';
 import { workbenchTools } from '@/config/workbench';
+import { LAB_ENTRIES } from '@/config/lab-catalog';
+import { GUIDE_ENTRIES } from '@/config/guides-catalog';
 import { toolAliases } from '@/lib/workbench/toolProfiles';
 import { activities, activityFor, rankEntries } from '@/lib/workbench/discovery';
 import { resources } from '@/lib/workspaces/resources';
@@ -58,6 +60,22 @@ export function ExploreCatalog() {
       hint: packs(`${tool.id}.description`),
       category: activityFor(tool),
       keywords: toolAliases[tool.id] ?? '',
+    })),
+    ...LAB_ENTRIES.filter((item) => !item.href.startsWith('/workbench/') && item.href !== '/composer').map((item) => ({
+      id: `lab:${item.id}`,
+      href: item.href,
+      label: item.title,
+      hint: item.summary,
+      category: item.discipline === 'audio' ? ('audio' as const) : ('maker' as const),
+      keywords: `${item.badge} ${item.keywords}`,
+    })),
+    ...GUIDE_ENTRIES.filter((item) => !item.href.startsWith('/workbench/') && item.href !== '/blog' && item.href !== '/radio' && item.href !== '/pinouts/pad').map((item) => ({
+      id: `guide:${item.id}`,
+      href: item.href,
+      label: item.title,
+      hint: item.summary,
+      category: 'knowledge' as const,
+      keywords: `${item.badge} ${item.keywords}`,
     })),
     ...resources
       .filter((resource) => extras.includes(resource.id))

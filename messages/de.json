@@ -1568,7 +1568,17 @@
             "radio": "Amateurfunk",
             "measurement": "Messen & Messgeräte",
             "radioHub": "Funk & Messen",
-            "spectrum": "EM-Spektrum"
+            "spectrum": "EM-Spektrum",
+            "pillarHardware": "Hardware",
+            "pillarTools": "Werkzeuge",
+            "pillarLab": "Labor",
+            "pillarGuides": "Leitfäden",
+            "labHub": "Alle Simulatoren",
+            "morseConsole": "Morse-Konsole (CW)",
+            "dcLab": "DC-Schaltungslabor",
+            "guidesHub": "Alle Leitfäden",
+            "enacom": "ENACOM-Prüfung",
+            "radioTutorials": "Baofeng UV-5R & CHIRP"
         }
     },
     "Auth": {
@@ -5566,5 +5576,32 @@
     "Spectrum": {
         "title": "Das elektromagnetische Spektrum",
         "description": "Von 1 Hz bis 10²⁶ Hz mit GPU-Grafik: Wellenlänge, Photonenenergie, Atmosphäre, die E/B-Welle in 3D und das Plancksche Gesetz (auf Spanisch)."
+    },
+    "LabHub": {
+        "title": "Interaktives Labor",
+        "description": "GPU-Physiksimulationen, Messgeräte-Trainer, HF-Simulatoren, Morse-Trainer und Audio-Studios direkt im Browser.",
+        "count": "{count} interaktive Labore",
+        "searchPlaceholder": "Simulatoren, Messgeräte, GPU, Morse suchen…",
+        "filterLabel": "Nach Disziplin filtern",
+        "all": "Alle",
+        "openSection": "Bereich öffnen",
+        "empty": "Keine Simulatoren für diese Suche gefunden.",
+        "alsoSee": "Auch in OpenHIOS:",
+        "linkWorkbench": "Workbench (58 Werkzeuge)",
+        "linkCalculators": "Rechner",
+        "linkGuides": "Leitfäden & Kurse"
+    },
+    "GuidesHub": {
+        "title": "Leitfäden & technisches Wissen",
+        "description": "Strukturierte Kurse, ENACOM-Amateurfunkprogramm, Geräte-Setup, Verdrahtungsanleitungen, Devlog und Referenzen.",
+        "count": "{count} Leitfäden & Referenzen",
+        "searchPlaceholder": "Kurse, ENACOM, Baofeng, Verdrahtung, Devlog suchen…",
+        "filterLabel": "Nach Thema filtern",
+        "all": "Alle",
+        "empty": "Keine Leitfäden für diese Suche gefunden.",
+        "alsoSee": "Direkt zur Praxis:",
+        "linkLab": "Interaktives Labor",
+        "linkProjects": "Hardware-Projekte",
+        "linkWorkbench": "Workbench"
     }
 }

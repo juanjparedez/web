@@ -1,7 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { Button, Select, Space, Tabs, Tooltip } from 'antd';
+import { Button, Segmented, Select, Space, Tabs, Tooltip } from 'antd';
 import { ToolHeader } from '@/components/workbench/ToolHeader';
 import { ToolGuide } from '@/components/workbench/ToolGuide';
 import { UrlPresets } from '@/components/common/UrlPresets';
@@ -62,9 +62,24 @@ export function EmbeddedCalculators() {
   const childFor = (def: CalcDef): ReactNode =>
     render[def.id] ?? (def.generic ? <GenericCalcTab c={c} def={def} /> : null);
 
-  // Sidebar agrupado por categoría (los headers solo aparecen cuando hay >1 categoría).
-  const showCatHeaders = CALCULATORS_BY_CATEGORY.length > 1;
-  const items = CALCULATORS_BY_CATEGORY.flatMap((group) => {
+  const isEverydayTab = CALCULATORS_BY_CATEGORY
+    .filter((g) => g.category !== 'electronica')
+    .some((g) => g.calcs.some((d) => d.id === c.activeTab));
+  const section: 'engineering' | 'everyday' = isEverydayTab ? 'everyday' : 'engineering';
+  const visibleGroups = CALCULATORS_BY_CATEGORY.filter((g) =>
+    section === 'engineering' ? g.category === 'electronica' : g.category !== 'electronica',
+  );
+  const engineeringCount = CALCULATORS_BY_CATEGORY.find((g) => g.category === 'electronica')?.calcs.length ?? 0;
+  const everydayCount = CALCULATORS_BY_CATEGORY.filter((g) => g.category !== 'electronica').reduce((sum, g) => sum + g.calcs.length, 0);
+
+  const switchSection = (next: 'engineering' | 'everyday') => {
+    const first = CALCULATORS_BY_CATEGORY.find((g) => (next === 'engineering' ? g.category === 'electronica' : g.category !== 'electronica'))?.calcs[0];
+    if (first) c.setActiveTab(first.id);
+  };
+
+  // Sidebar agrupado por categoría dentro de la sección activa.
+  const showCatHeaders = visibleGroups.length > 1;
+  const items = visibleGroups.flatMap((group) => {
     const calcItems = group.calcs
       .map((def) => ({ def, child: childFor(def) }))
       .filter((x) => x.child !== null)
@@ -95,6 +110,14 @@ export function EmbeddedCalculators() {
       <ToolGuide guideId="calculators" />
 
       <Space wrap className={styles.toolbar}>
+        <Segmented
+          value={section}
+          onChange={(val) => switchSection(val as 'engineering' | 'everyday')}
+          options={[
+            { value: 'engineering', label: `${t('categories.electronica')} (${engineeringCount})` },
+            { value: 'everyday', label: `${t('categories.cotidianas')} · ${t('categories.obra')} (${everydayCount})` },
+          ]}
+        />
         <UrlPresets
           storageKey="calculators"
           getQuery={c.getQuery}

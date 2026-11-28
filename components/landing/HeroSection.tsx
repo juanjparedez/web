@@ -81,8 +81,8 @@ function HeroCopy() {
         <Link href={`/${locale}#projects`} className={styles.secondary}>
           {t('secondary')} <ArrowDownOutlined />
         </Link>
-        <Link href={`/${locale}/radio`} className={styles.studioPill}>
-          <WifiOutlined /> {sec('radio')}
+        <Link href={`/${locale}/laboratorio`} className={styles.studioPill}>
+          <WifiOutlined /> {sec('pillarLab')}
         </Link>
       </div>
 

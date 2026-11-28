@@ -35,11 +35,11 @@ export interface LearnSection {
   groups: LearnNavGroup[];
 }
 
-export const KIND_META: Record<LearnKind, { title: string; short: string; icon: string }> = {
-  learn: { title: 'Aprender', short: 'Aprender', icon: '📖' },
-  practice: { title: 'Practicar', short: 'Practicar', icon: '⚡' },
-  exam: { title: 'Examen ENACOM', short: 'Examen', icon: '🎓' },
-  reference: { title: 'Consultar', short: 'Consultar', icon: '📚' },
+export const KIND_META: Record<LearnKind, { title: string; short: string; code: string; icon: string }> = {
+  learn: { title: 'Aprender', short: 'Aprender', code: '01', icon: '01' },
+  practice: { title: 'Practicar', short: 'Practicar', code: '02', icon: '02' },
+  exam: { title: 'Examen ENACOM', short: 'Examen', code: '03', icon: '03' },
+  reference: { title: 'Consultar', short: 'Consultar', code: '04', icon: '04' },
 };
 
 const lessonItems: LearnNavItem[] = radioLessons.map(({ id }, index) => ({
@@ -51,7 +51,7 @@ const lessonItems: LearnNavItem[] = radioLessons.map(({ id }, index) => ({
 const RADIO: LearnSection = {
   id: 'radio',
   title: 'Radioaficionado',
-  icon: '📻',
+  icon: 'RF',
   path: '/radio',
   groups: [
     { kind: 'learn', hint: `${lessonItems.length} lecciones, en orden`, items: lessonItems },
@@ -101,7 +101,7 @@ const RADIO: LearnSection = {
 const MEDICION: LearnSection = {
   id: 'medicion',
   title: 'Medición',
-  icon: '🔧',
+  icon: 'INST',
   path: '/medicion',
   groups: [
     {

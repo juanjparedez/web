@@ -118,7 +118,7 @@ test('the course keeps the official program and its chapter references accessibl
   await page.getByTestId('hub-group-exam').locator(`a[href="${COURSE}/programa"]`).click();
   await expect(page).toHaveURL(`${COURSE}/programa`);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Radioaficionado, de cero a la licencia');
-  await expect(page.locator(`a[href="${COURSE}/a-electricidad"]`).first()).toBeVisible();
+  await expect(page.locator(`main a[href="${COURSE}/a-electricidad"]:visible`).first()).toBeVisible();
   await page.locator(`main a[href="${COURSE}/morse"]:visible`).first().click();
   await expect(page).toHaveURL(`${COURSE}/morse`);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Código Morse');
@@ -217,6 +217,7 @@ test('radio sidebar connects tutorials, the Morse trainers and the instrument be
   await expect(scope).toBeVisible();
   await expect(scope.getByTestId('oscilloscope-vpp')).toContainText('0,60 Vpp');
 
+  await page.getByTestId('section-nav').locator('summary').filter({ hasText: /Practicar/ }).click();
   await page.getByTestId('section-nav').getByRole('link', { name: /Medidor de ROE/ }).click();
   await expect(page).toHaveURL('/es/medicion/instrumentos/roe');
   const swr = page.getByTestId('swr-meter-lab');

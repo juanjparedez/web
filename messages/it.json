@@ -1568,7 +1568,17 @@
             "radio": "Radioamatore",
             "measurement": "Misure e strumenti",
             "radioHub": "Radio e misure",
-            "spectrum": "Spettro EM"
+            "spectrum": "Spettro EM",
+            "pillarHardware": "Hardware",
+            "pillarTools": "Strumenti",
+            "pillarLab": "Laboratorio",
+            "pillarGuides": "Guide",
+            "labHub": "Tutti i simulatori",
+            "morseConsole": "Console Morse (CW)",
+            "dcLab": "Laboratorio circuiti DC",
+            "guidesHub": "Tutte le guide",
+            "enacom": "Esame ENACOM",
+            "radioTutorials": "Baofeng UV-5R e CHIRP"
         }
     },
     "Auth": {
@@ -5566,5 +5576,32 @@
     "Spectrum": {
         "title": "Lo spettro elettromagnetico",
         "description": "Da 1 Hz a 10²⁶ Hz con grafica su GPU: lunghezza d'onda, energia del fotone, atmosfera, l'onda E/B in 3D e la legge di Planck (in spagnolo)."
+    },
+    "LabHub": {
+        "title": "Laboratorio interattivo",
+        "description": "Fisica su GPU in tempo reale, strumenti da banco, simulatori RF, trainer Morse e studio audio direttamente nel browser.",
+        "count": "{count} laboratori interattivi",
+        "searchPlaceholder": "Cerca simulatori, strumenti, GPU, Morse…",
+        "filterLabel": "Filtra per disciplina",
+        "all": "Tutto",
+        "openSection": "Apri sezione",
+        "empty": "Nessun simulatore corrisponde alla ricerca.",
+        "alsoSee": "Anche su OpenHIOS:",
+        "linkWorkbench": "Workbench (58 strumenti)",
+        "linkCalculators": "Calcolatori",
+        "linkGuides": "Guide e corsi"
+    },
+    "GuidesHub": {
+        "title": "Guide e apprendimento tecnico",
+        "description": "Corsi strutturati, programma ENACOM radioamatore, configurazione apparati, guide di cablaggio, devlog e riferimenti.",
+        "count": "{count} guide e riferimenti",
+        "searchPlaceholder": "Cerca corsi, ENACOM, Baofeng, cablaggio, devlog…",
+        "filterLabel": "Filtra per argomento",
+        "all": "Tutto",
+        "empty": "Nessuna guida corrisponde alla ricerca.",
+        "alsoSee": "Passa alla pratica:",
+        "linkLab": "Laboratorio interattivo",
+        "linkProjects": "Progetti hardware",
+        "linkWorkbench": "Workbench"
     }
 }

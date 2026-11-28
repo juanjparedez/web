@@ -1568,7 +1568,17 @@
             "radio": "Radioaficionado",
             "measurement": "Medición e instrumentos",
             "radioHub": "Radio y medición",
-            "spectrum": "Espectro EM"
+            "spectrum": "Espectro EM",
+            "pillarHardware": "Hardware",
+            "pillarTools": "Herramientas",
+            "pillarLab": "Laboratorio",
+            "pillarGuides": "Guías",
+            "labHub": "Todos los simuladores",
+            "morseConsole": "Consola Morse (CW)",
+            "dcLab": "Circuitos DC",
+            "guidesHub": "Todas las guías",
+            "enacom": "Examen ENACOM",
+            "radioTutorials": "Baofeng UV-5R y CHIRP"
         }
     },
     "Auth": {
@@ -5566,5 +5576,32 @@
     "Spectrum": {
         "title": "El espectro electromagnético",
         "description": "Explorá de 1 Hz a 10²⁶ Hz con gráficos en la GPU: longitud de onda, energía del fotón, atmósfera, la onda E/B en 3D y la ley de Planck."
+    },
+    "LabHub": {
+        "title": "Laboratorio interactivo",
+        "description": "Simuladores de física en GPU, instrumentos de banco, RF, entrenadores Morse y estudio de audio corriendo en tu navegador.",
+        "count": "{count} laboratorios interactivos",
+        "searchPlaceholder": "Buscar simuladores, instrumentos, GPU, Morse…",
+        "filterLabel": "Filtrar por disciplina",
+        "all": "Todo",
+        "openSection": "Abrir sección",
+        "empty": "No hay simuladores que coincidan con la búsqueda.",
+        "alsoSee": "También en OpenHIOS:",
+        "linkWorkbench": "Workbench (58 herramientas)",
+        "linkCalculators": "Calculadoras",
+        "linkGuides": "Guías y cursos"
+    },
+    "GuidesHub": {
+        "title": "Guías y aprendizaje técnico",
+        "description": "Cursos paso a paso, programa oficial ENACOM Novicio, configuración de equipos, cableado de hardware, devlog y referencias.",
+        "count": "{count} guías y referencias",
+        "searchPlaceholder": "Buscar cursos, ENACOM, Baofeng, cableado, devlog…",
+        "filterLabel": "Filtrar por tema",
+        "all": "Todo",
+        "empty": "No hay guías que coincidan con la búsqueda.",
+        "alsoSee": "Pasar a la práctica:",
+        "linkLab": "Laboratorio interactivo",
+        "linkProjects": "Proyectos de hardware",
+        "linkWorkbench": "Workbench"
     }
 }

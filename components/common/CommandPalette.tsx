@@ -5,50 +5,13 @@ import { Modal, Input, type InputRef } from 'antd';
 import { SearchOutlined } from '@ant-design/icons';
 import { useLocale, useTranslations } from 'next-intl';
 import { usePathname, useRouter } from 'next/navigation';
-import { workbenchSections, workbenchTools } from '@/config/workbench';
 import { EMPTY_USAGE, readUsage } from '@/lib/workbench/usage';
-import { activityFor, rankEntries } from '@/lib/workbench/discovery';
-import { toolAliases } from '@/lib/workbench/toolProfiles';
+import { rankEntries } from '@/lib/workbench/discovery';
+import { buildCommandEntries } from '@/lib/workbench/commandEntries';
 import { useWorkspaceFavorites } from '@/lib/hooks/useWorkspaceFavorites';
 import { trackWorkbench } from '@/lib/workbench/events';
 
-interface Entry {
-  id?: string;
-  keywords?: string;
-  href: string;
-  label: string;
-  hint: string;
-  group: string;
-}
-
-const STATIC_PAGES = [
-  { key: 'home', href: '' },
-  { key: 'projects', href: '/projects' },
-  { key: 'tools', href: '/tools' },
-  { key: 'maker', href: '/prints' },
-  { key: 'devlog', href: '/blog' },
-  { key: 'stats', href: '/stats' },
-  { key: 'guestbook', href: '/guestbook' },
-  { key: 'about', href: '/colophon' },
-  { key: 'workbench', href: '/workbench' },
-  { key: 'calculators', href: '/calculators' },
-  { key: 'composer', href: '/composer' },
-  { key: 'radio', href: '/radio' },
-  { key: 'pinouts', href: '/pinouts' },
-  { key: 'padWiring', href: '/pinouts/pad' },
-  { key: 'btdacWiring', href: '/pinouts/btdac' },
-  { key: 'speakerWiring', href: '/pinouts/speaker' },
-  { key: 'snippets', href: '/workbench/snippets' },
-  { key: 'settings', href: '/workbench/settings' },
-  { key: 'feedback', href: '/workbench/feedback' },
-  { key: 'random', href: '/workbench?tool=random' },
-];
-
-/**
- * Global Ctrl/Cmd+K launcher. Jump to any workbench tool or key page
- * without going back to the landing. Also opens on a `hios:command-palette`
- * custom event so other UI can trigger it later.
- */
+/** Global Ctrl/Cmd+K launcher across tools, GPU labs, instruments, guides and pages. */
 export function CommandPalette() {
   const locale = useLocale();
   const router = useRouter();
@@ -57,6 +20,7 @@ export function CommandPalette() {
   const packs = useTranslations('Workbench.packs');
   const workbench = useTranslations('Workbench');
   const workspace = useTranslations('Workspace');
+  const sec = useTranslations('Header.sections');
   const favorites = useWorkspaceFavorites();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
@@ -64,44 +28,15 @@ export function CommandPalette() {
   const [usage, setUsage] = useState(EMPTY_USAGE);
   const inputRef = useRef<InputRef>(null);
 
-  const entries = useMemo<Entry[]>(() => {
-    const rank = (id: string) => {
-      const p = usage.pinned.indexOf(id);
-      if (p !== -1) return p;
-      const r = usage.recent.indexOf(id);
-      if (r !== -1) return 100 + r;
-      return 1000;
-    };
-    const tools: Entry[] = workbenchTools
-      .slice()
-      .sort((a, b) => rank(a.id) - rank(b.id))
-      .map((tool) => ({
-        id: tool.id,
-        keywords: `${workspace(`activities.${activityFor(tool)}`)} ${toolAliases[tool.id] ?? ''}`,
-        href: `/${locale}${tool.href}`,
-        label: packs(`${tool.id}.title`),
-        hint: packs(`${tool.id}.description`),
-        group: t('toolsGroup'),
-      }));
-    const pages: Entry[] = STATIC_PAGES.map((p) => ({
-      href: `/${locale}${p.href}`,
-      label: t(`pages.${p.key}`),
-      hint: p.key === 'maker' ? 'STL · 3D' : '',
-      group: t('pagesGroup'),
-    }));
-    const sections: Entry[] = workbenchSections.map((section) => ({
-      href: `/${locale}${section.href}`,
-      label: workbench(`sections.${section.id}.title`),
-      hint: workbench(`sections.${section.id}.description`),
-      group: t('sectionsGroup'),
-    }));
-    return [{ href: `/${locale}/workbench/spaces`, label: workspace('title'), hint: '', group: t('pagesGroup') },
-      { href: `/${locale}/explore`, label: workspace('explore'), hint: '', group: t('pagesGroup') }, ...tools, ...pages, ...sections];
-  }, [locale, packs, t, usage, workbench, workspace]);
+  const entries = useMemo(
+    () => buildCommandEntries({ locale, usage, t, packs, workbench, workspace, sec }),
+    [locale, packs, sec, t, usage, workbench, workspace],
+  );
 
-  const filtered = useMemo(() => {
-    return rankEntries(entries, query, favorites.pinned, usage.recent);
-  }, [entries, query, usage, favorites.pinned]);
+  const filtered = useMemo(
+    () => rankEntries(entries, query, favorites.pinned, usage.recent),
+    [entries, query, usage, favorites.pinned],
+  );
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -138,7 +73,7 @@ export function CommandPalette() {
       setOpen(false);
       if (href !== pathname) router.push(href);
     },
-    [router, pathname, query]
+    [router, pathname, query],
   );
 
   const onListKey = (e: React.KeyboardEvent) => {
@@ -155,15 +90,7 @@ export function CommandPalette() {
   };
 
   return (
-    <Modal
-      open={open}
-      onCancel={() => setOpen(false)}
-      footer={null}
-      closable={false}
-      destroyOnHidden
-      styles={{ body: { padding: 0 } }}
-      width={560}
-    >
+    <Modal open={open} onCancel={() => setOpen(false)} footer={null} closable={false} destroyOnHidden styles={{ body: { padding: 0 } }} width={560}>
       <div style={{ padding: 16 }} onKeyDown={onListKey}>
         <Input
           ref={inputRef}

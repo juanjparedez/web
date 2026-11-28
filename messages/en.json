@@ -1568,7 +1568,17 @@
             "radio": "Ham radio",
             "measurement": "Measurement & instruments",
             "radioHub": "Radio & measurement",
-            "spectrum": "EM spectrum"
+            "spectrum": "EM spectrum",
+            "pillarHardware": "Hardware",
+            "pillarTools": "Tools",
+            "pillarLab": "Laboratory",
+            "pillarGuides": "Guides",
+            "labHub": "All simulators",
+            "morseConsole": "Morse Console (CW)",
+            "dcLab": "DC Circuits Lab",
+            "guidesHub": "All guides",
+            "enacom": "ENACOM Exam",
+            "radioTutorials": "Baofeng UV-5R & CHIRP"
         }
     },
     "Auth": {
@@ -5566,5 +5576,32 @@
     "Spectrum": {
         "title": "The electromagnetic spectrum",
         "description": "Explore from 1 Hz to 10²⁶ Hz with GPU graphics: wavelength, photon energy, the atmosphere, the E/B wave in 3D and Planck's law (in Spanish)."
+    },
+    "LabHub": {
+        "title": "Interactive Laboratory",
+        "description": "Real-time GPU physics, bench instruments, RF simulators, Morse trainers and audio studios running locally in your browser.",
+        "count": "{count} interactive labs",
+        "searchPlaceholder": "Search simulators, instruments, GPU labs, Morse…",
+        "filterLabel": "Filter by discipline",
+        "all": "All",
+        "openSection": "Open section",
+        "empty": "No simulators match that filter.",
+        "alsoSee": "Also in OpenHIOS:",
+        "linkWorkbench": "Workbench (58 tools)",
+        "linkCalculators": "Calculators",
+        "linkGuides": "Guides & courses"
+    },
+    "GuidesHub": {
+        "title": "Guides & Technical Learning",
+        "description": "Structured courses, ENACOM amateur radio syllabus, field equipment setup, hardware wiring guides, devlog and quick references.",
+        "count": "{count} guides & references",
+        "searchPlaceholder": "Search courses, ENACOM, Baofeng, wiring, devlog…",
+        "filterLabel": "Filter by topic",
+        "all": "All",
+        "empty": "No guides match that filter.",
+        "alsoSee": "Jump to practice:",
+        "linkLab": "Interactive Laboratory",
+        "linkProjects": "Open Hardware Projects",
+        "linkWorkbench": "Workbench"
     }
 }
