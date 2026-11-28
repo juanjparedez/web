@@ -72,7 +72,14 @@ function PillarDropdown({
 }) {
   const twoCols = Boolean(group.secondaryItems?.length);
   return (
-    <div className={styles.dropdownGroup}>
+    <div
+      className={styles.dropdownGroup}
+      onBlur={(e) => {
+        if (open && e.relatedTarget && !e.currentTarget.contains(e.relatedTarget as Node)) {
+          onClose();
+        }
+      }}
+    >
       <button
         type="button"
         aria-expanded={open}

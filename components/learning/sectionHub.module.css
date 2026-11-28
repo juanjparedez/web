@@ -17,9 +17,10 @@
   gap: 7px;
   min-height: 36px;
   padding: 6px 13px;
-  border-radius: 8px;
+  border-radius: var(--control-radius-sm, 8px);
   border: 1px solid var(--hios-border);
   background: var(--hios-bg-secondary);
+  box-shadow: var(--panel-bevel, none);
   color: var(--hios-text-secondary);
   font-size: 0.84rem;
   font-weight: 600;
@@ -31,6 +32,14 @@
   border-color: var(--accent);
   color: var(--hios-text);
   background: var(--hios-bg-elevated);
+}
+
+.stripChip:focus-visible,
+.card:focus-visible,
+.stripLabLink:focus-visible,
+.blockLabCta:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .stripCode {
@@ -115,17 +124,17 @@
   flex-direction: column;
   gap: 6px;
   padding: 14px 16px;
-  border-radius: var(--surface-radius, 11px);
+  border-radius: var(--surface-radius, 12px);
   box-shadow: var(--panel-bevel, none);
   border: 1px solid var(--hios-border);
+  border-top: 2px solid color-mix(in srgb, var(--accent) 42%, var(--hios-border));
   background: var(--hios-bg-secondary);
   color: var(--hios-text);
   text-decoration: none;
-  transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+  transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
 }
 
 .card:hover {
-  transform: translateY(-1px);
   border-color: var(--accent);
   background: var(--hios-bg-elevated);
 }
@@ -140,12 +149,11 @@
 .cardArrow {
   font-size: 11px;
   color: var(--hios-text-muted);
-  transition: transform 0.15s ease, color 0.15s ease;
+  transition: color 0.15s ease;
 }
 
 .card:hover .cardArrow {
   color: var(--accent-text);
-  transform: translateX(2px);
 }
 
 .card strong {
@@ -156,7 +164,7 @@
 .marker {
   display: inline-flex;
   padding: 2px 6px;
-  border-radius: 5px;
+  border-radius: var(--control-radius-sm, 5px);
   border: 1px solid var(--hios-border);
   background: var(--hios-bg);
   font: 600 0.7rem/1.3 var(--font-stack-mono);
@@ -167,6 +175,30 @@
   font-size: 0.84rem;
   line-height: 1.48;
   color: var(--hios-text-secondary);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stripChip:active {
+    scale: 0.97;
+  }
+  .card {
+    transition: transform 0.2s var(--studio-ease), border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.2s var(--studio-ease);
+  }
+  .cardArrow {
+    transition: transform 0.18s var(--studio-ease), color 0.15s ease;
+  }
+  @media (hover: hover) {
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--hios-shadow-md), var(--panel-bevel, none);
+    }
+    .card:hover .cardArrow {
+      transform: translateX(3px);
+    }
+  }
+  .card:active {
+    transform: translateY(0) scale(0.99);
+  }
 }
 
 @media (max-width: 580px) {
@@ -185,14 +217,5 @@
   }
   .summary {
     display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .card {
-    transition: none;
-  }
-  .card:hover {
-    transform: none;
   }
 }

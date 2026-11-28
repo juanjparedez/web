@@ -10,6 +10,13 @@ import { GUIDE_CATEGORIES, GUIDE_ENTRIES, type GuideCategoryId } from '@/config/
 import { normalizeSearch } from '@/lib/workbench/discovery';
 import styles from '@/components/lab/labHub.module.css';
 
+const AREA_BY_CATEGORY: Record<GuideCategoryId, string> = {
+  fundamentals: 'knowledge',
+  enacom: 'development',
+  hardware: 'maker',
+  reference: 'software',
+};
+
 export function GuidesHub() {
   const locale = useLocale();
   const t = useTranslations('GuidesHub');
@@ -86,29 +93,36 @@ export function GuidesHub() {
       {sections.length === 0 ? (
         <div className={styles.empty}>{t('empty')}</div>
       ) : (
-        sections.map(({ group, items }) => (
-          <section key={group.id} className={styles.section} aria-labelledby={`guide-${group.id}`}>
-            <header className={styles.sectionHead}>
-              <div className={styles.sectionTitleWrap}>
-                <span className={styles.sectionKicker}>{group.code} / GUÍA</span>
-                <h2 id={`guide-${group.id}`}>{group.label}</h2>
-                <p>{group.summary}</p>
+        <div key={category + query} className={`${styles.sectionsStack} studio-results`}>
+          {sections.map(({ group, items }) => (
+            <section
+              key={group.id}
+              className={styles.section}
+              data-area={AREA_BY_CATEGORY[group.id]}
+              aria-labelledby={`guide-${group.id}`}
+            >
+              <header className={styles.sectionHead}>
+                <div className={styles.sectionTitleWrap}>
+                  <span className={styles.sectionKicker}>{group.code} / GUÍA</span>
+                  <h2 id={`guide-${group.id}`}>{group.label}</h2>
+                  <p>{group.summary}</p>
+                </div>
+              </header>
+              <div className={styles.grid}>
+                {items.map((item) => (
+                  <Link key={item.id} href={`/${locale}${item.href}`} prefetch={false} className={styles.card}>
+                    <div className={styles.cardTop}>
+                      <span className={styles.badge}>{item.badge}</span>
+                      <ArrowRightOutlined className={styles.arrow} aria-hidden />
+                    </div>
+                    <h3>{item.title}</h3>
+                    <p>{item.summary}</p>
+                  </Link>
+                ))}
               </div>
-            </header>
-            <div className={styles.grid}>
-              {items.map((item) => (
-                <Link key={item.id} href={`/${locale}${item.href}`} prefetch={false} className={styles.card}>
-                  <div className={styles.cardTop}>
-                    <span className={styles.badge}>{item.badge}</span>
-                    <ArrowRightOutlined className={styles.arrow} aria-hidden />
-                  </div>
-                  <h3>{item.title}</h3>
-                  <p>{item.summary}</p>
-                </Link>
-              ))}
-            </div>
-          </section>
-        ))
+            </section>
+          ))}
+        </div>
       )}
 
       <div className={styles.crossLinks}>

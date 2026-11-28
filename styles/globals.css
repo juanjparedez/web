@@ -3,6 +3,8 @@
 @import './antd-controls.css';
 
 :root {
+  color-scheme: light;
+  accent-color: var(--accent);
   /* Responsive layout system */
   --layout-gutter: clamp(16px, 4vw, 32px);
   --layout-section-space: clamp(40px, 8vw, 88px);
@@ -54,6 +56,7 @@
   --hios-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
   --hios-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
   --hios-shadow-lg: 0 12px 24px rgba(0, 0, 0, 0.1);
+  --hios-shadow-popover: 0 18px 42px rgba(2, 6, 23, 0.16), 0 0 0 1px rgba(2, 6, 23, 0.04);
 
   /* Transitions */
   --hios-transition-fast: 0.15s ease;
@@ -102,6 +105,7 @@
 /* Dark mode overrides */
 .dark,
 [data-theme='dark'] {
+  color-scheme: dark;
   --hios-bg: #0b0e14;
   --hios-bg-secondary: #11151d;
   --hios-bg-elevated: #151a24;
@@ -121,6 +125,7 @@
   --hios-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
   --hios-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.3);
   --hios-shadow-lg: 0 12px 24px rgba(0, 0, 0, 0.4);
+  --hios-shadow-popover: 0 20px 44px rgba(2, 6, 23, 0.46), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
 
   /* Pinout role colors (dark) */
   --pw-role-io: #58a6ff;
@@ -548,7 +553,7 @@ a {
 }
 
 a:hover {
-  color: var(--hios-primary);
+  color: var(--accent-text);
 }
 
 /* Selection y focus siguen el accent configurable */
@@ -562,23 +567,30 @@ a:hover {
   outline-offset: 2px;
 }
 
-/* Scrollbar styling */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+/* Standard scrollbar colors (no transition to avoid WebKit flicker) */
+:root {
+  scrollbar-color: var(--hios-text-muted) var(--hios-bg-secondary);
 }
 
-::-webkit-scrollbar-track {
-  background: var(--hios-bg-secondary);
-}
+/* Legacy fallback only where standard scrollbar-color is unsupported */
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
 
-::-webkit-scrollbar-thumb {
-  background: var(--hios-text-muted);
-  border-radius: 4px;
-}
+  ::-webkit-scrollbar-track {
+    background: var(--hios-bg-secondary);
+  }
 
-::-webkit-scrollbar-thumb:hover {
-  background: var(--hios-text-secondary);
+  ::-webkit-scrollbar-thumb {
+    background: var(--hios-text-muted);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--hios-text-secondary);
+  }
 }
 
 @property --inner-size {

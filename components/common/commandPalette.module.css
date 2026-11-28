@@ -1,0 +1,108 @@
+.shell {
+  padding: 14px;
+  background: var(--hios-bg-elevated);
+  border-radius: var(--control-radius, 12px);
+  box-shadow: var(--panel-bevel, none);
+}
+
+.list {
+  margin-top: 10px;
+  max-height: min(380px, 56dvh);
+  overflow-y: auto;
+  display: grid;
+  gap: 2px;
+}
+
+.empty {
+  padding: 28px 12px;
+  text-align: center;
+  color: var(--hios-text-muted);
+  font-size: 13px;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  padding: 9px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--control-radius-sm, 8px);
+  background: transparent;
+  color: var(--hios-text);
+  cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.itemActive {
+  background: color-mix(in srgb, var(--accent) 13%, var(--hios-bg-secondary));
+  border-color: color-mix(in srgb, var(--accent) 36%, var(--hios-border));
+}
+
+.itemCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.itemLabel {
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--hios-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.itemActive .itemLabel {
+  color: var(--accent-text);
+}
+
+.itemHint {
+  font-size: 12px;
+  color: var(--hios-text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.itemGroup {
+  flex: none;
+  padding: 2px 7px;
+  border-radius: var(--control-radius-sm, 4px);
+  border: 1px solid var(--hios-border);
+  background: var(--hios-bg-secondary);
+  font-family: var(--font-stack-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--hios-text-muted);
+}
+
+.itemActive .itemGroup {
+  color: var(--accent-text);
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--hios-border));
+}
+
+.footer {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--hios-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-stack-mono);
+  font-size: 10.5px;
+  color: var(--hios-text-muted);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .item:active {
+    scale: 0.99;
+  }
+}

@@ -10,6 +10,7 @@ import { rankEntries } from '@/lib/workbench/discovery';
 import { buildCommandEntries } from '@/lib/workbench/commandEntries';
 import { useWorkspaceFavorites } from '@/lib/hooks/useWorkspaceFavorites';
 import { trackWorkbench } from '@/lib/workbench/events';
+import styles from './commandPalette.module.css';
 
 /** Global Ctrl/Cmd+K launcher across tools, GPU labs, instruments, guides and pages. */
 export function CommandPalette() {
@@ -90,8 +91,8 @@ export function CommandPalette() {
   };
 
   return (
-    <Modal open={open} onCancel={() => setOpen(false)} footer={null} closable={false} destroyOnHidden styles={{ body: { padding: 0 } }} width={560}>
-      <div style={{ padding: 16 }} onKeyDown={onListKey}>
+    <Modal open={open} onCancel={() => setOpen(false)} footer={null} closable={false} destroyOnHidden styles={{ body: { padding: 0 } }} width={580}>
+      <div className={styles.shell} onKeyDown={onListKey}>
         <Input
           ref={inputRef}
           size="large"
@@ -101,9 +102,9 @@ export function CommandPalette() {
           onChange={(e) => setQuery(e.target.value)}
           allowClear
         />
-        <div style={{ marginTop: 12, maxHeight: 360, overflowY: 'auto' }}>
+        <div className={styles.list}>
           {filtered.length === 0 ? (
-            <div style={{ padding: '24px 8px', textAlign: 'center', opacity: 0.6 }}>{t('empty')}</div>
+            <div className={styles.empty}>{t('empty')}</div>
           ) : (
             filtered.map((e, i) => (
               <button
@@ -111,27 +112,21 @@ export function CommandPalette() {
                 type="button"
                 onMouseEnter={() => setActive(i)}
                 onClick={() => go(e.href)}
-                style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: 2,
-                  width: '100%',
-                  textAlign: 'left',
-                  padding: '10px 12px',
-                  border: 'none',
-                  borderRadius: 10,
-                  cursor: 'pointer',
-                  background: i === active ? 'color-mix(in srgb, var(--accent) 16%, transparent)' : 'transparent',
-                }}
+                className={`${styles.item} ${i === active ? styles.itemActive : ''}`}
               >
-                <span style={{ fontWeight: 600, fontSize: 14 }}>{e.label}</span>
-                {e.hint ? <span style={{ fontSize: 12, opacity: 0.65 }}>{e.hint}</span> : null}
-                <span style={{ fontSize: 10, textTransform: 'uppercase', letterSpacing: 0.4, opacity: 0.45 }}>{e.group}</span>
+                <span className={styles.itemCopy}>
+                  <span className={styles.itemLabel}>{e.label}</span>
+                  {e.hint ? <span className={styles.itemHint}>{e.hint}</span> : null}
+                </span>
+                <span className={styles.itemGroup}>{e.group}</span>
               </button>
             ))
           )}
         </div>
-        <div style={{ marginTop: 10, fontSize: 11, opacity: 0.5, textAlign: 'right' }}>{t('hint')}</div>
+        <div className={styles.footer}>
+          <span>{filtered.length}</span>
+          <span>{t('hint')}</span>
+        </div>
       </div>
     </Modal>
   );

@@ -43,6 +43,10 @@ Header (escritorio), Drawer (móvil), Footer (4 columnas) y `Cmd+K` comparten ex
 - **Compatibilidad de URLs:**
   - Todas las URLs históricas (`/radio/...`, `/medicion/...`, `/espectro/...`, `/calculators`, `/composer`, `/workbench/...`) permanecen activas o con redirección limpia.
   - Toda ruta pública nueva debe añadirse a `app/sitemap.ts` y quedar alcanzable por enlaces desde `/[locale]`.
+- **Consistencia de Skins, Tokens y Movimiento (`datasheet`, `terminal`, `blueprint`, `neon`, `pastel`, `win98` × `light`/`dark`):**
+  - Nunca hardcodear fondos/textos (`#0e141f`, `#334155`, `#cbd5e1`) ni radios fijos en superficies/controles: usar siempre `--hios-bg`, `--hios-bg-secondary`, `--hios-bg-elevated`, `--hios-border`, `--hios-shadow-popover`, `--surface-radius`, `--control-radius`, `--control-radius-sm` y `--panel-bevel`.
+  - Mantener `color-scheme` sincronizado en `:root`/`[data-theme='dark']` y `<meta name="color-scheme">` para chrome nativo y scrollbars.
+  - Optar a animaciones de movimiento (escalado de apertura, lift en hover, `:active` táctil, rotación de chevrones) exclusivamente dentro de `@media (prefers-reduced-motion: no-preference)` y acotar hover-lifts a `@media (hover: hover)`.
 
 ## 3. Roadmap sustentable para próximas iteraciones
 

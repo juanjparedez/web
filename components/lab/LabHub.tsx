@@ -10,6 +10,14 @@ import { LAB_DISCIPLINES, LAB_ENTRIES, type LabDiscipline } from '@/config/lab-c
 import { normalizeSearch } from '@/lib/workbench/discovery';
 import styles from './labHub.module.css';
 
+const AREA_BY_DISCIPLINE: Record<LabDiscipline, string> = {
+  physics: 'knowledge',
+  instruments: 'maker',
+  rf: 'development',
+  morse: 'software',
+  audio: 'audio',
+};
+
 export function LabHub() {
   const locale = useLocale();
   const t = useTranslations('LabHub');
@@ -86,34 +94,41 @@ export function LabHub() {
       {sections.length === 0 ? (
         <div className={styles.empty}>{t('empty')}</div>
       ) : (
-        sections.map(({ group, items }) => (
-          <section key={group.id} className={styles.section} aria-labelledby={`lab-${group.id}`}>
-            <header className={styles.sectionHead}>
-              <div className={styles.sectionTitleWrap}>
-                <span className={styles.sectionKicker}>{group.code} / LAB</span>
-                <h2 id={`lab-${group.id}`}>{group.label}</h2>
-                <p>{group.summary}</p>
+        <div key={discipline + query} className={`${styles.sectionsStack} studio-results`}>
+          {sections.map(({ group, items }) => (
+            <section
+              key={group.id}
+              className={styles.section}
+              data-area={AREA_BY_DISCIPLINE[group.id]}
+              aria-labelledby={`lab-${group.id}`}
+            >
+              <header className={styles.sectionHead}>
+                <div className={styles.sectionTitleWrap}>
+                  <span className={styles.sectionKicker}>{group.code} / LAB</span>
+                  <h2 id={`lab-${group.id}`}>{group.label}</h2>
+                  <p>{group.summary}</p>
+                </div>
+                {group.hubHref ? (
+                  <Link href={`/${locale}${group.hubHref}`} prefetch={false} className={styles.sectionLink}>
+                    {t('openSection')} <ArrowRightOutlined aria-hidden />
+                  </Link>
+                ) : null}
+              </header>
+              <div className={styles.grid}>
+                {items.map((item) => (
+                  <Link key={item.id} href={`/${locale}${item.href}`} prefetch={false} className={styles.card}>
+                    <div className={styles.cardTop}>
+                      <span className={styles.badge}>{item.badge}</span>
+                      <ArrowRightOutlined className={styles.arrow} aria-hidden />
+                    </div>
+                    <h3>{item.title}</h3>
+                    <p>{item.summary}</p>
+                  </Link>
+                ))}
               </div>
-              {group.hubHref ? (
-                <Link href={`/${locale}${group.hubHref}`} prefetch={false} className={styles.sectionLink}>
-                  {t('openSection')} <ArrowRightOutlined aria-hidden />
-                </Link>
-              ) : null}
-            </header>
-            <div className={styles.grid}>
-              {items.map((item) => (
-                <Link key={item.id} href={`/${locale}${item.href}`} prefetch={false} className={styles.card}>
-                  <div className={styles.cardTop}>
-                    <span className={styles.badge}>{item.badge}</span>
-                    <ArrowRightOutlined className={styles.arrow} aria-hidden />
-                  </div>
-                  <h3>{item.title}</h3>
-                  <p>{item.summary}</p>
-                </Link>
-              ))}
-            </div>
-          </section>
-        ))
+            </section>
+          ))}
+        </div>
       )}
 
       <div className={styles.crossLinks}>

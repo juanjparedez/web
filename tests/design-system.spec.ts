@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const sections = ['workbench', 'explore', 'workbench/spaces', 'projects', 'projects/pad', 'projects/pad/software', 'blog', 'pinouts', 'pinouts/pad', 'prints', 'tools', 'stats', 'colophon', 'workbench/settings', 'workbench/tone-generator'];
+const sections = ['workbench', 'explore', 'laboratorio', 'guias', 'radio', 'medicion', 'workbench/spaces', 'projects', 'projects/pad', 'projects/pad/software', 'blog', 'pinouts', 'pinouts/pad', 'prints', 'tools', 'stats', 'colophon', 'workbench/settings', 'workbench/tone-generator'];
 
 for (const [theme, skin, width] of [['dark', 'datasheet', 1440], ['light', 'datasheet', 390], ['dark', 'blueprint', 320]] as const) {
   test(`shared design fits ${theme}/${skin} at ${width}`, async ({ page }) => {
