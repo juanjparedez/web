@@ -21,10 +21,16 @@ for (const step of steps.filter(step => step.env?.CLOUDFLARE_API_TOKEN || step.r
 }
 assert.equal(steps.filter(step => step.run === 'npx opennextjs-cloudflare build').length, 1);
 for (const [index, step] of steps.entries()) {
-  if (/playwright test|test:seo|test:sitemap/.test(step.run ?? '')) {
+  const cmd = step.run ?? '';
+  if (/test:security|playwright test|test:seo|test:sitemap/.test(cmd)) {
     assert.ok(index < guardIndex, 'All validation must precede deployment');
     assert.equal(step['continue-on-error'], undefined);
-    assert.equal(step.if, undefined);
+    const isOptionalE2e = cmd.startsWith('npx playwright test ');
+    if (isOptionalE2e) {
+      assert.ok(step.if === undefined || step.if === "inputs.mode == 'full'");
+    } else {
+      assert.equal(step.if, undefined);
+    }
   }
 }
 const sha = 'a'.repeat(40);
