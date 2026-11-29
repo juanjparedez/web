@@ -81,14 +81,14 @@ export function ComposerEditor({ c }: { c: ComposerState }) {
                 >
                   {showGhostNotes ? 'Ocultar otras pistas' : 'Ver otras pistas'}
                 </Button>
-                <Segmented
+                <Select
                   aria-label="Carril bajo el piano roll"
                   value={lane}
                   onChange={setLane}
                   options={[
-                    { value: 'velocity', label: 'Intensidad' },
-                    { value: 'pan', label: 'Paneo' },
-                    { value: 'offset', label: 'Retraso' },
+                    { value: 'velocity', label: 'Carril: Intensidad' },
+                    { value: 'pan', label: 'Carril: Paneo' },
+                    { value: 'offset', label: 'Carril: Retraso' },
                     { value: 'none', label: 'Sin carril' },
                   ]}
                 />
