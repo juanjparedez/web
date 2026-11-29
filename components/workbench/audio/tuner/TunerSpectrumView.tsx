@@ -1,5 +1,13 @@
 'use client';
-import { useEffect, useRef } from 'react';
+
+import { useCallback, useEffect, useRef } from 'react';
+import { drawPhosphorPolyline, drawScopeReticle, VIZ_SCREEN } from '@/lib/viz/plot2d';
+import {
+  syncCanvasBuffer,
+  useCanvasResize,
+  useStageActive,
+  useStageLoop,
+} from '@/lib/viz/stageLifecycle';
 
 interface Props {
   analyser: AnalyserNode | null;
@@ -8,83 +16,127 @@ interface Props {
   detected: { frequency: number; clarity: number } | null;
 }
 
-export function TunerSpectrumView({ analyser, active, inTune, detected }: Props) {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+const BAND_MIN_HZ = 50;
+const BAND_MAX_HZ = 1200;
+const TICKS = [82, 110, 220, 440, 880];
 
-  useEffect(() => {
+export function TunerSpectrumView({ analyser, active, inTune, detected }: Props) {
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const bufferRef = useRef<Uint8Array<ArrayBuffer> | null>(null);
+  const stageActive = useStageActive(canvasRef);
+
+  const drawFrame = useCallback(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
+    const { cssWidth, cssHeight, dpr } = syncCanvasBuffer(canvas);
     const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+    if (!ctx || cssWidth <= 0 || cssHeight <= 0) return;
 
+    ctx.save();
+    ctx.scale(dpr, dpr);
+    drawScopeReticle(ctx, cssWidth, cssHeight, { cols: 8, rows: 4, centerCrosshair: false, subTicks: false });
+
+    const baseline = cssHeight - 18;
     if (!active || !analyser) {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      drawPhosphorPolyline(ctx, [[0, baseline], [cssWidth, baseline]], VIZ_SCREEN.axis, 1.2, 0.1);
+      ctx.restore();
       return;
     }
 
-    const buffer = new Uint8Array(analyser.frequencyBinCount);
-    let frame = 0;
-    const sampleRate = analyser.context.sampleRate;
-    const binHz = sampleRate / analyser.fftSize;
+    if (!bufferRef.current || bufferRef.current.length !== analyser.frequencyBinCount) {
+      bufferRef.current = new Uint8Array(analyser.frequencyBinCount);
+    }
+    const buffer = bufferRef.current;
+    analyser.getByteFrequencyData(buffer);
 
-    const render = () => {
-      analyser.getByteFrequencyData(buffer);
-      const w = canvas.width;
-      const h = canvas.height;
-      ctx.clearRect(0, 0, w, h);
+    const binHz = analyser.context.sampleRate / analyser.fftSize;
+    const minBin = Math.max(1, Math.floor(BAND_MIN_HZ / binHz));
+    const maxBin = Math.min(buffer.length - 1, Math.ceil(BAND_MAX_HZ / binHz));
+    const binCount = Math.max(1, maxBin - minBin);
 
-      // Focus on musical range 50 Hz to 1200 Hz
-      const minBin = Math.max(1, Math.floor(50 / binHz));
-      const maxBin = Math.min(buffer.length - 1, Math.ceil(1200 / binHz));
-      const binCount = maxBin - minBin;
-      const barWidth = w / binCount;
+    const points: [number, number][] = [];
+    for (let i = minBin; i <= maxBin; i += 1) {
+      const val = (buffer[i] ?? 0) / 255;
+      const x = ((i - minBin) / binCount) * cssWidth;
+      const y = baseline - val * (cssHeight - 30);
+      points.push([x, y]);
+    }
 
-      for (let i = minBin; i <= maxBin; i++) {
-        const val = buffer[i] / 255;
-        const barH = val * (h - 24);
-        const x = (i - minBin) * barWidth;
-        const y = h - barH - 18;
+    if (points.length >= 2) {
+      const fillGrad = ctx.createLinearGradient(0, 12, 0, baseline);
+      fillGrad.addColorStop(0, inTune ? 'rgba(52, 211, 153, 0.25)' : 'rgba(56, 189, 248, 0.22)');
+      fillGrad.addColorStop(1, 'rgba(56, 189, 248, 0.02)');
+      ctx.beginPath();
+      ctx.moveTo(0, baseline);
+      for (const [x, y] of points) ctx.lineTo(x, y);
+      ctx.lineTo(cssWidth, baseline);
+      ctx.closePath();
+      ctx.fillStyle = fillGrad;
+      ctx.fill();
 
-        const freq = i * binHz;
-        const isFund = detected && Math.abs(freq - detected.frequency) < binHz * 1.5;
+      drawPhosphorPolyline(
+        ctx,
+        points,
+        inTune ? VIZ_SCREEN.traceAccent : VIZ_SCREEN.tracePrimary,
+        1.8,
+        0.22,
+      );
+    }
 
-        ctx.fillStyle = isFund
-          ? inTune ? '#22c55e' : '#f59e0b'
-          : 'rgba(20, 184, 166, 0.45)';
-        ctx.fillRect(x, y, Math.max(1.5, barWidth - 1), barH);
-      }
+    if (detected && detected.frequency >= BAND_MIN_HZ && detected.frequency <= BAND_MAX_HZ) {
+      const markerX = ((detected.frequency / binHz - minBin) / binCount) * cssWidth;
+      ctx.strokeStyle = inTune ? VIZ_SCREEN.traceAccent : VIZ_SCREEN.traceSecondary;
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(markerX, 8);
+      ctx.lineTo(markerX, baseline);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
 
-      // Draw frequency markers
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
-      ctx.font = '10px monospace';
-      const ticks = [82, 110, 220, 440, 880];
-      ticks.forEach((f) => {
-        if (f >= 50 && f <= 1200) {
-          const x = ((f / binHz - minBin) / binCount) * w;
-          ctx.fillText(`${f}`, Math.min(w - 24, Math.max(2, x - 10)), h - 4);
-        }
-      });
+    ctx.fillStyle = VIZ_SCREEN.textDim;
+    ctx.font = '600 10px ui-monospace, Menlo, monospace';
+    ctx.textAlign = 'center';
+    for (const f of TICKS) {
+      const x = ((f / binHz - minBin) / binCount) * cssWidth;
+      ctx.fillText(`${f}`, Math.min(cssWidth - 16, Math.max(16, x)), cssHeight - 5);
+    }
+    ctx.restore();
+  }, [active, analyser, detected, inTune]);
 
-      frame = requestAnimationFrame(render);
-    };
+  useEffect(() => {
+    drawFrame();
+  }, [drawFrame]);
 
-    frame = requestAnimationFrame(render);
-    return () => cancelAnimationFrame(frame);
-  }, [active, analyser, inTune, detected]);
+  useCanvasResize(canvasRef, drawFrame);
+  useStageLoop(active && !!analyser && stageActive, drawFrame);
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 6, width: '100%' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, fontFamily: 'var(--font-stack-mono)', color: 'var(--hios-text-secondary)' }}>
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          fontSize: 11,
+          fontFamily: 'var(--font-stack-mono)',
+          color: 'var(--hios-text-secondary)',
+        }}
+      >
         <span>ESPECTRO FFT · 50 Hz — 1.2 kHz</span>
-        <span style={{ color: inTune ? '#22c55e' : detected ? '#f59e0b' : undefined }}>
+        <span style={{ color: inTune ? VIZ_SCREEN.traceAccent : detected ? VIZ_SCREEN.traceSecondary : undefined }}>
           {detected ? `Pico: ${detected.frequency.toFixed(1)} Hz` : 'Esperando audio…'}
         </span>
       </div>
       <canvas
         ref={canvasRef}
-        width={420}
-        height={160}
-        style={{ width: '100%', height: 160, background: '#0a0d14', borderRadius: 10, border: '1px solid rgba(255,255,255,0.08)' }}
+        style={{
+          display: 'block',
+          width: '100%',
+          height: 160,
+          borderRadius: 10,
+          border: '1px solid var(--hios-border)',
+        }}
       />
     </div>
   );

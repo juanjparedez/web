@@ -58,7 +58,7 @@ export default function LabBeat() {
           onClick={() => setSong(current => randomizeLandingBeat(current))}
           aria-label={q('random')}
         >
-          🎲 {q('random')}
+          {q('random')}
         </button>
       </div>
       <label>BPM <input aria-label="BPM" type="number" min="80" max="180" value={song.bpm}

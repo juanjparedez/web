@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useTranslations } from 'next-intl';
 import { PauseOutlined, CaretRightOutlined, SoundOutlined } from '@ant-design/icons';
+import { prefersReducedMotion, useStageActive, useStageLoop } from '@/lib/viz/stageLifecycle';
 import { signalShapes, waveform, type LabSignalState } from './useLabSignal';
 import styles from '@/components/ui/instrument.module.css';
 
@@ -50,37 +51,30 @@ export function SignalReadout({ signal }: { signal: LabSignalState }) {
 }
 
 export function SignalScreen({ signal }: { signal: LabSignalState }) {
+  const screenRef = useRef<HTMLDivElement>(null);
   const glowRef = useRef<SVGPathElement>(null);
   const waveRef = useRef<SVGPathElement>(null);
   const tracerRef = useRef<SVGPathElement>(null);
   const phaseRef = useRef(0);
+  const stageActive = useStageActive(screenRef);
+
+  const applyPath = (d: string) => {
+    glowRef.current?.setAttribute('d', d);
+    waveRef.current?.setAttribute('d', d);
+    tracerRef.current?.setAttribute('d', d);
+  };
 
   useEffect(() => {
-    const syncStatic = () => {
-      const d = waveform(signal.frequency, signal.shape, phaseRef.current);
-      glowRef.current?.setAttribute('d', d);
-      waveRef.current?.setAttribute('d', d);
-      tracerRef.current?.setAttribute('d', d);
-    };
-    syncStatic();
+    applyPath(waveform(signal.frequency, signal.shape, phaseRef.current));
+  }, [signal.frequency, signal.shape]);
 
-    if (signal.paused) return;
-
-    let frame = 0;
-    const tick = () => {
-      phaseRef.current -= 0.045 * (signal.frequency / 440);
-      const d = waveform(signal.frequency, signal.shape, phaseRef.current);
-      glowRef.current?.setAttribute('d', d);
-      waveRef.current?.setAttribute('d', d);
-      tracerRef.current?.setAttribute('d', d);
-      frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [signal.frequency, signal.shape, signal.paused]);
+  useStageLoop(stageActive && !signal.paused && !prefersReducedMotion(), (_elapsed, dt) => {
+    phaseRef.current -= 2.7 * dt * (signal.frequency / 440);
+    applyPath(waveform(signal.frequency, signal.shape, phaseRef.current));
+  });
 
   return (
-    <div className={styles.screen}>
+    <div ref={screenRef} className={styles.screen}>
       <span className={styles.screenLabel}>CH 01 / {signal.shape.toUpperCase()}</span>
       <svg viewBox="0 0 460 230" aria-hidden="true" className={styles.scope} data-signal-wave>
         <path d="M20 115H440M230 20V210" className={styles.axis} />
