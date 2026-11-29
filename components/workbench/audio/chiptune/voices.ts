@@ -3,6 +3,7 @@
  * `sound` y ya cargó, synth si no. Lo usan el playback, el render offline y el
  * preview, así lo que se escucha y lo que se exporta coinciden.
  */
+import { createMasterChain, type MasterChain } from '@/lib/audio/runtime';
 import { midiToFreq } from '@/lib/workbench/noteFreq';
 import type { ChiptuneTrack } from '@/lib/workbench/chiptune';
 import { scheduleSample } from './sampler';
@@ -37,15 +38,6 @@ export function scheduleTrackNote(
 }
 
 /** Limitador suave en el master: con samples y varias capas la suma puede pasarse de 0 dBFS. */
-export function createMasterBus(ctx: BaseAudioContext, volume: number): { input: GainNode; output: AudioNode } {
-  const input = ctx.createGain();
-  input.gain.value = volume;
-  const limiter = ctx.createDynamicsCompressor();
-  limiter.threshold.value = -4;
-  limiter.knee.value = 6;
-  limiter.ratio.value = 12;
-  limiter.attack.value = 0.003;
-  limiter.release.value = 0.2;
-  input.connect(limiter);
-  return { input, output: limiter };
+export function createMasterBus(ctx: BaseAudioContext, volume: number, withAnalyser = false): MasterChain {
+  return createMasterChain(ctx, volume, withAnalyser);
 }

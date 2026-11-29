@@ -37,6 +37,22 @@
   gap: 8px;
 }
 
+@media (max-width: 1000px) {
+  .trackList {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 6px;
+  }
+  .trackCard {
+    flex: 0 0 auto;
+    min-width: 176px;
+  }
+  .quickBtn {
+    width: 32px;
+    height: 32px;
+  }
+}
+
 .trackCard {
   display: flex;
   align-items: center;

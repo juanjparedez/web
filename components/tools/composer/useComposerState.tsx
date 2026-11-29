@@ -73,7 +73,7 @@ export function useComposerState() {
     if (song.tracks.some(track => track.notes.some(note => note.id === saved.selectedNoteId))) setSelectedNoteId(saved.selectedNoteId);
   });
 
-  const { isPlaying, loop, play, stop, toggleLoop, metronome, toggleMetronome, getPlayheadTicks, previewNote, masterVolume, setMasterVolume, seek, playbackError } = usePlayback(song);
+  const { isPlaying, loop, play, stop, toggleLoop, metronome, toggleMetronome, getPlayheadTicks, getAnalyser, previewNote, masterVolume, setMasterVolume, seek, playbackError } = usePlayback(song);
 
   // --- historia (undo/redo) con coalescing de ediciones rápidas (drags) ------
   const songRef = useRef(song);
@@ -535,7 +535,7 @@ export function useComposerState() {
   return {
     song, activeTrackId, selectedNoteId, rendering, deviceCopied, contextHolder,
     setScale, transpose, varyActiveMelody,
-    isPlaying, loop, play, stop, toggleLoop, metronome, toggleMetronome, getPlayheadTicks, seek, playbackError, previewNote,
+    isPlaying, loop, play, stop, toggleLoop, metronome, toggleMetronome, getPlayheadTicks, getAnalyser, seek, playbackError, previewNote,
     masterVolume, setMasterVolume,
     canUndo: past.current.length > 0, canRedo: future.current.length > 0, undo, redo,
     setActiveTrackId: changeActiveTrack, setSelectedNoteId, selectNote,

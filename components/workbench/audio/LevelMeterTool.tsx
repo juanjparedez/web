@@ -1,8 +1,9 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Alert, Button, Card, Space, Typography } from 'antd';
 import { AudioOutlined, StopOutlined } from '@ant-design/icons';
+import { useStageActive, useStageLoop } from '@/lib/viz/stageLifecycle';
 import { ToolHeader } from '../ToolHeader';
 import { useMicAnalyser } from './useMicAnalyser';
 import workbenchStyles from '../workbench.module.css';
@@ -24,7 +25,10 @@ export function LevelMeterTool() {
   const { active, getAnalyser } = mic;
   const [level, setLevel] = useState(MIN_DB);
   const [peak, setPeak] = useState(MIN_DB);
-  const frameRef = useRef<number | null>(null);
+  const hostRef = useRef<HTMLDivElement | null>(null);
+  const samplesRef = useRef(new Float32Array(2048));
+  const lastSyncRef = useRef(0);
+  const stageActive = useStageActive(hostRef);
 
   useEffect(() => {
     if (!active) {
@@ -32,28 +36,31 @@ export function LevelMeterTool() {
       return;
     }
     setPeak(MIN_DB);
-    const data = new Float32Array(2048);
-    const tick = () => {
-      const analyser = getAnalyser();
-      if (analyser) {
-        analyser.getFloatTimeDomainData(data);
-        const rms = Math.sqrt(data.reduce((sum, sample) => sum + sample * sample, 0) / data.length);
-        const nextLevel = dbFromRms(rms);
-        setLevel(nextLevel);
-        setPeak((currentPeak) => Math.max(nextLevel, currentPeak - 0.12));
-      }
-      frameRef.current = requestAnimationFrame(tick);
-    };
-    frameRef.current = requestAnimationFrame(tick);
-    return () => {
-      if (frameRef.current) cancelAnimationFrame(frameRef.current);
-    };
-  }, [active, getAnalyser]);
+  }, [active]);
+
+  const sampleLevel = useCallback(() => {
+    const analyser = getAnalyser();
+    if (!analyser) return;
+    const data = samplesRef.current;
+    analyser.getFloatTimeDomainData(data);
+    let sumSq = 0;
+    for (let i = 0; i < data.length; i += 1) sumSq += data[i] * data[i];
+    const nextLevel = dbFromRms(Math.sqrt(sumSq / data.length));
+    const now = performance.now();
+    if (now - lastSyncRef.current >= 50) {
+      lastSyncRef.current = now;
+      setLevel(nextLevel);
+      setPeak((currentPeak) => Math.max(nextLevel, currentPeak - 0.35));
+    }
+  }, [getAnalyser]);
+
+  useStageLoop(active && stageActive, sampleLevel);
 
   const levelPercent = percentFromDb(level);
   const peakPercent = percentFromDb(peak);
 
   return (
+    <div ref={hostRef}>
     <Space direction="vertical" size={20} className={workbenchStyles.stackFull}>
       <ToolHeader
         eyebrow="Audio Lab"
@@ -107,5 +114,6 @@ export function LevelMeterTool() {
         </Card>
       </div>
     </Space>
+    </div>
   );
 }

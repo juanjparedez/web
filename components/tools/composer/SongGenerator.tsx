@@ -33,10 +33,6 @@ const SOUND_OPTIONS = [
   { value: 'retro', label: 'Retro (synth)' },
 ];
 
-const STYLE_ICONS: Record<SongStyle, string> = {
-  adventure: '🗺️', arcade: '👾', dream: '🌙', synthwave: '🌆', cyberpunk: '⚡', rock: '🎸', hiphop: '🥁',
-};
-
 export function SongGenerator({ c }: { c: ComposerState }) {
   const [style, setStyle] = useState<SongStyle>('adventure');
   const [root, setRoot] = useState(0);
@@ -79,7 +75,7 @@ export function SongGenerator({ c }: { c: ComposerState }) {
           title={role ? 'Nueva versión de la pista activa con la misma armonía' : 'Generá una idea y elegí una de sus pistas'}>
           Regenerar solo la pista activa
         </Button>
-        <Button onClick={c.varyActiveMelody} title="Crea una variación melódica sobre la pista activa">✨ Mutar melodía</Button>
+        <Button onClick={c.varyActiveMelody} title="Crea una variación melódica sobre la pista activa">Mutar melodía</Button>
         <span className={styles.hint}>Tocá un preset rápido arriba o ajustá los parámetros. Podés Deshacer (Ctrl+Z) en cualquier momento.</span>
       </div>
     </div>
@@ -117,7 +113,7 @@ function StylePresets({ active, onPick }: { active: SongStyle; onPick: (s: SongS
       {(Object.entries(SONG_STYLES) as [SongStyle, (typeof SONG_STYLES)[SongStyle]][]).map(([key, item]) => (
         <button key={key} type="button" className={`${styles.styleChip} ${active === key ? styles.styleChipActive : ''}`}
           aria-pressed={active === key} onClick={() => onPick(key)}>
-          <span className={styles.styleChipTitle}>{STYLE_ICONS[key]} {item.label}</span>
+          <span className={styles.styleChipTitle}>{item.label}</span>
           <span className={styles.styleChipMeta}>{item.bpm[0]}–{item.bpm[1]} BPM · {item.mode === 'minor' ? 'Menor' : 'Mayor'}</span>
         </button>
       ))}

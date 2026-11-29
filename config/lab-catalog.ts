@@ -64,8 +64,7 @@ const MORSE_ENTRIES: LabEntry[] = MORSE_TRAINERS.map((trainer) => ({
 }));
 
 const AUDIO_ENTRIES: LabEntry[] = [
-  { id: 'audio-composer', discipline: 'audio', href: '/composer', badge: '8-BIT', title: 'Compositor Chiptune', summary: 'Piano roll retro, generador procedural y exportación MIDI, WAV y MP3.', keywords: 'chiptune compositor 8-bit midi wav mp3 musica sintetizador' },
-  { id: 'audio-beatmaker', discipline: 'audio', href: '/workbench/beatmaker', badge: 'DAW', title: 'Beatmaker 808', summary: 'Secuenciador urbano de 16 pasos con 808 sub-bass, trap y boombap.', keywords: 'beatmaker 808 bateria looper daw ritmos' },
+  { id: 'audio-composer', discipline: 'audio', href: '/composer', badge: 'SYNTH', title: 'Estudio Synth & Secuenciador', summary: 'Piano roll, grilla de batería, teclado táctil, generador procedural y exportación MIDI, WAV y MP3.', keywords: 'chiptune compositor 8-bit drum bateria sintetizador teclado midi wav mp3 musica' },
   { id: 'audio-jam', discipline: 'audio', href: '/workbench/jam-station', badge: 'JAM', title: 'Jam Station', summary: 'Escalas de guitarra y bases interactivas para practicar improvisación.', keywords: 'jam escalas guitarra acordes practica musica' },
   { id: 'audio-fft', discipline: 'audio', href: '/workbench/spectrum-analyzer', badge: 'FFT', title: 'Analizador de espectro audio', summary: 'Visualización FFT en vivo desde el micrófono para calibrar audio y parlantes.', keywords: 'espectro fft audio microfono frecuencias parlantes' },
   { id: 'audio-tuner', discipline: 'audio', href: '/workbench/guitar-tuner', badge: 'HZ', title: 'Afinador cromático', summary: 'Detección precisa de nota y desviación en cents desde el micrófono.', keywords: 'afinador guitarra cromatica notas hz audio' },

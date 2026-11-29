@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { ensureAudioRunning } from '@/lib/audio/runtime';
 import { loopLengthTicks, type ChiptuneSong } from '@/lib/workbench/chiptune';
 import { PlaybackEngine } from './playbackEngine';
 import { loadSongSounds, songSounds } from './sampler';
@@ -31,9 +32,8 @@ export function usePlayback(song: ChiptuneSong) {
   const play = useCallback(async () => {
     const id = ++request.current;
     try {
-      const audio = ctx.current ?? new AudioContext();
+      const audio = await ensureAudioRunning(ctx.current);
       ctx.current = audio;
-      await audio.resume();
       await Promise.race([loadSongSounds(current.current.song), new Promise((done) => setTimeout(done, SAMPLE_WAIT_MS))]);
       if (id !== request.current) return;
       engine.current?.stop();
@@ -73,9 +73,8 @@ export function usePlayback(song: ChiptuneSong) {
 
   const previewNote = useCallback(async (pitch: number, track: VoiceTrack) => {
     try {
-      const audio = ctx.current ?? new AudioContext();
+      const audio = await ensureAudioRunning(ctx.current);
       ctx.current = audio;
-      await audio.resume();
       if (ctx.current !== audio) return;
       const gain = audio.createGain();
       gain.gain.value = current.current.masterVolume;
@@ -97,6 +96,7 @@ export function usePlayback(song: ChiptuneSong) {
   }, []);
 
   const getPlayheadTicks = useCallback(() => engine.current?.tick ?? startTick.current, []);
+  const getAnalyser = useCallback(() => engine.current?.analyser ?? null, []);
   const seek = useCallback((tick: number) => {
     startTick.current = Math.max(0, Math.min(tick, loopLengthTicks(current.current.song) - 1));
     engine.current?.start(current.current.song, startTick.current);
@@ -107,9 +107,7 @@ export function usePlayback(song: ChiptuneSong) {
       request.current++;
       engine.current?.stop();
       engine.current = null;
-      const audio = ctx.current;
       ctx.current = null;
-      void audio?.close();
     },
     [],
   );
@@ -121,6 +119,7 @@ export function usePlayback(song: ChiptuneSong) {
     stop,
     metronome,
     getPlayheadTicks,
+    getAnalyser,
     previewNote,
     masterVolume,
     seek,

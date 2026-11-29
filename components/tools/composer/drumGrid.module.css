@@ -1,7 +1,8 @@
 .wrap {
   overflow-x: auto;
-  border: 1px solid rgba(128, 128, 128, 0.22);
-  border-radius: 8px;
+  border: 1px solid var(--hios-border);
+  border-radius: var(--control-radius-sm, 8px);
+  background: var(--hios-bg);
   max-height: 520px;
   overscroll-behavior: contain;
 }
@@ -10,57 +11,61 @@
 }
 .row {
   display: flex;
-  height: 28px;
+  height: 34px;
 }
 .label {
   position: sticky;
   left: 0;
   z-index: 2;
-  flex: 0 0 110px;
-  padding: 0 8px;
+  flex: 0 0 108px;
+  padding: 0 10px;
   text-align: left;
-  font-size: 11px;
+  font: 600 11px var(--font-stack-mono);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  color: var(--hios-text, inherit);
-  background: var(--hios-surface, rgba(20, 20, 28, 0.95));
+  color: var(--hios-text);
+  background: var(--hios-bg-secondary);
   border: 0;
-  border-right: 1px solid rgba(128, 128, 128, 0.22);
-  border-bottom: 1px solid rgba(128, 128, 128, 0.12);
+  border-right: 1px solid var(--hios-border);
+  border-bottom: 1px solid color-mix(in srgb, var(--hios-border) 55%, transparent);
   cursor: pointer;
+}
+.label:hover {
+  color: var(--accent-text);
 }
 .cell {
   position: relative;
-  flex: 0 0 26px;
+  flex: 0 0 30px;
   padding: 0;
   background: transparent;
   border: 0;
-  border-left: 1px solid rgba(128, 128, 128, 0.1);
-  border-bottom: 1px solid rgba(128, 128, 128, 0.12);
+  border-left: 1px solid color-mix(in srgb, var(--hios-border) 45%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--hios-border) 55%, transparent);
   cursor: pointer;
 }
 .cell:hover {
-  background: rgba(128, 128, 128, 0.12);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
 }
 .beat {
-  border-left-color: rgba(128, 128, 128, 0.28);
+  border-left-color: var(--hios-border);
+  background: color-mix(in srgb, var(--hios-text) 2%, transparent);
 }
 .bar {
-  border-left: 1px solid rgba(128, 128, 128, 0.55);
+  border-left: 1px solid color-mix(in srgb, var(--hios-text) 35%, transparent);
 }
 .hit {
   position: absolute;
-  inset: 4px 3px;
+  inset: 5px 4px;
   border-radius: 4px;
   pointer-events: none;
 }
 .playhead {
   position: absolute;
   top: 0;
-  left: 110px;
+  left: 108px;
   width: 2px;
-  background: var(--accent, #f472b6);
+  background: var(--accent);
   pointer-events: none;
   opacity: 0;
 }

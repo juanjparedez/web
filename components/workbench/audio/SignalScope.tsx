@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { PauseOutlined, CaretRightOutlined } from '@ant-design/icons';
+import { useStageActive } from '@/lib/viz/stageLifecycle';
 import styles from '@/components/ui/instrument.module.css';
 import { InstrumentScreen } from '@/components/instruments/InstrumentScreen';
 import { SCOPE_COLORS } from '@/components/instruments/channels';
@@ -44,9 +45,11 @@ export function SignalScope({
 }) {
   const t = useTranslations('SignalScope');
   const [paused, setPaused] = useState(false);
-  const path = useScopeTrace(analyser, paused);
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const stageActive = useStageActive(sectionRef);
+  const path = useScopeTrace(analyser, paused || !stageActive);
   return (
-    <section className={styles.instrument} style={{ transform: 'none' }} aria-label={t('title')} data-live-scope>
+    <section ref={sectionRef} className={styles.instrument} style={{ transform: 'none' }} aria-label={t('title')} data-live-scope>
       <div className={styles.rail}>
         <span>HI / OSC—01</span>
         <span>{t(analyser ? 'active' : 'idle')}</span>

@@ -7,6 +7,7 @@ const AHEAD = 0.1;
 export class PlaybackEngine {
   private master: GainNode | null = null;
   private bus: AudioNode | null = null;
+  analyser: AnalyserNode | null = null;
   private nodes = new Set<AudioScheduledSourceNode>();
   private timer: number | null = null;
   private base = 0;
@@ -62,6 +63,7 @@ export class PlaybackEngine {
     this.bus?.disconnect();
     this.master = null;
     this.bus = null;
+    this.analyser = null;
   }
 
   start(song: ChiptuneSong, tick = 0) {
@@ -69,9 +71,10 @@ export class PlaybackEngine {
     this.song = song;
     const range = this.range(song);
     const offset = tick >= range.start && tick < range.end ? tick : range.start;
-    const bus = createMasterBus(this.ctx, this.volume);
+    const bus = createMasterBus(this.ctx, this.volume, true);
     this.master = bus.input;
     this.bus = bus.output;
+    this.analyser = bus.analyser;
     this.bus.connect(this.ctx.destination);
     this.through = this.ctx.currentTime + 0.02;
     this.base = this.through - (offset - range.start) * secondsPerTick(song.bpm, song.ppq);

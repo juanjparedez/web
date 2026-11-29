@@ -72,29 +72,29 @@ function StudioSpotlight({ locale }: { locale: string }) {
     <div className={styles.studioSpotlight} data-reveal>
       <Link href={`/${locale}/composer`} className={styles.studioCard} data-studio="chiptune">
         <div className={styles.studioMeta}>
-          <span>SYNTH—01 / 8-BIT &amp; RETRO</span>
+          <span>SYNTH—01 / SECUENCIADOR &amp; SYNTH</span>
           <ArrowUpOutlined rotate={45} />
         </div>
         <h3>{packs('chiptune.title')}</h3>
         <p>{packs('chiptune.description')}</p>
         <div className={styles.studioTags}>
           <span>PIANO ROLL</span>
-          <span>PROCEDURAL</span>
-          <span>MIDI / WAV / MP3</span>
+          <span>DRUM GRID</span>
+          <span>TECLADO · WAV/MIDI</span>
           <strong className={styles.studioCta}>{w('toolCta')} →</strong>
         </div>
       </Link>
-      <Link href={`/${locale}/workbench/beatmaker`} className={styles.studioCard} data-studio="beatmaker">
+      <Link href={`/${locale}/workbench/spectrum-analyzer`} className={styles.studioCard} data-studio="audio-lab">
         <div className={styles.studioMeta}>
-          <span>DRUM—08 / URBAN LOOPER DAW</span>
+          <span>AUDIO—FFT / INSTRUMENTOS DE AUDIO</span>
           <ArrowUpOutlined rotate={45} />
         </div>
-        <h3>{packs('beatmaker.title')}</h3>
-        <p>{packs('beatmaker.description')}</p>
+        <h3>Analizador FFT &amp; Audio Lab</h3>
+        <p>Espectro de frecuencias en tiempo real, osciloscopio Web Audio, generador de tonos, medidor dBFS y afinador cromático.</p>
         <div className={styles.studioTags}>
-          <span>808 SUB-BASS</span>
-          <span>TRAP / BOOMBAP</span>
-          <span>16-STEP PADS</span>
+          <span>FFT TIEMPO REAL</span>
+          <span>OSCILOSCOPIO</span>
+          <span>AFINADOR · dBFS</span>
           <strong className={styles.studioCta}>{w('toolCta')} →</strong>
         </div>
       </Link>

@@ -118,7 +118,7 @@
   text-decoration: none;
   transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
 }
-.studioCard[data-studio='beatmaker'] {
+.studioCard[data-studio='audio-lab'] {
   --studio-accent: #f59e0b;
 }
 .studioCard[data-studio='radio'] {

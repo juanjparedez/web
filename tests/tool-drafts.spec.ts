@@ -92,17 +92,6 @@ test('metronome options return with playback stopped', async ({ page }) => {
   await expect(page.getByRole('spinbutton').first()).toHaveValue('173');
 });
 
-test('Beatmaker keeps the edited project without starting playback', async ({ page }) => {
-  await page.goto('/en/workbench/beatmaker');
-  await page.getByRole('spinbutton').first().fill('137');
-  await page.getByRole('spinbutton').first().press('Tab');
-  await expect.poll(() => page.evaluate(name => localStorage.getItem(name), key('beatmaker'))).not.toBeNull();
-  await page.goto('/en/explore');
-  await page.goto('/en/workbench/beatmaker');
-  await expect(page.getByRole('spinbutton').first()).toHaveValue('137');
-  await expect(page.getByRole('button', { name: /Play Loop/ })).toBeVisible();
-});
-
 test('calculator inputs and selected calculator survive returning from a clean link', async ({ page }) => {
   await page.goto('/en/calculators?tab=led&supply=9');
   await expect.poll(() => page.evaluate(name => localStorage.getItem(name), key('embedded'))).toContain('"supply":"9"');

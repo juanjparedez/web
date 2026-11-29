@@ -10,7 +10,7 @@ import { ElectronicsSubNav } from '@/components/tools/ElectronicsSubNav';
 import { getWorkbenchTool, workbenchTools, type WorkbenchToolId } from '@/config/workbench';
 
 const dynamicToolIds = workbenchTools
-  .filter((tool) => !tool.external && !['payload', 'snippets', 'chiptune'].includes(tool.id))
+  .filter((tool) => !tool.external && !['payload', 'snippets', 'chiptune', 'beatmaker'].includes(tool.id))
   .map((tool) => tool.id);
 
 interface PageProps {

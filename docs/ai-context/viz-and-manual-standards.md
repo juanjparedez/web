@@ -1,6 +1,6 @@
 # Estándares de Visualización (`viz`) y Manual Técnico — OpenHIOS
 
-Última actualización: 2026-11-28.
+Última actualización: 2026-11-29.
 
 ## 1. Librería interna de visualización (`lib/viz/` + `components/viz/`)
 
@@ -20,6 +20,15 @@ Todo gráfico interactivo, osciloscopio, simulador GPU o diagrama esquemático n
   - `VizInstrument` / `VizReadouts`: carcasa de instrumento coherente con los 6 skins de OpenHIOS.
   - `BenchDisplays` (`OscilloscopeCanvas`, `NanoVnaCanvas`, `SwrBarMeter`): pantallas calibradas para `/medicion`.
   - `VizSchematic`: visor con zoom explícito y soporte para filtrado por bus/función en Pinouts y esquemáticos.
+  - `AudioScopeCanvas`: osciloscopio calibrado del bus maestro de audio (0 % CPU en reposo/offscreen/blur).
+- **`lib/audio/runtime.ts`**:
+  - `getAudioContext()` / `ensureAudioRunning()`: singleton Web Audio con suspensión automática al ocultar la pestaña (`visibilitychange`).
+  - `createMasterChain(ctx, volume, withAnalyser)`: ganancia maestra + limitador suave + analizador FFT/onda compartido.
+
+### Consolidación de Audio y `/composer`
+- **`/workbench/beatmaker`** redirige estáticamente a **`/composer`** (patrón gemelo de `/workbench/chiptune`), evitando dos secuenciadores paralelos y presets artificiales.
+- **`/composer`** concentra transporte con osciloscopio maestro en vivo, barra horizontal de pistas en móvil, grilla de batería ampliada, piano roll con controles secundarios plegables y `TouchKeyboard` (teclado táctil de 1 octava + 8 pads de percusión).
+- Los instrumentos de micrófono (`SpectrumAnalyzerTool`, `LevelMeterTool`, `SignalScope`) comparten ciclo de vida `useStageActive`/`useStageLoop` y trazado phosphor en `lib/viz/plot2d.ts`.
 
 ### Reglas de rendimiento para `/espectro` y simuladores
 
@@ -37,6 +46,8 @@ Usar `components/learning/TeachLayers.tsx` para nuevos temas y migraciones progr
 3. **03 / INTUICIÓN — Analogías y su límite:** 1 o 2 analogías concretas para lectores sin background técnico previo, siempre cerrando con **«Dónde deja de valer»** para evitar mitos conceptuales.
 
 ### Estado de progreso y próximos pasos
+- **Completado (2026-11-29):**
+  - Bloque 2 de Audio y `/composer`: runtime compartido `lib/audio/runtime.ts`, `AudioScopeCanvas` y migración de `SpectrumAnalyzerTool`/`LevelMeterTool`/`SignalScope` a `lib/viz/`, retiro de `BeatmakerTool` con redirect estático a `/composer`, consola en 4 pestañas mobile-first con `TouchKeyboard` (teclado + drum pads) y eliminación de emojis en `SongGenerator` y grilla de batería.
 - **Completado (2026-11-28):**
   - `lib/viz/` (`stageLifecycle.ts`, `glContext.ts`, `plot2d.ts`, `wave3d.ts`) y `components/viz/` (`VizInstrument`, `BenchDisplays`, `VizSchematic`).
   - Reemplazo de Three.js (~600 KB) en `/espectro/onda` por `lib/viz/wave3d.ts` (rotación 3D interactiva con mouse/touch, pausa 0 % CPU y carga instantánea).

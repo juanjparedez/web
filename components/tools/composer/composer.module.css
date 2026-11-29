@@ -235,3 +235,184 @@
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
   }
 }
+
+.transportGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 260px);
+  gap: 12px;
+  align-items: center;
+}
+
+.consoleTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.consoleTab {
+  min-height: 38px;
+  padding: 6px 14px;
+  border-radius: var(--control-radius-sm, 8px);
+  border: 1px solid var(--hios-border);
+  background: var(--hios-bg-secondary);
+  color: var(--hios-text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.consoleTab:hover {
+  color: var(--hios-text);
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--hios-border));
+}
+
+.consoleTabActive {
+  color: var(--hios-text);
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--hios-bg-secondary));
+}
+
+.editorTopBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.editorMore {
+  margin: 10px 0 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--hios-border);
+  border-radius: var(--control-radius-sm, 8px);
+  background: var(--hios-bg);
+}
+
+.editorMore summary {
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--hios-text-secondary);
+}
+
+.editorMoreBody {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.touchDeck {
+  margin-top: 14px;
+  padding: 12px;
+  border: 1px solid var(--hios-border);
+  border-radius: var(--control-radius-sm, 8px);
+  background: var(--hios-bg);
+  display: grid;
+  gap: 10px;
+}
+
+.touchBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.touchTitle {
+  font: 600 11px var(--font-stack-mono);
+  letter-spacing: 0.08em;
+  color: var(--hios-text-secondary);
+}
+
+.pianoKeys {
+  display: grid;
+  grid-template-columns: repeat(13, minmax(22px, 1fr));
+  gap: 4px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.pianoKey {
+  min-height: 54px;
+  padding: 6px 2px;
+  border-radius: 6px;
+  border: 1px solid var(--hios-border);
+  background: var(--hios-bg-elevated, var(--hios-bg-secondary));
+  color: var(--hios-text);
+  font: 600 11px var(--font-stack-mono);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  position: relative;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.pianoKeySharp {
+  background: color-mix(in srgb, var(--hios-bg) 82%, #000);
+  color: var(--hios-text-secondary);
+  min-height: 44px;
+}
+
+.pianoKey[data-in-scale='true']::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.pianoKey:active {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 22%, var(--hios-bg));
+}
+
+.drumPads {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.drumPad {
+  min-height: 48px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--hios-border);
+  background: var(--hios-bg-secondary);
+  color: var(--hios-text);
+  font-size: 12.5px;
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.drumPadNote {
+  font: 600 10px var(--font-stack-mono);
+  color: var(--hios-text-secondary);
+}
+
+.drumPad:active {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 18%, var(--hios-bg));
+}
+
+@media (max-width: 720px) {
+  .transportGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .consoleTab {
+    flex: 1 1 calc(50% - 8px);
+    text-align: center;
+  }
+  .drumPads {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -61,7 +61,7 @@ test('every generated public page is reachable by links from its locale home', (
     }
     const missing = [...pages.keys()].filter(path => path.startsWith(home + '/') && !reached.has(path))
       // Private owner page has a session-gated link; the remaining legacy URLs redirect.
-      .filter(path => !['/admin', '/admin/traffic', '/json', '/calculators/rcl', '/workbench/chiptune'].some(suffix => path === home + suffix))
+      .filter(path => !['/admin', '/admin/traffic', '/json', '/calculators/rcl', '/workbench/chiptune', '/workbench/beatmaker'].some(suffix => path === home + suffix))
       .filter(path => path !== `${home}/workbench/radio-basics` && !path.startsWith(`${home}/workbench/radio-basics/`));
     expect(missing, locale).toEqual([]);
     expect(reached.size).toBeGreaterThan(80);
