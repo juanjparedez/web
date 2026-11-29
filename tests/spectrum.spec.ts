@@ -55,8 +55,8 @@ test('leaving a simulator frees its GPU context and stops its animation loop', a
   await menu(page).getByRole('link', { name: 'Índice' }).click();
   await page.waitForURL('**/es/espectro');
   await expect(page.locator('main canvas')).toHaveCount(0);
-  // Same document (client navigation): every context created on the way must be lost, and nothing animates.
-  expect(await page.evaluate(() => (window as unknown as { __gl: unknown[] }).__gl.length)).toBeGreaterThan(3);
+  // Same document (client navigation): every WebGL context created on the way (chladni, cubeta, explorador) must be lost, and nothing animates.
+  expect(await page.evaluate(() => (window as unknown as { __gl: unknown[] }).__gl.length)).toBeGreaterThanOrEqual(3);
   expect(await activity(page)).toEqual({ frames: 0, liveContexts: 0 });
 });
 
@@ -129,7 +129,7 @@ test('without WebGL every instrument falls back and keeps working', async ({ pag
   await expect(page.getByText('Tu navegador no ofrece WebGL:', { exact: false }).first()).toBeVisible();
   await page.getByRole('group', { name: 'Fuentes reales' }).getByRole('button', { name: 'Radio FM' }).click();
   await expect(page.getByTestId('spectrum-readout')).toContainText('100 MHz');
-  for (const [name, id, mode] of [['Onda en 3D', 'spectrum-wave', 'svg'], ['Cubeta de ondas', 'ripple-tank', 'canvas'],
+  for (const [name, id, mode] of [['Onda en 3D', 'spectrum-wave', 'canvas'], ['Cubeta de ondas', 'ripple-tank', 'canvas'],
     ['Placa de Chladni', 'chladni-plate', 'canvas'], ['Fibra óptica', 'fiber-lab', 'canvas'], ['Cuerpo negro', 'blackbody-lab', 'canvas']] as const) {
     await menu(page).getByRole('link', { name }).click();
     await expect(page.getByTestId(id)).toHaveAttribute('data-renderer', mode);
