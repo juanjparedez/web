@@ -1,5 +1,5 @@
 'use client';
-import { Button, Input, Select, Tooltip } from 'antd';
+import { Button, Select, Tooltip } from 'antd';
 import { ShareAltOutlined, ApiOutlined } from '@ant-design/icons';
 import { FAMOUS_SONGS } from '@/lib/workbench/chiptuneSongs';
 import type { ComposerState } from './useComposerState';
@@ -11,17 +11,6 @@ export { SongLibrary } from './SongLibrary';
 export function SongPanel({ c }: { c: ComposerState }) {
   return (
     <div className={styles.songRow} style={{ flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
-      <Input
-        aria-label="Nombre de la canción"
-        value={c.song.name}
-        maxLength={80}
-        onChange={(e) => c.setName(e.target.value)}
-        onBlur={() => {
-          if (!c.song.name.trim()) c.setName('Sin título');
-        }}
-        className={styles.songName}
-        style={{ minWidth: 160, flex: '1 1 200px' }}
-      />
       <Select
         aria-label="Cargar tema clásico"
         placeholder="Cargar tema clásico…"

@@ -6,6 +6,7 @@
 let sharedContext: AudioContext | null = null;
 let visibilityBound = false;
 let keepAliveCount = 0;
+let playbackHolders = 0;
 
 function suspendWhenHidden(): void {
   if (typeof document === 'undefined' || !sharedContext) return;
@@ -39,6 +40,20 @@ export function getAudioContext(): AudioContext {
     document.addEventListener('visibilitychange', suspendWhenHidden);
   }
   return sharedContext;
+}
+
+export function acquireAudioContext(): AudioContext {
+  playbackHolders += 1;
+  return getAudioContext();
+}
+
+export function releaseAudioContext(): void {
+  playbackHolders = Math.max(0, playbackHolders - 1);
+  if (playbackHolders === 0 && keepAliveCount === 0 && sharedContext && sharedContext.state !== 'closed') {
+    const closing = sharedContext;
+    sharedContext = null;
+    void closing.close().catch(() => {});
+  }
 }
 
 export async function ensureAudioRunning(existing?: AudioContext | null): Promise<AudioContext> {

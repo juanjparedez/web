@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ensureAudioRunning } from '@/lib/audio/runtime';
+import { acquireAudioContext, ensureAudioRunning, releaseAudioContext } from '@/lib/audio/runtime';
 import { loopLengthTicks, type ChiptuneSong } from '@/lib/workbench/chiptune';
 import { PlaybackEngine } from './playbackEngine';
 import { loadSongSounds, songSounds } from './sampler';
@@ -15,6 +15,7 @@ export function usePlayback(song: ChiptuneSong) {
   const [masterVolume, setVolume] = useState(0.85);
   const [playbackError, setError] = useState<string | null>(null);
   const ctx = useRef<AudioContext | null>(null);
+  const acquired = useRef(false);
   const engine = useRef<PlaybackEngine | null>(null);
   const startTick = useRef(0);
   const request = useRef(0);
@@ -32,6 +33,10 @@ export function usePlayback(song: ChiptuneSong) {
   const play = useCallback(async () => {
     const id = ++request.current;
     try {
+      if (!acquired.current) {
+        ctx.current = acquireAudioContext();
+        acquired.current = true;
+      }
       const audio = await ensureAudioRunning(ctx.current);
       ctx.current = audio;
       await Promise.race([loadSongSounds(current.current.song), new Promise((done) => setTimeout(done, SAMPLE_WAIT_MS))]);
@@ -73,6 +78,10 @@ export function usePlayback(song: ChiptuneSong) {
 
   const previewNote = useCallback(async (pitch: number, track: VoiceTrack) => {
     try {
+      if (!acquired.current) {
+        ctx.current = acquireAudioContext();
+        acquired.current = true;
+      }
       const audio = await ensureAudioRunning(ctx.current);
       ctx.current = audio;
       if (ctx.current !== audio) return;
@@ -108,6 +117,10 @@ export function usePlayback(song: ChiptuneSong) {
       engine.current?.stop();
       engine.current = null;
       ctx.current = null;
+      if (acquired.current) {
+        acquired.current = false;
+        releaseAudioContext();
+      }
     },
     [],
   );

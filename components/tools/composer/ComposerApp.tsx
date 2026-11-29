@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Alert, Button } from 'antd';
+import { Alert, Button, Input } from 'antd';
 import { BarChartOutlined, SoundOutlined } from '@ant-design/icons';
 import { ToolHeader } from '@/components/workbench/ToolHeader';
 import { AudioScopeCanvas } from '@/components/viz/AudioScopeCanvas';
@@ -52,6 +52,18 @@ export function ComposerApp() {
 
       <div className={styles.studio}>
         <section className={`${styles.panel} ${styles.transportSticky}`} aria-label="Reproducción y bus maestro">
+          <div className={styles.songRow} style={{ marginBottom: 10 }}>
+            <Input
+              aria-label="Nombre de la canción"
+              value={c.song.name}
+              maxLength={80}
+              onChange={(e) => c.setName(e.target.value)}
+              onBlur={() => {
+                if (!c.song.name.trim()) c.setName('Sin título');
+              }}
+              className={styles.songName}
+            />
+          </div>
           <div className={styles.transportGrid}>
             <TransportBar c={c} />
             <AudioScopeCanvas getAnalyser={c.getAnalyser} active={c.isPlaying} height={74} />
