@@ -50,7 +50,7 @@ function kindOf(url: URL, headers: Headers, contentType: string): TrafficKind {
   return 'other';
 }
 
-function isPrefetch(headers: Headers): boolean {
+export function isPrefetch(headers: Headers): boolean {
   return headers.get('next-router-prefetch') === '1' || /prefetch/i.test(headers.get('sec-purpose') ?? headers.get('purpose') ?? '');
 }
 

@@ -1,5 +1,5 @@
 import type { D1Database } from '@cloudflare/workers-types';
-import { classify } from './classify.ts';
+import { classify, isPrefetch } from './classify.ts';
 import { clientId, ipPrefix, visitorId } from './identity.ts';
 import { TRAFFIC_RETENTION, TRAFFIC_SCHEMA } from './schema.ts';
 
@@ -38,7 +38,7 @@ function secretOf(env: TrafficEnv) {
  */
 export async function recordTraffic(env: TrafficEnv, request: Request, response: Response, cf: TrafficCf = {}, now = new Date()) {
   const db = env.DB;
-  if (!db || request.method === 'OPTIONS' || request.method === 'HEAD') return;
+  if (!db || request.method === 'OPTIONS' || request.method === 'HEAD' || isPrefetch(request.headers)) return;
   const ip = request.headers.get('cf-connecting-ip') ?? '';
   const ua = (request.headers.get('user-agent') ?? '').slice(0, 200);
   const secret = secretOf(env);
@@ -48,6 +48,7 @@ export async function recordTraffic(env: TrafficEnv, request: Request, response:
   const verified = cf.botManagement?.verifiedBot === true || Boolean(cf.verifiedBotCategory);
   const facts = classify(request, response.status, response.headers.get('content-type') ?? '', verified);
   if (facts.kind === 'asset' && response.status < 400) return; // Static files say nothing about traction or abuse.
+  if (facts.kind === 'api' && facts.path === '/api/auth/me' && response.status < 400) return;
   const day = now.toISOString().slice(0, 10);
   const country = /^[A-Z]{2}$/.test(cf.country ?? '') ? cf.country! : 'XX';
   const error = response.status >= 400 ? 1 : 0;

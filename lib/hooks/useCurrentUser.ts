@@ -15,19 +15,29 @@ interface MeResponse {
     user: CurrentUser | null;
 }
 
+let inFlight: Promise<CurrentUser | null> | null = null;
+
+function fetchCurrentUser(): Promise<CurrentUser | null> {
+    if (!inFlight) {
+        inFlight = fetch('/api/auth/me', { credentials: 'same-origin', signal: AbortSignal.timeout(10_000) })
+            .then((res) => (res.ok ? res.json() : { user: null }))
+            .then((data: MeResponse) => data.user)
+            .catch(() => null)
+            .finally(() => {
+                inFlight = null;
+            });
+    }
+    return inFlight;
+}
+
 export function useCurrentUser() {
     const [user, setUser] = useState<CurrentUser | null | undefined>(undefined);
 
     useEffect(() => {
         let cancelled = false;
-        fetch('/api/auth/me', { credentials: 'same-origin', signal: AbortSignal.timeout(10_000) })
-            .then((res) => (res.ok ? res.json() : { user: null }))
-            .then((data: MeResponse) => {
-                if (!cancelled) setUser(data.user);
-            })
-            .catch(() => {
-                if (!cancelled) setUser(null);
-            });
+        fetchCurrentUser().then((nextUser) => {
+            if (!cancelled) setUser(nextUser);
+        });
         return () => {
             cancelled = true;
         };

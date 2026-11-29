@@ -91,7 +91,7 @@
   // Preserve diagnostics without storing OAuth codes or user input in URL queries.
   "observability": {
     "enabled": true,
-    "head_sampling_rate": 1,
+    "head_sampling_rate": 0.1,
     "redact_query_string": true
   }
 }

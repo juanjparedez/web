@@ -74,7 +74,7 @@ const CONCEPT_LAYERS: Record<ElectricalConcept, TeachLayersContent> = {
     engineering: {
       title: 'Adaptación de impedancias, potencia reflejada y escala dBm',
       body: 'Un transmisor diseñado para 50 Ω transfiere su máxima potencia útil cuando la línea y la antena presentan 50 Ω resistivos (ROE 1:1). Si hay desadaptación, una fracción |Γ|² de la potencia rebota hacia el equipo y sobrecarga la etapa final. En comunicaciones se trabaja en decibeles respecto de 1 mW (dBm) porque las señales cubren más de quince órdenes de magnitud: sumar +3 dB duplica la potencia y sumar +10 dB la multiplica por diez.',
-      equation: 'P = V · I = I²·R = V²/R   |   P[dBm] = 10 · log₁₀(P[mW])   |   P_neta = P_dir · (1 − |Γ|²)',
+      equation: 'P[dBm] = 10 · log₁₀(P[mW])   |   P_neta = P_dir · (1 − |Γ|²)   |   +3 dB = 2× P',
     },
     analogy: {
       title: 'Caudal × salto de altura y una linterna frente a un faro',
