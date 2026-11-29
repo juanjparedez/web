@@ -37,7 +37,7 @@ export function RadioTutorials() {
           </div>
 
           <nav className={styles.navPills} aria-label="Índice de tutoriales">
-            <a href="#generador-chirp" className={styles.navPill}>⚡ Armador CSV para CHIRP</a>
+            <a href="#generador-chirp" className={styles.navPill}>Armador CSV para CHIRP</a>
             <a href="#arquitectura-uv5r" className={styles.navPill}>1. Arquitectura interna del UV-5R</a>
             <a href="#bloqueo-tx-chirp" className={styles.navPill}>2. Bloquear TX por error (CHIRP)</a>
             <a href="#menus-teclado" className={styles.navPill}>3. Menús críticos del equipo</a>
@@ -52,13 +52,13 @@ export function RadioTutorials() {
             <h2>Qué tiene adentro un Baofeng UV-5R (y por qué exige cuidado técnico)</h2>
             <div className={styles.dualGrid}>
               <article className={styles.approachCard}>
-                <h3>Enfoque 1 · Qué pasa físicamente en el equipo</h3>
+                <h3>Arquitectura integrada en un solo chip</h3>
                 <p>
                   A diferencia de un transceptor superheterodino tradicional con filtros de cristal estrechos en frecuencia intermedia (FI), el UV-5R integra casi toda la radio en un único chip DSP/RF (<strong>RDA1846 / AT1846S</strong>). Esto le permite sintonizar de corrido 136–174 MHz (VHF) y 400–520 MHz (UHF), pero lo deja con menor selectividad frente a señales fuertes cercanas y con un filtro pasabajo de salida ajustado al límite.
                 </p>
               </article>
               <article className={styles.approachCard}>
-                <h3>Enfoque 2 · Rigor electrónico (Conversión directa y armónicas)</h3>
+                <h3>Conversión directa (Zero-IF) y filtrado de armónicas</h3>
                 <p>
                   El chip AT1846S emplea una arquitectura de <strong>conversión directa (Zero-IF / Low-IF)</strong> con mezcladores en cuadratura (I/Q), sintetizador PLL fraccional y ADC/DAC internos. En transmisión, el amplificador de potencia (MOSFET de RF no lineal) genera armónicas (2·f₀, 3·f₀). Si transmitís en 145 MHz, la segunda armónica cae en 290 MHz y la tercera en 435 MHz; si el filtro LC pasabajo de salida no atenúa al menos 40–60 dBc, irradiás energía espuria en otras bandas.
                 </p>

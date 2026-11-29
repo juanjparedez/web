@@ -89,18 +89,18 @@ function TechnologyExplanation() {
       </div>
 
       <div className={styles.sdrSection}>
-        <h3>Arquitectura Digital en Radiofrecuencia: SDR, Compresión, FEC y Encriptación (Doble Enfoque)</h3>
+        <h3>Arquitectura digital en radiofrecuencia: SDR, compresión, FEC y encriptación</h3>
         <div className={styles.dualApproach}>
           <article className={styles.approachBox}>
-            <h4>SDR (Software Defined Radio) · Modelo Físico e I/Q</h4>
+            <h4>SDR: muestreo en fase y cuadratura (I/Q)</h4>
             <p>
-              <strong>Enfoque 1 (Intuición física):</strong> En lugar de filtrar y demodular con bobinas, cristales y diodos fijos, un SDR desplaza la porción del espectro a banda base en dos ramas desfasadas 90° —Fase (I) y Cuadratura (Q)— y las digitaliza con un conversor analógico-digital (ADC). Esto permite distinguir frecuencias por encima y por debajo del oscilador local y cambiar de AM a SSB, CW o FM por software.
+              En lugar de filtrar y demodular con bobinas, cristales y diodos fijos, un SDR desplaza la porción del espectro a banda base en dos ramas desfasadas 90° —Fase (I) y Cuadratura (Q)— y las digitaliza con un conversor analógico-digital (ADC). Esto permite distinguir frecuencias por encima y por debajo del oscilador local y cambiar de AM a SSB, CW o FM por software.
             </p>
           </article>
           <article className={styles.approachBox}>
-            <h4>SDR y DSP · Rigor Electrónico y Matemático</h4>
+            <h4>Envolvente compleja, Nyquist y rango dinámico del ADC</h4>
             <p>
-              <strong>Enfoque 2 (Rigor técnico):</strong> Toda señal pasabanda real se expresa como la envolvente compleja s(t) = I(t)·cos(ωc·t) − Q(t)·sin(ωc·t). Por el teorema de Nyquist-Shannon, digitalizar un ancho de banda complejo con muestreo I/Q a tasa fs captura un span espectral completo Δf = fs sin ambigüedad de imagen. El rango dinámico del ADC crece a razón de ≈ 6,02 dB por bit efectivo (ENOB), y el diezmado (decimation) con filtros FIR aumenta la resolución efectiva al reducir el ancho de banda de ruido.
+              Toda señal pasabanda real se expresa como s(t) = I(t)·cos(ωc·t) − Q(t)·sin(ωc·t). Por el teorema de Nyquist-Shannon, digitalizar un ancho de banda complejo con muestreo I/Q a tasa fs captura un span espectral completo Δf = fs sin ambigüedad de imagen. El rango dinámico del ADC crece a razón de ≈ 6,02 dB por bit efectivo (ENOB), y el diezmado (decimation) con filtros FIR aumenta la resolución efectiva al reducir el ancho de banda de ruido.
             </p>
           </article>
           <article className={styles.approachBox}>

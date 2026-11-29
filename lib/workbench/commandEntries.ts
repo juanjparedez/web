@@ -77,9 +77,9 @@ export function buildCommandEntries({
     }));
 
   const pages: CommandEntry[] = [
-    { href: `/${locale}/laboratorio`, label: sec('pillarLab'), hint: sec('labHub'), keywords: 'laboratorio simuladores gpu espectro medicion morse rf', group: t('pagesGroup') },
+    { href: `/${locale}/laboratorio`, label: sec('pillarLab'), hint: sec('labHub'), keywords: 'laboratorio simuladores espectro medicion morse rf', group: t('pagesGroup') },
     { href: `/${locale}/guias`, label: sec('pillarGuides'), hint: sec('guidesHub'), keywords: 'guias cursos radio enacom devlog aprender', group: t('pagesGroup') },
-    { href: `/${locale}/espectro`, label: sec('spectrum'), hint: '6 GPU labs', keywords: 'espectro ondas gpu fisica chladni cubeta fibra', group: t('pagesGroup') },
+    { href: `/${locale}/espectro`, label: sec('spectrum'), hint: 'Ondas y óptica', keywords: 'espectro ondas fisica chladni cubeta fibra', group: t('pagesGroup') },
     { href: `/${locale}/medicion`, label: sec('measurement'), hint: 'DMM · DSO · ROE · NanoVNA', keywords: 'medicion instrumentos multimetro osciloscopio roe nanovna', group: t('pagesGroup') },
     { href: `/${locale}/radio/morse`, label: sec('morseConsole'), hint: 'CW · 6 trainers', keywords: 'morse cw telegrafia koch arbol traductor', group: t('pagesGroup') },
     { href: `/${locale}/workbench/spaces`, label: workspace('title'), hint: '', group: t('pagesGroup') },

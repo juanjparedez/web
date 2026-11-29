@@ -14,7 +14,7 @@ export interface LabEntry {
 }
 
 export const LAB_DISCIPLINES: readonly { id: LabDiscipline; code: string; label: string; summary: string; hubHref?: string }[] = [
-  { id: 'physics', code: '01', label: 'Física y Espectro EM (GPU)', summary: 'Seis simuladores interactivos en tiempo real sobre ondas, luz, interferencia y radiación.', hubHref: '/espectro' },
+  { id: 'physics', code: '01', label: 'Física y espectro EM', summary: 'Ondas electromagnéticas, interferencia, resonancia, óptica y radiación térmica.', hubHref: '/espectro' },
   { id: 'instruments', code: '02', label: 'Instrumentos de banco', summary: 'Entrenadores realistas con perillas, bornes y lectura en vivo antes de conectar un equipo real.', hubHref: '/medicion' },
   { id: 'rf', code: '03', label: 'Circuitos, RF y señales', summary: 'Circuitos DC, antenas, ROE, modulación, SDR, enlace VHF/UHF, QPSK y puerto serie WebUSB.', hubHref: '/radio/lecciones/laboratory' },
   { id: 'morse', code: '04', label: 'Consola Morse (CW)', summary: 'Seis entrenadores progresivos: árbol visual, oído, llave manual, método Koch y traductor.', hubHref: '/radio/morse' },
@@ -25,10 +25,10 @@ const PHYSICS_ENTRIES: LabEntry[] = LABS.map((lab, idx) => ({
   id: `spectrum-${lab.slug}`,
   discipline: 'physics',
   href: `/espectro/${lab.slug}`,
-  badge: `GPU · 0${idx + 1}`,
+  badge: `EM · 0${idx + 1}`,
   title: lab.short,
   summary: lab.summary,
-  keywords: `espectro gpu fisica ondas ${lab.slug} ${lab.title}`,
+  keywords: `espectro fisica ondas ${lab.slug} ${lab.title}`,
 }));
 
 const INSTRUMENT_ENTRIES: LabEntry[] = [

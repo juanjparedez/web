@@ -86,7 +86,7 @@ export function useNavGroups(): NavGroupConfig[] {
       label: sec('pillarLab'),
       items: [
         { href: `/${locale}/laboratorio`, label: sec('labHub'), badge: '33' },
-        { href: `/${locale}/espectro`, label: sec('spectrum'), badge: 'GPU' },
+        { href: `/${locale}/espectro`, label: sec('spectrum'), badge: 'EM' },
         { href: `/${locale}/medicion`, label: sec('measurement'), badge: 'INST' },
         { href: `/${locale}/radio/morse`, label: sec('morseConsole'), badge: 'CW' },
         { href: `/${locale}/radio/lecciones/laboratory`, label: sec('dcLab'), badge: 'DC' },

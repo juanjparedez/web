@@ -141,7 +141,7 @@ export const CORE_INVENTORY_ENTITIES: readonly InventoryEntity[] = [
     kind: 'tool',
     badge: 'EM · WEBGL',
     title: 'El espectro electromagnético',
-    summary: 'De 1 Hz a 10²⁶ Hz en la GPU: longitud de onda, energía del fotón, ventanas de la atmósfera, la onda E/B en 3D y la ley de Planck.',
+    summary: 'De 1 Hz a 10²⁶ Hz: longitud de onda, energía del fotón, atmósfera, onda E/B en 3D y radiación de cuerpo negro.',
     href: '/espectro',
     tags: ['Física', 'Ondas', 'Espectro', 'WebGL'],
     status: 'published',

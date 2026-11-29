@@ -31,7 +31,7 @@ const journeys = {
   ],
   knowledge: [
     ['page:guias', '/guias', 'Guías y Cursos'],
-    ['page:espectro', '/espectro', 'Espectro EM (6 labs GPU)'],
+    ['page:espectro', '/espectro', 'Espectro electromagnético'],
     ['page:blog', '/blog', 'Devlog'],
   ],
   software: [
@@ -100,13 +100,13 @@ function StudioSpotlight({ locale }: { locale: string }) {
       </Link>
       <Link href={`/${locale}/espectro`} className={styles.studioCard} data-studio="spectrum">
         <div className={styles.studioMeta}>
-          <span>LAB—GPU / FÍSICA &amp; ONDAS</span>
+          <span>FÍSICA · ONDAS Y ÓPTICA</span>
           <ArrowUpOutlined rotate={45} />
         </div>
         <h3>Espectro EM &amp; Laboratorio</h3>
-        <p>Cubeta de ondas en GPU, placa de Chladni, onda 3D, fibra óptica, instrumentos de banco y simuladores RF.</p>
+        <p>Cubeta de ondas, placa de Chladni, onda electromagnética en 3D, fibra óptica, instrumentos de banco y simuladores RF.</p>
         <div className={styles.studioTags}>
-          <span>6 LABS GPU</span>
+          <span>ONDAS Y ÓPTICA</span>
           <span>4 INSTRUMENTOS</span>
           <span>MORSE CW</span>
           <strong className={styles.studioCta}>{w('toolCta')} →</strong>

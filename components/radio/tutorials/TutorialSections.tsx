@@ -58,13 +58,13 @@ export function WalkieTalkieSection() {
       <h2>Cómo funcionan los Walkie-Talkies (UHF / PMR / FRS) y el mito de los «subcanales privados»</h2>
       <div className={styles.dualGrid}>
         <article className={styles.approachCard}>
-          <h3>Enfoque 1 · Por qué a veces dos radios no se escuchan</h3>
+          <h3>Por qué los «subcanales» no son privados</h3>
           <p>
             Los walkie-talkies comerciales muestran en pantalla «Canal 4 · Subcanal 12». Ese «subcanal» <strong>no es otra frecuencia ni encripta tu voz</strong>: es un tono grave continuo (CTCSS) o una palabra binaria lenta (DCS) sumada a tu voz. Si un walkie-talkie tiene activado el subcanal 12 (100,0 Hz), su parlante solo se abre cuando recibe una portadora con ese tono de 100,0 Hz, pero <strong>cualquier receptor en esa frecuencia con R-CTCS = OFF escucha toda la conversación</strong>.
           </p>
         </article>
         <article className={styles.approachCard}>
-          <h3>Enfoque 2 · Rigor técnico (Regla de Carson, CTCSS/DCS y Homologación)</h3>
+          <h3>Ancho de banda (Carson), tonos CTCSS/DCS y marco legal</h3>
           <p>
             En FM de banda estrecha (NARROW, canal de 12,5 kHz), la desviación pico es Δf = 2,5 kHz con audio máximo fm = 3 kHz; por la Regla de Carson ocupa BW ≈ 11 kHz. El subtono CTCSS se inyecta entre 67,0 y 254,1 Hz con desviación de ±0,3 a ±0,5 kHz (filtrado antes del parlante por un pasaaltos de 300 Hz). En Argentina, transmitir sin licencia individual en canales de uso libre exige equipos homologados con antena fija y potencia ERP limitada; un UV-5R sirve para escucharlos con Duplex = off o para transmitir en bandas amateur una vez obtenida tu licencia LU/LW.
           </p>

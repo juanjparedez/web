@@ -4940,12 +4940,12 @@
             "rating": "La potencia nominal es una capacidad de disipación bajo condiciones especificadas, no lo que el resistor va a consumir siempre. Uno de 2 W puede ser una elección inicial para 1,2 W, pero hay que verificar temperatura, montaje y reducción de potencia admisible en la hoja de datos. También puede calentarse mucho.",
             "conservation": "La energía también permite verificar el circuito: en la serie de 12 V, 100 Ω y 200 Ω, P₁ = 0,16 W y P₂ = 0,32 W. La fuente entrega 12 × 0,04 = 0,48 W, igual a la suma. En el paralelo, son 1,44 W + 0,72 W = 2,16 W.",
             "measurementTitle": "Cómo se mide con un multímetro",
-            "voltmeterTitle": "Tensión: entre dos puntos",
-            "voltmeter": "Seleccioná tensión CC y conectá el voltímetro en paralelo con el componente. Su entrada de alta resistencia procura alterar muy poco el circuito.",
-            "ammeterTitle": "Corriente: dentro del camino",
-            "ammeter": "Desenergizá para modificar el circuito, abrí el camino e intercalá el amperímetro en serie. Elegí la entrada y el rango adecuados: tiene baja resistencia y puede incorporar un fusible.",
-            "ohmmeter": "Para medir resistencia, desenergizá el circuito y descargá los capacitores. Si hay otros caminos en paralelo, aislá al menos un terminal del resistor para no medir el conjunto.",
-            "meterWarning": "No pongas un multímetro en modo corriente directamente entre los bornes de una fuente: producirías un camino de muy baja resistencia. Esta sección se refiere a práctica de baja tensión CC; no a mediciones en la red eléctrica.",
+            "voltmeterTitle": "Tensión: en paralelo",
+            "voltmeter": "Seleccioná tensión CC y apoyá las puntas en paralelo sobre el componente. Como el voltímetro tiene una impedancia de entrada muy alta (≈ 10 MΩ), casi no toma corriente y no altera el circuito.",
+            "ammeterTitle": "Corriente: en serie",
+            "ammeter": "Apagá la fuente, abrí el circuito e intercalá el amperímetro en serie para que toda la corriente pase por el instrumento. Elegí el borne y la escala correctos: su resistencia interna es muy baja y suele estar protegida por un fusible.",
+            "ohmmeter": "Para medir resistencia, apagá el circuito y descargá los capacitores. Si el resistor comparte nodo con otras ramas en paralelo, desconectá al menos una pata para no medir el equivalente del resto del circuito.",
+            "meterWarning": "Nunca conectes el multímetro en modo corriente directamente entre los bornes de una fuente: creás un cortocircuito directo. Esta guía cubre circuitos de baja tensión CC, no mediciones sobre la red domiciliaria.",
             "rf": "Conexión con radio: los 50 Ω de una antena o un cable suelen referirse a impedancia de RF. No los tratamos aquí como una resistencia de CC. Antes del ejemplo de un transmisor de 100 W vamos a estudiar CA, valores eficaces e impedancia."
         },
         "quiz": {
@@ -5575,13 +5575,13 @@
     },
     "Spectrum": {
         "title": "El espectro electromagnético",
-        "description": "Explorá de 1 Hz a 10²⁶ Hz con gráficos en la GPU: longitud de onda, energía del fotón, atmósfera, la onda E/B en 3D y la ley de Planck."
+        "description": "Explorá de 1 Hz a 10²⁶ Hz: longitud de onda, energía del fotón, atmósfera, onda E/B en 3D y radiación térmica."
     },
     "LabHub": {
         "title": "Laboratorio interactivo",
-        "description": "Simuladores de física en GPU, instrumentos de banco, RF, entrenadores Morse y estudio de audio corriendo en tu navegador.",
+        "description": "Simuladores de ondas y física, instrumentos de banco, RF, consola Morse y estudio de audio en el navegador.",
         "count": "{count} laboratorios interactivos",
-        "searchPlaceholder": "Buscar simuladores, instrumentos, GPU, Morse…",
+        "searchPlaceholder": "Buscar simuladores, instrumentos, ondas, Morse…",
         "filterLabel": "Filtrar por disciplina",
         "all": "Todo",
         "openSection": "Abrir sección",

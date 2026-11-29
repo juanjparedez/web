@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     locale,
     '/medicion',
     'Medición: multímetro, osciloscopio, ROE y NanoVNA · HIOS',
-    'Aprendé a medir y practicá con un entrenador por instrumento: multímetro, osciloscopio, medidor de ROE y NanoVNA.',
+    'Cómo medir con multímetro, osciloscopio, medidor de ROE y NanoVNA, con simuladores interactivos de banco.',
   );
 }
 
@@ -25,7 +25,7 @@ export default async function MeasurementHubPage({ params }: { params: Promise<{
   setRequestLocale(locale);
   return (
     <MeasurementShell page="home" eyebrow="Radio y medición" title="Medición"
-      description="Aprendé dónde se conecta cada instrumento y practicá con un entrenador por instrumento: qué marca y qué pasa si te equivocás.">
+      description="Dónde se conecta cada instrumento, cómo leer lo que marca y qué pasa si te equivocás al medir.">
       <SectionHub section="medicion" />
     </MeasurementShell>
   );

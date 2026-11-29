@@ -30,8 +30,8 @@ export const LABS: readonly Lab[] = [
   {
     slug: 'cubeta', short: 'Cubeta de ondas', preview: 'ripple',
     title: 'Interferencia: dos ondas en el agua',
-    summary: 'La ecuación de onda resuelta en la GPU: dos fuentes, doble rendija, difracción y gotas.',
-    lead: 'Toda onda se suma a otra punto por punto. Donde llegan dos crestas juntas el agua sube el doble; donde una cresta se encuentra con un valle, se queda quieta. Esta cubeta resuelve la ecuación de onda en la GPU, en tiempo real, y es la misma física que el experimento de la doble rendija de Young (1801), que demostró que la luz es una onda. Tocá el agua para tirar una gota.',
+    summary: 'Ecuación de onda en 2D: dos fuentes, doble rendija, difracción e interferencia.',
+    lead: 'Dos ondas que se cruzan se suman punto por punto. Donde coinciden dos crestas la amplitud se duplica; donde una cresta encuentra un valle se cancelan. Es la misma física del experimento de la doble rendija de Young (1801). Tocá el agua para generar un pulso.',
     footnote: 'Modelo: ecuación de onda lineal en 2D (diferencias finitas, 1 celda = 1 mm) con bordes absorbentes. En el agua real la velocidad depende de la longitud de onda; el patrón de interferencia es el mismo.',
   },
   {

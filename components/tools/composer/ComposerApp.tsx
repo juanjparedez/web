@@ -35,7 +35,7 @@ export function ComposerApp() {
       <ToolHeader
         eyebrow="Audio Lab"
         title="Estudio Synth & Secuenciador"
-        description="Estación de síntesis, batería por pasos y piano roll en el navegador. Creá ritmos y melodías, probá el teclado táctil y exportá MIDI, WAV o MP3 sin instalar nada."
+        description="Estación de síntesis, batería por pasos y piano roll en el navegador. Creá ritmos y melodías, probá el teclado táctil y exportá en MIDI, WAV o MP3."
         locality="local"
         guideId="composer"
         actions={

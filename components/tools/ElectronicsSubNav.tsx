@@ -17,7 +17,7 @@ export function ElectronicsSubNav() {
     { href: `${base}/workbench/resistor-color-code`, label: 'Código de Resistencias', badge: 'E24' },
     { href: `${base}/radio/lecciones/laboratory`, label: 'Circuitos DC', badge: 'DC' },
     { href: `${base}/medicion`, label: 'Instrumentos (DMM / DSO / ROE / VNA)', badge: '4 INST' },
-    { href: `${base}/espectro`, label: 'Espectro EM (GPU)', badge: '6 LABS' },
+    { href: `${base}/espectro`, label: 'Espectro EM', badge: 'EM' },
     { href: `${base}/workbench/qpsk-modulator`, label: 'Modulador QPSK (I/Q)', badge: 'DSP' },
     { href: `${base}/workbench/serial-monitor`, label: 'Monitor Serial UART', badge: 'USB' },
   ];

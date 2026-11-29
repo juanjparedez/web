@@ -29,10 +29,10 @@ export default async function SpectrumPage({ params }: { params: Promise<{ local
       <PageIntro eyebrow="Física · Ondas" title="El espectro electromagnético" area="knowledge" compact
         description="Radio, microondas, infrarrojo, luz, ultravioleta, rayos X y gamma son lo mismo: campos eléctricos y magnéticos que se propagan. Sólo cambia la frecuencia, y con ella todo lo demás." />
       <section className={styles.section} aria-labelledby="spectrum-labs-title">
-        <h2 id="spectrum-labs-title">Seis simuladores, uno por página</h2>
+        <h2 id="spectrum-labs-title">Laboratorios interactivos</h2>
         <p className={styles.lead}>
-          Cada uno corre en la GPU de tu equipo y sólo mientras lo tenés abierto. Empezá por el espectro completo
-          o entrá directo al que te interese.
+          Recorré el espectro completo o entrá directo a un fenómeno: propagación de ondas, interferencia,
+          resonancia, fibra óptica o radiación térmica.
         </p>
         <div className={styles.labGrid}>
           {LABS.map((lab, i) => (
@@ -49,7 +49,7 @@ export default async function SpectrumPage({ params }: { params: Promise<{ local
         </div>
       </section>
       <section className={styles.section} aria-labelledby="spectrum-laws-title">
-        <h2 id="spectrum-laws-title">Cuatro relaciones que explican todo</h2>
+        <h2 id="spectrum-laws-title">Relaciones fundamentales</h2>
         <SpectrumFacts />
       </section>
       <p className={styles.related}>

@@ -5575,13 +5575,13 @@
     },
     "Spectrum": {
         "title": "Das elektromagnetische Spektrum",
-        "description": "Von 1 Hz bis 10²⁶ Hz mit GPU-Grafik: Wellenlänge, Photonenenergie, Atmosphäre, die E/B-Welle in 3D und das Plancksche Gesetz (auf Spanisch)."
+        "description": "Von 1 Hz bis 10²⁶ Hz: Wellenlänge, Photonenenergie, Atmosphäre, E/B-Welle in 3D und Wärmestrahlung (auf Spanisch)."
     },
     "LabHub": {
         "title": "Interaktives Labor",
-        "description": "GPU-Physiksimulationen, Messgeräte-Trainer, HF-Simulatoren, Morse-Trainer und Audio-Studios direkt im Browser.",
+        "description": "Wellen- und Physiksimulationen, Messgeräte-Trainer, HF-Simulatoren, Morse-Trainer und Audio-Studios direkt im Browser.",
         "count": "{count} interaktive Labore",
-        "searchPlaceholder": "Simulatoren, Messgeräte, GPU, Morse suchen…",
+        "searchPlaceholder": "Simulatoren, Messgeräte, Wellen, Morse suchen…",
         "filterLabel": "Nach Disziplin filtern",
         "all": "Alle",
         "openSection": "Bereich öffnen",

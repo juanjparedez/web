@@ -113,7 +113,7 @@ const MEDICION: LearnSection = {
     },
     {
       kind: 'practice',
-      hint: 'Un entrenador por instrumento',
+      hint: 'Simuladores de banco',
       items: [
         { id: 'dmm', path: '/medicion/instrumentos/multimetro', label: 'Entrenador de multímetro', marker: 'V·A·Ω', summary: 'Selector, bornes y puntas en serie o paralelo.' },
         { id: 'osciloscopio', path: '/medicion/instrumentos/osciloscopio', label: 'Osciloscopio', marker: 'DSO', summary: 'Puntas ×1/×10, base de tiempo y V/div.' },

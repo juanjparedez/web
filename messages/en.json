@@ -5575,13 +5575,13 @@
     },
     "Spectrum": {
         "title": "The electromagnetic spectrum",
-        "description": "Explore from 1 Hz to 10²⁶ Hz with GPU graphics: wavelength, photon energy, the atmosphere, the E/B wave in 3D and Planck's law (in Spanish)."
+        "description": "Explore from 1 Hz to 10²⁶ Hz: wavelength, photon energy, atmospheric windows, 3D E/B wave and thermal radiation (in Spanish)."
     },
     "LabHub": {
         "title": "Interactive Laboratory",
-        "description": "Real-time GPU physics, bench instruments, RF simulators, Morse trainers and audio studios running locally in your browser.",
+        "description": "Wave and physics simulators, bench instruments, RF tools, Morse trainers and audio studios in your browser.",
         "count": "{count} interactive labs",
-        "searchPlaceholder": "Search simulators, instruments, GPU labs, Morse…",
+        "searchPlaceholder": "Search simulators, instruments, waves, Morse…",
         "filterLabel": "Filter by discipline",
         "all": "All",
         "openSection": "Open section",

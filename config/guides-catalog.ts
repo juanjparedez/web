@@ -21,7 +21,7 @@ export const GUIDE_ENTRIES: readonly GuideEntry[] = [
   // 01 Fundamentals
   { id: 'guide-radio-course', category: 'fundamentals', href: '/radio', badge: '11 LECC', title: 'Curso de Electricidad y Radio', summary: 'Once lecciones breves con diagramas y ejemplos: tensión, corriente, Ohm, serie, paralelo, ondas y Morse.', keywords: 'curso electricidad radio tension corriente ohm ondas lecciones' },
   { id: 'guide-multimeter', category: 'fundamentals', href: '/medicion/multimetro', badge: 'DMM', title: 'Medir con un multímetro', summary: 'Cómo conectar tensión en paralelo, corriente en serie y medir resistencia sin dañar el equipo.', keywords: 'multimetro medir tension corriente resistencia seguridad' },
-  { id: 'guide-spectrum', category: 'fundamentals', href: '/espectro', badge: 'EM', title: 'Guía visual del espectro electromagnético', summary: 'De 1 Hz a rayos gamma: las cuatro leyes físicas y seis simuladores GPU paso a paso.', keywords: 'espectro electromagnetico ondas luz frecuencia fisica' },
+  { id: 'guide-spectrum', category: 'fundamentals', href: '/espectro', badge: 'EM', title: 'Guía visual del espectro electromagnético', summary: 'De 1 Hz a rayos gamma: relaciones físicas fundamentales y laboratorios de ondas, óptica y radiación.', keywords: 'espectro electromagnetico ondas luz frecuencia fisica' },
 
   // 02 ENACOM Exam
   { id: 'guide-enacom-program', category: 'enacom', href: '/radio/programa', badge: 'LU', title: 'Programa ENACOM Novicio', summary: 'Las cuatro categorías en Argentina, estructura del temario oficial y cómo rendir la licencia.', keywords: 'enacom novicio licencia radioaficionado argentina programa' },
