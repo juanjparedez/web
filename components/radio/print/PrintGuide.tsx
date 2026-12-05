@@ -1,4 +1,6 @@
+import { useTranslations } from 'next-intl';
 import { CHAPTERS, type Chapter } from '@/lib/radio/chapters';
+import { localizeChapter } from '@/lib/radio/chapterText';
 import { CHAPTER_BODIES } from '../chapterBodies';
 import { LicenseSteps, SOURCES_TEXT } from '../LicenseSteps';
 import { ProgramMap } from '../ProgramMap';
@@ -73,12 +75,14 @@ function Contents() {
   );
 }
 
-function Block({ chapter }: { chapter: Chapter }) {
+function Block({ chapter: source }: { chapter: Chapter }) {
+  const t = useTranslations('RadioChapters');
+  const chapter = localizeChapter(t, source);
   const parts = CHAPTER_BODIES[chapter.slug] ?? [];
   return (
     <div className={s.block}>
       <header className={s.blockHead}>
-        <span className={s.blockCode}>Bloque {chapter.code}</span>
+        <span className={s.blockCode}>{t('ui.blockLabel', { code: chapter.code })}</span>
         <h1>{chapter.title}</h1>
         <p>{chapter.summary}</p>
       </header>
