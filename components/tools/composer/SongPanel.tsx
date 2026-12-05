@@ -22,7 +22,7 @@ export function SongPanel({ c }: { c: ComposerState }) {
           if (song) c.resetTo(song.make());
         }}
       />
-      <Tooltip title="Copia un enlace con la canción entera en la URL">
+      <Tooltip title="Copiá un enlace con la canción entera en la URL">
         <Button icon={<ShareAltOutlined aria-hidden="true" />} onClick={c.copyShareLink}>
           Compartir
         </Button>

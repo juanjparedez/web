@@ -111,7 +111,7 @@ export function ChapterA() {
         />
         <Key>
           <ul>
-            <li>LC paralelo («tanque»): impedancia máxima en f₀. Selecciona una frecuencia en receptores y osciladores.</li>
+            <li>LC paralelo («tanque»): impedancia máxima en f₀. Seleccioná una frecuencia en receptores y osciladores.</li>
             <li>LC serie: impedancia mínima en f₀. Deja pasar (o cortocircuita) una frecuencia.</li>
             <li>Si aumenta L o C, f₀ baja.</li>
           </ul>
