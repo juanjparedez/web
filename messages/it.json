@@ -488,7 +488,7 @@
                 ]
             },
             "pad": {
-                "description": "Controller programmabile con tasti, encoder, joystick e display. Organizza le scorciatoie in livelli, invia comandi di tastiera e mouse via USB o Bluetooth e modifica la configurazione da un’interfaccia web.",
+                "description": "Controller programmabile con tasti, encoder, joystick e display. Organizza le scorciatoie in livelli e invia comandi di tastiera e mouse via USB o Bluetooth.",
                 "technologies": [
                     "ESP32-S3",
                     "HID USB e Bluetooth",
@@ -3341,7 +3341,7 @@
         "vram": {
             "eyebrow": "IA locale e memoria",
             "title": "Scenari di memoria per modelli locali",
-            "description": "Confronta dimensioni e formati con una formula semplificata. I profili sono scenari illustrativi: non descrivono l’architettura esatta di un modello e non garantiscono che possa essere caricato.",
+            "description": "Confronta dimensioni e formati con una formula semplificata. I profili sono scenari illustrativi: non descrivono un modello esatto né garantiscono il caricamento.",
             "hardwareTitle": "1. Memoria disponibile",
             "vram": "VRAM indicata",
             "ram": "RAM di sistema",
@@ -3664,7 +3664,7 @@
                 }
             },
             "title": "Software del PAD: controlli, editor e companion",
-            "description": "Configura le azioni del PAD e organizzale per contesto. Il firmware offre controlli USB e Bluetooth; il companion aggiunge modifica via web e comunicazione con Windows o Linux.",
+            "description": "Configura le azioni del PAD e organizzale per contesto. Il firmware offre controlli USB e Bluetooth; il companion aggiunge editor web e collegamento con Windows o Linux.",
             "controls": {
                 "title": "Livelli, scorciatoie e mouse",
                 "body": "Dieci tasti azione e due ALT organizzano le scorciatoie per contesto. L’encoder controlla volume, scorrimento o zoom in base al livello; il joystick muove il puntatore. USB e BLE inviano azioni di tastiera, mouse e multimedia. Il WiFi serve per configurazione e comunicazione con il companion."
@@ -3708,7 +3708,7 @@
         },
         "speaker": {
             "title": "Speaker: radio WiFi, streaming e audio stereo I2S",
-            "description": "Il firmware dello Speaker riproduce radio WiFi, audio di YouTube e Bluetooth A2DP tramite I2S verso due amplificatori MAX98357A in stereo, con controllo web locale e supporto per chiptune.",
+            "description": "Il firmware dello Speaker riproduce radio WiFi, audio YouTube e Bluetooth A2DP via I2S su due amplificatori MAX98357A in stereo, con controllo web e chiptune.",
             "modes": {
                 "title": "Radio WiFi, Bluetooth A2DP e lettore Chiptune",
                 "body": "L'ESP32 commuta senza interruzioni tra stazioni radio in streaming HTTP, audio Bluetooth Classic A2DP e riproduzione diretta di brani .device.json esportati dal Chiptune Composer di HIOS."
@@ -5549,5 +5549,29 @@
         "linkLab": "Laboratorio interattivo",
         "linkProjects": "Progetti hardware",
         "linkWorkbench": "Workbench"
+    },
+    "Prints": {
+        "description": "Case e supporti HIOS stampabili in 3D con anteprima 3D e file STL da scaricare. Puoi anche consultare i modelli della community e altri repository.",
+        "viewIn3d": "Vedi in 3D",
+        "downloadStl": "Scarica STL",
+        "viewModel": "Vedi modello",
+        "otherParts": "Altri pezzi",
+        "otherPartsBlurb": "Pezzi che non appartengono a nessun progetto in particolare.",
+        "viewProject": "Vedi progetto",
+        "wiringGuide": "Guida al cablaggio",
+        "empty": "Non ci sono ancora modelli HIOS pubblicati. Puoi consultare i repository qui sotto.",
+        "community": "Modelli della community",
+        "whereToFind": "Dove trovare modelli",
+        "download": "Scarica",
+        "close": "Chiudi",
+        "project": "PROGETTO"
+    },
+    "A11y": {
+        "prevImage": "Immagine precedente",
+        "nextImage": "Immagine successiva",
+        "viewImage": "Vedi immagine {n}",
+        "hubJump": "Vai a un tipo di contenuto",
+        "switchSection": "Cambia sezione",
+        "sectionMenu": "Menu di {title}"
     }
 }

@@ -488,7 +488,7 @@
                 ]
             },
             "pad": {
-                "description": "Programmierbares Eingabegerät mit Tasten, Drehgeber, Joystick und Display. Ordne Tastenkürzel in Ebenen an, sende Tastatur- und Mausaktionen über USB oder Bluetooth und bearbeite die Konfiguration im Webeditor.",
+                "description": "Programmierbares Eingabegerät mit Tasten, Drehgeber, Joystick und Display. Ordne Kürzel in Ebenen an und sende Tastatur- und Mausaktionen über USB oder Bluetooth.",
                 "technologies": [
                     "ESP32-S3",
                     "USB- und Bluetooth-HID",
@@ -506,7 +506,7 @@
                 ]
             },
             "hios-node-ai": {
-                "description": "ESP32-S3-Prototyp, der per Tastendruck eine Textanfrage an Ollama sendet und die Antwort auf einem OLED-Display anzeigt. Benötigt einen Server im lokalen Netzwerk.",
+                "description": "ESP32-S3-Prototyp, der per Tastendruck eine Textanfrage an Ollama sendet und die Antwort auf einem OLED zeigt. Benötigt einen Server im lokalen Netz.",
                 "technologies": [
                     "ESP32-S3",
                     "Ollama über HTTP",
@@ -3341,7 +3341,7 @@
         "vram": {
             "eyebrow": "Lokale KI und Speicher",
             "title": "Speicherszenarien für lokale Modelle",
-            "description": "Vergleiche Größen und Formate mit einer vereinfachten Formel. Die Profile sind Beispielszenarien. Sie bilden keine genaue Modellarchitektur ab und garantieren nicht, dass ein Modell geladen werden kann.",
+            "description": "Vergleiche Größen und Formate mit einer vereinfachten Formel. Die Profile sind Beispielszenarien, keine exakte Modellarchitektur und keine Ladegarantie.",
             "hardwareTitle": "1. Verfügbarer Speicher",
             "vram": "Angegebener VRAM",
             "ram": "Arbeitsspeicher",
@@ -3664,7 +3664,7 @@
                 }
             },
             "title": "PAD-Software: Steuerung, Editor und Companion",
-            "description": "Konfiguriere PAD-Aktionen und ordne sie nach Kontext. Die Firmware bietet USB- und Bluetooth-Steuerung; der Companion ergänzt Webbearbeitung und Kommunikation mit Windows oder Linux.",
+            "description": "Konfiguriere PAD-Aktionen und ordne sie nach Kontext. Die Firmware bietet USB- und Bluetooth-Steuerung; der Companion ergänzt Webeditor und Windows-/Linux-Anbindung.",
             "controls": {
                 "title": "Ebenen, Shortcuts und Maussteuerung",
                 "body": "Zehn Aktionstasten und zwei ALT-Tasten ordnen Tastenkürzel nach Kontext. Der Drehgeber steuert je nach Ebene Lautstärke, Scrollen oder Zoom; der Joystick bewegt den Zeiger. USB und BLE senden Tastatur-, Maus- und Medienaktionen. WLAN dient zur Konfiguration und Kommunikation mit dem Companion."
@@ -3708,7 +3708,7 @@
         },
         "speaker": {
             "title": "Speaker: WLAN-Radio, Streaming und I2S-Stereo-Audio",
-            "description": "Die Speaker-Firmware spielt WLAN-Radios, YouTube-Audio und Bluetooth A2DP über I2S an zwei MAX98357A-Verstärker in Stereo ab, mit lokaler Websteuerung und Chiptune-Unterstützung.",
+            "description": "Die Speaker-Firmware spielt WLAN-Radio, YouTube-Audio und Bluetooth A2DP über I2S auf zwei MAX98357A-Verstärkern in Stereo, mit Websteuerung und Chiptunes.",
             "modes": {
                 "title": "WLAN-Radio, Bluetooth A2DP und Chiptune-Player",
                 "body": "Der ESP32 schaltet nahtlos zwischen HTTP-Audiostreams, Bluetooth Classic A2DP und der direkten Wiedergabe von .device.json-Dateien um, die aus dem HIOS Chiptune Composer exportiert wurden."
@@ -5549,5 +5549,29 @@
         "linkLab": "Interaktives Labor",
         "linkProjects": "Hardware-Projekte",
         "linkWorkbench": "Workbench"
+    },
+    "Prints": {
+        "description": "3D-druckbare HIOS-Gehäuse und Halterungen mit 3D-Vorschau und STL-Dateien zum Herunterladen. Außerdem findest du Community-Modelle und weitere Repositories.",
+        "viewIn3d": "In 3D ansehen",
+        "downloadStl": "STL herunterladen",
+        "viewModel": "Modell ansehen",
+        "otherParts": "Weitere Teile",
+        "otherPartsBlurb": "Teile, die zu keinem bestimmten Projekt gehören.",
+        "viewProject": "Projekt ansehen",
+        "wiringGuide": "Verdrahtungsanleitung",
+        "empty": "Es sind noch keine HIOS-Modelle veröffentlicht. Schau in die Repositories unten.",
+        "community": "Community-Modelle",
+        "whereToFind": "Wo du Modelle findest",
+        "download": "Herunterladen",
+        "close": "Schließen",
+        "project": "PROJEKT"
+    },
+    "A11y": {
+        "prevImage": "Vorheriges Bild",
+        "nextImage": "Nächstes Bild",
+        "viewImage": "Bild {n} anzeigen",
+        "hubJump": "Zu einem Inhaltstyp springen",
+        "switchSection": "Bereich wechseln",
+        "sectionMenu": "Menü für {title}"
     }
 }

@@ -28,6 +28,7 @@ function groupPrintsByProject(models: PrintModel[]): Array<[string, PrintModel[]
 export function PrintsCatalog() {
   const locale = useLocale();
   const t = useTranslations('Header.sections');
+  const tp = useTranslations('Prints');
   const accent = 'var(--hios-accent)';
   const accentText = 'var(--accent-text)';
   const textColor = 'var(--hios-text)';
@@ -109,14 +110,14 @@ export function PrintsCatalog() {
               onClick={() => setActive(m)}
               style={{ ...actionBtn, background: accent, color: '#1a1a1a', border: 'none' }}
             >
-              <PrinterOutlined aria-hidden /> Ver en 3D
+              <PrinterOutlined aria-hidden /> {tp('viewIn3d')}
             </button>
             <a
               href={m.file}
               download
               style={{ ...actionBtn, background: 'transparent', color: accentText, border: `1px solid ${accentText}` }}
             >
-              <DownloadOutlined /> Descargar STL{m.fileKB ? ` (${m.fileKB} KB)` : ''}
+              <DownloadOutlined /> {tp('downloadStl')}{m.fileKB ? ` (${m.fileKB} KB)` : ''}
             </a>
           </div>
         </div>
@@ -141,7 +142,7 @@ export function PrintsCatalog() {
         {head}
         {meta}
         <div style={{ color: accentText, fontSize: 13, marginTop: 10, display: 'flex', alignItems: 'center', gap: 6 }}>
-          <LinkOutlined /> Ver modelo
+          <LinkOutlined /> {tp('viewModel')}
         </div>
       </a>
     );
@@ -173,7 +174,7 @@ export function PrintsCatalog() {
           eyebrow="HIOS / 3D"
           title={t('maker')}
           area="maker"
-          description="Carcasas y soportes de HIOS con vista 3D y archivos STL para descargar. También podés consultar modelos de la comunidad y otros repositorios."
+          description={tp('description')}
         />
       </section>
 
@@ -192,23 +193,23 @@ export function PrintsCatalog() {
                 <div style={{ borderBottom: cardBorder, paddingBottom: 14, marginBottom: 20 }}>
                   {!isLoose && (
                     <span className="tech-label" style={{ color: accentText, display: 'block', marginBottom: 8 }}>
-                      PROYECTO / {groupKey.toUpperCase()}
+                      {tp('project')} / {groupKey.toUpperCase()}
                     </span>
                   )}
                   <h2 style={{ ...h2, margin: '0 0 6px' }}>
-                    {isLoose ? 'Otras piezas' : (meta?.name ?? groupKey.toUpperCase())}
+                    {isLoose ? tp('otherParts') : (meta?.name ?? groupKey.toUpperCase())}
                   </h2>
                   <p style={{ color: secondary, fontSize: 14, lineHeight: 1.6, margin: 0, maxWidth: 620 }}>
-                    {isLoose ? 'Piezas que no pertenecen a ningún proyecto en particular.' : (meta?.blurb ?? '')}
+                    {isLoose ? tp('otherPartsBlurb') : (meta?.blurb ?? '')}
                   </p>
                   {!isLoose && (
                     <div style={{ display: 'flex', gap: 20, marginTop: 12, flexWrap: 'wrap' }}>
                       <Link href={`/${locale}/projects/${groupKey}`} style={groupLink}>
-                        Ver proyecto →
+                        {tp('viewProject')} →
                       </Link>
                       {WIRING_GUIDE_SLUGS.includes(groupKey) && (
                         <Link href={`/${locale}/pinouts/${groupKey}`} style={groupLink}>
-                          Guía de cableado →
+                          {tp('wiringGuide')} →
                         </Link>
                       )}
                     </div>
@@ -233,7 +234,7 @@ export function PrintsCatalog() {
               fontSize: 14,
             }}
           >
-            Todavía no hay modelos de HIOS publicados. Podés consultar los repositorios de abajo.
+            {tp('empty')}
           </div>
         )}
       </section>
@@ -241,7 +242,7 @@ export function PrintsCatalog() {
       {/* Recomendados de la comunidad */}
       {recommendedPrints.length > 0 && (
         <section style={section}>
-          <h2 style={h2}>Modelos de la comunidad</h2>
+          <h2 style={h2}>{tp('community')}</h2>
           <div style={grid}>
             {recommendedPrints.map((m) => (
               <ModelCard key={m.url} m={m} />
@@ -252,7 +253,7 @@ export function PrintsCatalog() {
 
       {/* Dónde buscar */}
       <section style={section}>
-        <h2 style={h2}>Dónde buscar modelos</h2>
+        <h2 style={h2}>{tp('whereToFind')}</h2>
         <div style={grid}>
           {printRepos.map((r) => (
             <a
@@ -319,12 +320,12 @@ export function PrintsCatalog() {
                   download
                   style={{ color: accentText, fontSize: 13, display: 'inline-flex', alignItems: 'center', gap: 6 }}
                 >
-                  <DownloadOutlined /> Descargar
+                  <DownloadOutlined /> {tp('download')}
                 </a>
                 <button
                   type="button"
                   onClick={() => setActive(null)}
-                  aria-label="Cerrar"
+                  aria-label={tp('close')}
                   style={{
                     background: 'transparent',
                     border: 'none',

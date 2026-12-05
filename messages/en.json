@@ -488,7 +488,7 @@
                 ]
             },
             "pad": {
-                "description": "Programmable controller with keys, an encoder, a joystick and a display. Organize shortcuts in layers, send keyboard and mouse actions over USB or Bluetooth, and edit the configuration in a web interface.",
+                "description": "Programmable controller with keys, an encoder, a joystick and a display. Organize shortcuts in layers, send keyboard and mouse actions over USB or Bluetooth.",
                 "technologies": [
                     "ESP32-S3",
                     "USB and Bluetooth HID",
@@ -506,7 +506,7 @@
                 ]
             },
             "hios-node-ai": {
-                "description": "ESP32-S3 prototype that sends a text query to Ollama at the press of a button and displays the response on an OLED screen. Requires a server on the local network.",
+                "description": "ESP32-S3 prototype that sends a text query to Ollama at the press of a button and shows the reply on an OLED screen. Needs a server on the local network.",
                 "technologies": [
                     "ESP32-S3",
                     "Ollama over HTTP",
@@ -3305,7 +3305,7 @@
         "voiceLatency": {
             "eyebrow": "Local AI and speech",
             "title": "Voice latency estimator",
-            "description": "Compare scenarios by adding end-of-speech detection, transcription, network, first-token and speech synthesis times. These are illustrative values, not product measurements.",
+            "description": "Compare scenarios by adding speech end detection, transcription, network, first-token and speech synthesis times. Illustrative values, not product measurements.",
             "scenario": "{ms} ms scenario",
             "inputTitle": "1. Audio input",
             "vad": "End-of-speech detection (VAD)",
@@ -3341,7 +3341,7 @@
         "vram": {
             "eyebrow": "Local AI and memory",
             "title": "Memory scenarios for local models",
-            "description": "Compare sizes and formats with a simplified formula. Profiles are illustrative scenarios; they do not describe an exact model architecture or guarantee that it will load.",
+            "description": "Compare sizes and formats with a simplified formula. Profiles are illustrative scenarios, not an exact model architecture or a guarantee that it will load.",
             "hardwareTitle": "1. Available memory",
             "vram": "Specified VRAM",
             "ram": "System RAM",
@@ -3664,7 +3664,7 @@
                 }
             },
             "title": "PAD software: controls, editor and companion",
-            "description": "Configure PAD actions and organize them by context. The firmware provides USB and Bluetooth controls; the companion adds web editing and communication with Windows or Linux.",
+            "description": "Configure PAD actions and organize them by context. The firmware offers USB and Bluetooth controls; the companion adds web editing and Windows or Linux links.",
             "controls": {
                 "title": "Layers, shortcuts and mouse control",
                 "body": "Ten action keys and two ALT keys organize shortcuts by context. The encoder controls volume, scrolling or zoom depending on the layer; the joystick moves the pointer. USB and BLE send keyboard, mouse and media actions. WiFi is used for configuration and companion communication."
@@ -3708,7 +3708,7 @@
         },
         "speaker": {
             "title": "Speaker: WiFi radio, streaming and I2S stereo audio",
-            "description": "The Speaker firmware plays WiFi radio, YouTube audio and Bluetooth A2DP over I2S to dual MAX98357A amplifiers in stereo, with local web control and chiptune song playback.",
+            "description": "Speaker firmware plays WiFi radio, YouTube audio and Bluetooth A2DP over I2S to two MAX98357A amplifiers in stereo, with local web control and chiptunes.",
             "modes": {
                 "title": "WiFi Radio, Bluetooth A2DP and Chiptune Player",
                 "body": "The ESP32 switches seamlessly between HTTP radio streams, Bluetooth Classic A2DP audio, and direct chiptune playback using .device.json files exported from the HIOS Chiptune Composer."
@@ -5549,5 +5549,29 @@
         "linkLab": "Interactive Laboratory",
         "linkProjects": "Open Hardware Projects",
         "linkWorkbench": "Workbench"
+    },
+    "Prints": {
+        "description": "3D-printable HIOS enclosures and brackets with a 3D preview and STL files to download. You can also browse community models and other repositories.",
+        "viewIn3d": "View in 3D",
+        "downloadStl": "Download STL",
+        "viewModel": "View model",
+        "otherParts": "Other parts",
+        "otherPartsBlurb": "Parts that don't belong to any particular project.",
+        "viewProject": "View project",
+        "wiringGuide": "Wiring guide",
+        "empty": "No HIOS models are published yet. You can browse the repositories below.",
+        "community": "Community models",
+        "whereToFind": "Where to find models",
+        "download": "Download",
+        "close": "Close",
+        "project": "PROJECT"
+    },
+    "A11y": {
+        "prevImage": "Previous image",
+        "nextImage": "Next image",
+        "viewImage": "View image {n}",
+        "hubJump": "Jump to a content type",
+        "switchSection": "Switch section",
+        "sectionMenu": "Menu for {title}"
     }
 }
