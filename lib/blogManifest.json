@@ -1,5 +1,20 @@
 [
   {
+    "slug": "ref-criptografia-post-cuantica",
+    "title": "Criptografía post-cuántica: qué se sabe, qué hacer y 10 dependencias a revisar",
+    "date": "2026-12-05",
+    "summary": "Qué dicen las fuentes primarias sobre la alerta de diciembre de 2026, la diferencia entre cifrado y autenticación, un plan de migración en cinco pasos y las diez dependencias comunes que usan RSA o curvas elípticas.",
+    "tags": [
+      "seguridad",
+      "criptografia",
+      "post-cuantica",
+      "tls",
+      "referencia"
+    ],
+    "lang": "es",
+    "category": "referencia"
+  },
+  {
     "slug": "ref-modulacion-qpsk",
     "title": "Modulación QPSK: convención I/Q, constelación y ruido AWGN",
     "date": "2026-10-17",

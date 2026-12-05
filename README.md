@@ -64,6 +64,19 @@ Suite de más de 50 herramientas cliente para el flujo de trabajo diario de soft
 
 ---
 
+### 4. 📻 Radioaficionado (guía para el examen de Novicio)
+Material de estudio para el examen de Novicio de ENACOM, en `/radio`:
+- **Cuatro bloques de estudio** (A electricidad, B señales y equipos, C antenas y propagación, D reglamentación), con definiciones, ejemplos resueltos y simuladores en vivo (Ohm, onda, reactancia, resonancia, filtros, modulación, ROE, coaxil, enlace VHF/UHF). Los bloques están en español.
+- **Preguntas del examen por bloque**, cada una con un botón para mostrar u ocultar la respuesta. Práctica con el banco, simulacro cronometrado y tarjetas de memoria.
+- **Código Morse:** seis entrenadores (árbol, oído, llave, Koch, alfabeto y traductor).
+- **Consulta:** laboratorio de circuitos DC, bandas de frecuencia, glosario, fuentes oficiales, tutorial de Baofeng UV-5R y versión imprimible.
+- **Medición** (`/medicion`): entrenadores de multímetro, osciloscopio, medidor de ROE y NanoVNA.
+
+### 5. 📝 Blog técnico
+Bitácora de desarrollo y notas de referencia en `/blog`, escritas en Markdown (`content/blog/`). El índice se genera en `prebuild` con `scripts/gen-blog-manifest.mjs`.
+
+---
+
 ### Capturas
 | Hardware y Firmware C++ | Simulador QPSK y Diagramas de Bode |
 |:---:|:---:|
@@ -82,13 +95,15 @@ HIOS is an open-source hub bringing together **open hardware projects with C++ f
 1. **Open Hardware & ESP32 Firmware:** Production schematics, PlatformIO projects, and soldering guides for audio DACs (PCM5102), macro controllers, and wireless audio streamers.
 2. **Interactive Engineering Simulators:** Real-time QPSK constellation mapper with noise modulation, dynamic Bode magnitude/phase plots for RC/RL/RCL filters, FFT audio spectral analyzer, and E12/E24 electronic tolerance calculators.
 3. **Developer Workbench:** 50+ client-side utilities (JWT crypto sandbox, TypeScript type extractors, DNS inspectors, Mermaid/Excalidraw canvas).
+4. **Amateur radio study guide (Spanish):** four syllabus blocks for Argentina's Novice exam, with live simulators, exam questions with show/hide answers, a timed mock exam, Morse trainers and measurement-instrument trainers.
+5. **Technical blog:** devlog and reference notes in Markdown.
 
 ---
 
 ## Stack y Arquitectura
 
 - **Framework:** Next.js 15 (App Router), React 19, TypeScript estricto.
-- **Runtime:** Cloudflare Pages (Edge runtime con `@opennextjs/cloudflare`) y base de datos Cloudflare D1 (SQLite) para sincronización opcional de snippets.
+- **Runtime:** Cloudflare Workers (build con `@opennextjs/cloudflare`) y base de datos Cloudflare D1 (SQLite) para sincronización opcional de snippets y métricas de tráfico.
 - **Diseño:** Ant Design 5 + CSS Modules con sistema de temas claro/oscuro.
 - **Internacionalización:** `next-intl` con soporte nativo para 4 idiomas (`en`, `es`, `de`, `it`).
 - **Embebidos:** C++ / PlatformIO para microcontroladores ESP32 / ESP32-S3.
@@ -104,10 +119,25 @@ npm run dev        # http://localhost:3000
 
 # Verificaciones
 npm run lint       # ESLint
+npm test           # Todos los self-tests
 npm run test:calc  # Pruebas matemáticas de calculadoras electrónicas y filtros
 npm run test:jwt   # Matriz criptográfica del JWT Playground
+npm run test:radio # Bancos de preguntas y cálculos de la guía de radio
+npm run test:e2e   # Suites de navegador (Playwright)
 npm run build      # Compilación de producción
 ```
+
+## Publicación
+
+Los push y los pull requests no ejecutan CI. Se verifica en local y se publica a mano:
+
+1. Subir los cambios a `main`.
+2. En GitHub: **Actions → CI → Run workflow** sobre `main`.
+   - `fast` (~5 min): lint, self-tests, build de Workers, autenticación contra D1 y SEO.
+   - `full` (~22 min): suma todas las suites de Playwright.
+3. Si todo pasa, el workflow publica en Cloudflare. También se puede publicar desde una máquina con credenciales con `npm run deploy`.
+
+Más notas de diseño y seguridad en [`docs/ai-context/`](docs/ai-context/).
 
 ## Licencias
 
