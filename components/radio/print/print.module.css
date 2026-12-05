@@ -88,6 +88,8 @@
 .doc [class*='radio_bankList__'] { display: block; column-gap: 7mm; font-size: 8.5pt; line-height: 1.35; }
 .doc [class*='radio_bankList__'] li { display: block; break-inside: avoid; border: 0; border-radius: 0; background: none; padding: 0 0 4pt; margin-bottom: 4pt; border-bottom: 0.5pt solid #e2e2e2; }
 .doc [class*='radio_bankList__'] li > * { display: block; }
+.doc [class*='radio_bankBar__'], .doc [class*='radio_bankBtn__'] { display: none; }
+.doc [class*='radio_bankAnswer__'] { display: block; }
 .doc [class*='radio_bankSource__'] { font-size: 7pt; }
 
 /* Tabla Morse. */

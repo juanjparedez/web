@@ -2516,7 +2516,7 @@
         "packs": {
             "radio-basics": {
                 "title": "Electricidad para radioaficionados",
-                "description": "Entendé tensión, corriente, resistencia y potencia. Estudiá serie y paralelo con ejemplos resueltos, un laboratorio interactivo y ejercicios explicados."
+                "description": "El temario de Novicio en cuatro bloques, con ejemplos resueltos, simuladores y las preguntas del examen con su respuesta."
             },
             "resistor-color-code": {
                 "title": "Código de resistencias",
@@ -5344,41 +5344,9 @@
         "resource": "Recurso de consulta",
         "simpleCircuitCaption": "Ejemplo de referencia: una fuente de 12 V alimenta un resistor de 100 Ω y circulan 120 mA. La tensión se mide entre dos puntos; la corriente recorre el camino cerrado.",
         "pages": {
-            "voltage": {
-                "title": "Tensión",
-                "description": "Qué significa tener una diferencia de potencial entre dos puntos y por qué puede existir aunque no circule corriente."
-            },
-            "current": {
-                "title": "Corriente",
-                "description": "Cuánta carga pasa por segundo, cómo se mide y qué indican las flechas de corriente convencional."
-            },
-            "resistance": {
-                "title": "Resistencia",
-                "description": "Cómo limita la corriente un resistor y por qué la carga no se consume al atravesarlo."
-            },
-            "ohm": {
-                "title": "Ley de Ohm",
-                "description": "Relacioná tensión, corriente y resistencia con un cálculo paso a paso y un gráfico que podés interpretar."
-            },
-            "series": {
-                "title": "Circuitos en serie",
-                "description": "Un solo camino: seguí la misma corriente por dos resistores y calculá cómo se reparte la tensión."
-            },
-            "parallel": {
-                "title": "Circuitos en paralelo",
-                "description": "Dos ramas entre los mismos nodos: entendé por qué comparten tensión y sus corrientes se suman."
-            },
-            "power": {
-                "title": "Potencia",
-                "description": "Diferenciá potencia de energía, calculá la disipación y elegí la potencia nominal de un resistor."
-            },
             "measurement": {
                 "title": "Medir con un multímetro",
                 "description": "Dónde se conecta el instrumento para medir tensión, corriente y resistencia en circuitos de baja tensión CC."
-            },
-            "practice": {
-                "title": "Ponete a prueba",
-                "description": "Resolvé cuatro situaciones y revisá el razonamiento detrás de cada respuesta."
             },
             "laboratory": {
                 "title": "Laboratorio de circuitos",
@@ -5395,28 +5363,6 @@
             "bands": {
                 "title": "Bandas de frecuencia",
                 "description": "Compará bandas de radioafición, su propagación, antenas y tecnologías, y ubicá sus frecuencias en el espectro."
-            },
-            "waves": {
-                "title": "Ondas y frecuencia",
-                "description": "Medí un ciclo en el tiempo y en el espacio.",
-                "definition": "Una antena emite una onda electromagnética. En un punto fijo, la amplitud indica cuánto se aparta como máximo el campo de su valor de equilibrio. El período T es el tiempo entre dos crestas sucesivas y la frecuencia f cuenta los ciclos por segundo (Hz).",
-                "caption": "La curva muestra el campo a lo largo del espacio en un mismo instante. La distancia entre dos crestas es una longitud de onda, λ.",
-                "question": "¿Cuánto mide una onda de 10 MHz?",
-                "example": "En el aire, la onda recorre aproximadamente 300 metros en un microsegundo. A 10 MHz completa diez ciclos en ese tiempo.",
-                "calculation": "λ = v / f ≈ (300 m/µs) / (10 MHz) = 30 m",
-                "answer": "Cada ciclo dura 0,1 µs. Si duplicás la frecuencia a 20 MHz, el período baja a 0,05 µs y la longitud de onda a 15 m.",
-                "link": "Experimentá con el simulador de ondas"
-            },
-            "propagation": {
-                "title": "Propagación de radio",
-                "description": "Seguí el camino de una señal entre dos antenas.",
-                "definition": "Una señal puede llegar por varios caminos. En VHF y UHF suele predominar el trayecto directo. En HF la ionosfera puede curvar el trayecto hasta que la onda vuelve a tierra más allá del horizonte. Esto depende de la frecuencia, la hora y el estado de la ionosfera.",
-                "caption": "En el esquema, la línea recta une las puntas de las antenas por encima del terreno. Una loma que atraviese esa línea puede debilitar la señal.",
-                "question": "¿Qué cambia al elevar una antena?",
-                "example": "En terreno despejado y con refracción atmosférica típica, el horizonte radioeléctrico de una antena en kilómetros se estima multiplicando 4,12 por la raíz de su altura en metros. Para dos antenas se suman sus horizontes.",
-                "calculation": "4,12 × (√4 + √9) km ≈ 20,6 km",
-                "answer": "Con antenas a 4 y 9 m, el horizonte conjunto ronda los 21 km. Si elevás la primera a 16 m, aumenta a unos 29 km. Edificios, relieve y pérdidas influyen en el alcance real.",
-                "link": "Comparar la propagación por banda"
             },
             "morse": {
                 "title": "Código Morse",

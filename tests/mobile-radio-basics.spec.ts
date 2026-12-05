@@ -21,10 +21,8 @@ test('radio course pages fit narrow screens and remain operable', async ({ page 
   await expect(page.getByTestId('radio-course-home')).toBeVisible();
   await expect(page.getByTestId('dc-circuit-lab')).toHaveCount(0);
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-  await page.getByRole('button', { name: 'Empezar por tensión', exact: true }).click();
-  await expect(page).toHaveURL(/\/radio\/lecciones\/voltage$/);
-  await expect(page.locator('#radio-page-title')).toHaveText('Tensión');
-  await expect(page.locator('[data-radio-lesson] [data-concept]')).toHaveCount(1);
+  await page.getByRole('link', { name: 'Empezar por el bloque A →' }).click();
+  await expect(page).toHaveURL(/\/radio\/a-electricidad$/);
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await changeTopic(page, 'Laboratorio de circuitos');
   await expect(page).toHaveURL(/\/radio\/lecciones\/laboratory$/);
@@ -60,15 +58,4 @@ test('radio course pages fit narrow screens and remain operable', async ({ page 
   await expect(amateurDetail.getByRole('heading', { name: '70 cm', exact: true })).toBeVisible();
   await expect(amateurDetail).toContainText('DMR');
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-});
-
-test('new signal lessons fit the mobile reading column', async ({ page }) => {
-  await page.goto('/es/radio');
-  await page.getByTestId('radio-lesson-list').getByRole('link', { name: /Ondas y frecuencia/ }).click();
-  for (const topic of ['waves', 'propagation', 'morse'] as const) {
-    await expect(page.locator('#radio-page-title')).toHaveText(es.RadioCourse.pages[topic].title);
-    await expect(page.locator('[data-radio-lesson] figure')).toBeVisible();
-    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-    if (topic !== 'morse') await page.locator('[data-direction="next"]').click();
-  }
 });

@@ -23,8 +23,7 @@ const OFFLINE_PATHS = [
   '/radio/d-reglamento',
   '/radio/practica',
   '/radio/imprimir',
-  ...['voltage', 'current', 'resistance', 'ohm', 'series', 'parallel', 'power', 'practice',
-    'waves', 'propagation', 'morse', 'bands', 'laboratory', 'glossary', 'sources'].map((id) => `/radio/lecciones/${id}`),
+  ...['bands', 'laboratory', 'glossary', 'sources'].map((id) => `/radio/lecciones/${id}`),
 ];
 
 export type OfflineState = 'idle' | 'saving' | 'saved' | 'error';

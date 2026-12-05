@@ -2516,7 +2516,7 @@
         "packs": {
             "radio-basics": {
                 "title": "Electricity for amateur radio",
-                "description": "Understand voltage, current, resistance and power. Study series and parallel circuits with worked examples, an interactive laboratory and explained exercises."
+                "description": "The Novice syllabus in four blocks, with worked examples, simulators and the exam questions with their answers (the study blocks are in Spanish)."
             },
             "resistor-color-code": {
                 "title": "Resistor color code",
@@ -5344,41 +5344,9 @@
         "resource": "Reference resource",
         "simpleCircuitCaption": "Reference example: a 12 V source supplies a 100 Ω resistor, with 120 mA flowing. Voltage is measured between two points; current follows the closed path.",
         "pages": {
-            "voltage": {
-                "title": "Voltage",
-                "description": "What an electric potential difference between two points means, and why it can exist even when no current flows."
-            },
-            "current": {
-                "title": "Current",
-                "description": "How much charge passes each second, how to measure it and what conventional-current arrows indicate."
-            },
-            "resistance": {
-                "title": "Resistance",
-                "description": "How a resistor limits current, and why charge is not consumed as it passes through."
-            },
-            "ohm": {
-                "title": "Ohm’s law",
-                "description": "Relate voltage, current and resistance using a step-by-step calculation and a graph you can interpret."
-            },
-            "series": {
-                "title": "Series circuits",
-                "description": "One path: follow the same current through two resistors and calculate how voltage divides."
-            },
-            "parallel": {
-                "title": "Parallel circuits",
-                "description": "Two branches between the same nodes: understand why they share a voltage and their currents add together."
-            },
-            "power": {
-                "title": "Power",
-                "description": "Distinguish power from energy, calculate dissipation and choose a resistor’s rated power."
-            },
             "measurement": {
                 "title": "Measuring with a multimeter",
                 "description": "Where to connect the instrument to measure voltage, current and resistance in low-voltage DC circuits."
-            },
-            "practice": {
-                "title": "Test yourself",
-                "description": "Solve four situations and review the reasoning behind each answer."
             },
             "laboratory": {
                 "title": "Circuit laboratory",
@@ -5395,28 +5363,6 @@
             "bands": {
                 "title": "Frequency bands",
                 "description": "Compare amateur radio bands, their propagation, antennas and technologies, and locate their frequencies within the spectrum."
-            },
-            "waves": {
-                "title": "Waves and frequency",
-                "description": "Measure one cycle in time and in space.",
-                "definition": "An antenna emits an electromagnetic wave. At a fixed point, amplitude measures the peak departure of the field from equilibrium. The period T is the time between successive crests and frequency f counts cycles per second (Hz).",
-                "caption": "The curve shows the field across space at one instant. The distance between adjacent crests is one wavelength, λ.",
-                "question": "How long is a 10 MHz wave?",
-                "example": "In air the wave travels about 300 metres in one microsecond. At 10 MHz it completes ten cycles in that time.",
-                "calculation": "λ = v / f ≈ (300 m/µs) / (10 MHz) = 30 m",
-                "answer": "Each cycle lasts 0.1 µs. Doubling the frequency to 20 MHz halves the period to 0.05 µs and the wavelength to 15 m.",
-                "link": "Experiment with the wave simulator"
-            },
-            "propagation": {
-                "title": "Radio propagation",
-                "description": "Trace a signal from one antenna to another.",
-                "definition": "Signals can follow several paths. The direct path often dominates at VHF and UHF. At HF the ionosphere can bend a wave back to Earth beyond the horizon. This depends on frequency, time of day and ionospheric conditions.",
-                "caption": "The straight line joins the antenna tips above the terrain. A hill crossing that line can weaken the signal.",
-                "question": "What changes when you raise an antenna?",
-                "example": "Over open terrain with typical atmospheric refraction, multiply the square root of antenna height in metres by 4.12 to estimate its radio horizon in kilometres. Add the two horizons for a pair of antennas.",
-                "calculation": "4.12 × (√4 + √9) km ≈ 20.6 km",
-                "answer": "At heights of 4 and 9 m the combined horizon is about 21 km. Raising the first antenna to 16 m increases it to about 29 km. Buildings, terrain and losses affect actual range.",
-                "link": "Compare propagation across bands"
             },
             "morse": {
                 "title": "Morse code",

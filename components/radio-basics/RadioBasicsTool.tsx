@@ -1,21 +1,19 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Button } from 'antd';
-import { useLocale, useTranslations } from 'next-intl';
-import { radioLessons, radioPagePath, type RadioPageId } from '@/config/radio-course';
+import { useLocale } from 'next-intl';
 import { useAllInventoryEntities } from '@/lib/inventory/store';
 import { SectionHub } from '@/components/learning/SectionHub';
 import { LEARN_SECTIONS } from '@/components/learning/learningNav';
 import styles from './radioCourse.module.css';
 
-export const LAST_LESSON_KEY = 'hios.radio.lastLesson';
-
-const oldSections: Record<string, RadioPageId> = {
-  concepts: 'voltage', ohm: 'ohm', connections: 'series', laboratory: 'laboratory',
-  power: 'power', practice: 'practice', glossary: 'glossary',
+/** Marcadores de la versión anterior de la página (#concepts, #ohm…) → bloque equivalente. */
+const oldSections: Record<string, string> = {
+  concepts: '/radio/a-electricidad#ohm', ohm: '/radio/a-electricidad#ohm', connections: '/radio/a-electricidad#ohm',
+  power: '/radio/a-electricidad#ohm', practice: '/radio/practica',
+  laboratory: '/radio/lecciones/laboratory', glossary: '/radio/lecciones/glossary',
 };
 
 function useLegacyCourseLinks() {
@@ -23,8 +21,8 @@ function useLegacyCourseLinks() {
   const router = useRouter();
   useEffect(() => {
     const resolveHash = () => {
-      const page = oldSections[window.location.hash.slice(1)];
-      if (page) router.replace('/' + locale + radioPagePath(page));
+      const target = oldSections[window.location.hash.slice(1)];
+      if (target) router.replace('/' + locale + target);
     };
     resolveHash();
     window.addEventListener('hashchange', resolveHash);
@@ -32,39 +30,14 @@ function useLegacyCourseLinks() {
   }, [locale, router]);
 }
 
-function useLastLesson(): number {
-  const [index, setIndex] = useState(-1);
-  useEffect(() => {
-    try {
-      const id = window.localStorage.getItem(LAST_LESSON_KEY);
-      setIndex(radioLessons.findIndex((lesson) => lesson.id === id));
-    } catch { /* storage blocked: show the start card */ }
-  }, []);
-  return index;
-}
-
 function StartBanner() {
-  const t = useTranslations('RadioCourse');
   const locale = useLocale();
-  const router = useRouter();
-  const last = useLastLesson();
-  if (last >= 0) {
-    const lesson = radioLessons[last];
-    return (
-      <section className={styles.startCard} aria-labelledby="radio-start-title" data-testid="radio-continue">
-        <span className={styles.startEyebrow}>Seguís acá · lección {last + 1} de {radioLessons.length}</span>
-        <h2 id="radio-start-title">{t(`pages.${lesson.id}.title`)}</h2>
-        <p>{t(`pages.${lesson.id}.description`)}</p>
-        <Link className={styles.continueLink} href={`/${locale}${radioPagePath(lesson.id)}`}>Continuar →</Link>
-      </section>
-    );
-  }
   return (
     <section className={styles.startCard} aria-labelledby="radio-start-title">
-      <span className={styles.startEyebrow}>Aprender · {radioLessons.length} lecciones</span>
-      <h2 id="radio-start-title">{t('hubTitle')}</h2>
-      <p>{t('hubIntro')}</p>
-      <Button type="primary" size="large" onClick={() => router.push('/' + locale + radioPagePath('voltage'))}>{t('start')}</Button>
+      <span className={styles.startEyebrow}>Radioaficionado · Novicio</span>
+      <h2 id="radio-start-title">Estudiá el temario, practicá con el banco, rendí</h2>
+      <p>Cuatro bloques con teoría, ejemplos resueltos y simuladores. Al final de cada uno están las preguntas del examen con su respuesta.</p>
+      <Link className={styles.continueLink} href={`/${locale}/radio/a-electricidad`}>Empezar por el bloque A →</Link>
     </section>
   );
 }

@@ -8,11 +8,7 @@
 import { readFileSync } from 'node:fs';
 
 const TEACH_LAYER_TARGETS = [
-  'components/radio-basics/ConceptLesson.tsx',
   'components/radio-basics/PowerSection.tsx',
-  'components/radio-basics/TheorySections.tsx',
-  'components/radio-basics/ConnectionsSection.tsx',
-  'components/radio-basics/SignalLesson.tsx',
 ];
 
 const COPY_AUDIT_TARGETS = [

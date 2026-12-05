@@ -49,22 +49,6 @@ test('DC lesson preserves the circuit laws when changing connections and opening
   expect(external).toEqual([]);
 });
 
-test('practice explains mistakes, accepts a retry and resets answers', async ({ page }) => {
-  await page.goto('/es/radio/lecciones/practice');
-  const practice = page.locator('#practice');
-  await practice.getByRole('radio', { name: 'Tiene 0 V porque no circula corriente.' }).check();
-  await expect(practice.getByText('Revisemos la idea', { exact: true })).toBeVisible();
-  await expect(practice.getByText(/Puede existir sin corriente/)).toBeVisible();
-  await practice.getByRole('radio', { name: 'Tiene 12 V entre bornes y entrega 0 A.' }).check();
-  await practice.getByRole('radio', { name: '40 mA por ambos.' }).check();
-  await practice.getByRole('radio', { name: '120 mA: conserva la misma tensión.' }).check();
-  await practice.getByRole('radio', { name: 'Se cuadruplica.' }).check();
-  await expect(practice.getByRole('status')).toHaveText('4 de 4 respuestas correctas');
-  await practice.getByRole('button', { name: 'Reiniciar respuestas' }).click();
-  await expect(practice.getByRole('status')).toHaveText('0 de 4 respuestas correctas');
-  await expect(practice.locator('input:checked')).toHaveCount(0);
-});
-
 test('lesson is discoverable from the Explore catalog and Ohm calculator', async ({ page }) => {
   await page.goto('/es/explore');
   await expect(page.locator('[data-app-ready="true"]')).toBeVisible();
@@ -75,7 +59,7 @@ test('lesson is discoverable from the Explore catalog and Ohm calculator', async
   await expect(page.locator('[data-app-ready="true"]')).toBeVisible();
   await page.locator('main a[href="/es/radio"]').click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Electricidad para radioaficionados');
-  await expect(page.getByTestId('radio-lesson-list').getByRole('link')).toHaveCount(11);
+  await expect(page.getByTestId('radio-lesson-list').getByRole('link')).toHaveCount(4);
   await expect(page.getByTestId('radio-resource-list').getByRole('link')).toHaveCount(4);
 });
 

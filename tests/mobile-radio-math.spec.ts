@@ -38,18 +38,6 @@ test.beforeEach(async ({ page }, testInfo) => {
   await page.route('**/api/auth/me', route => route.fulfill({ json: { user: null } }));
 });
 
-test('recovered lessons preserve complete equations, indices and power exponents on mobile', async ({ page }) => {
-  const errors: string[] = [];
-  page.on('pageerror', error => errors.push(error.message));
-  await page.goto('/es/radio/lecciones/power');
-  await expect(page.locator('code[data-math-line]').filter({ hasText: 'I²' })).toContainText('P = V · I = I² · R = V² / R');
-  await expectReadableMath(page);
-  await page.goto('/es/radio/lecciones/parallel');
-  await expect(page.locator('code[data-math-line]').filter({ hasText: '(100 × 200)' })).toContainText('Rₑq = (100 × 200) / (100 + 200) ≈ 66,67 Ω');
-  await expectReadableMath(page);
-  expect(errors).toEqual([]);
-});
-
 test('official chapters keep reactance denominators and independent formulas intact', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));

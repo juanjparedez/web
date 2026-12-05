@@ -2516,7 +2516,7 @@
         "packs": {
             "radio-basics": {
                 "title": "Elektrotechnik für den Amateurfunk",
-                "description": "Spannung, Stromstärke, Widerstand und Leistung verstehen. Reihen- und Parallelschaltungen mit Rechenbeispielen, interaktivem Labor und erklärten Übungen lernen."
+                "description": "Der Stoff der Novizen-Prüfung in vier Blöcken, mit Rechenbeispielen, Simulatoren und den Prüfungsfragen samt Antworten (die Lernblöcke sind auf Spanisch)."
             },
             "resistor-color-code": {
                 "title": "Widerstandsfarbcode",
@@ -5344,41 +5344,9 @@
         "resource": "Nachschlagewerk",
         "simpleCircuitCaption": "Referenzbeispiel: Eine 12-V-Quelle versorgt einen Widerstand von 100 Ω; es fließen 120 mA. Spannung wird zwischen zwei Punkten gemessen, Strom fließt durch den geschlossenen Strompfad.",
         "pages": {
-            "voltage": {
-                "title": "Spannung",
-                "description": "Was eine Potenzialdifferenz zwischen zwei Punkten bedeutet und warum sie auch ohne Stromfluss bestehen kann."
-            },
-            "current": {
-                "title": "Stromstärke",
-                "description": "Wie viel Ladung pro Sekunde fließt, wie man das misst und was die Pfeile der technischen Stromrichtung anzeigen."
-            },
-            "resistance": {
-                "title": "Widerstand",
-                "description": "Wie ein Widerstand den Strom begrenzt und warum die Ladung beim Durchfließen nicht verbraucht wird."
-            },
-            "ohm": {
-                "title": "Ohmsches Gesetz",
-                "description": "Verknüpfe Spannung, Stromstärke und Widerstand mit einer schrittweisen Rechnung und einem verständlichen Diagramm."
-            },
-            "series": {
-                "title": "Reihenschaltungen",
-                "description": "Ein einziger Strompfad: Verfolge denselben Strom durch zwei Widerstände und berechne, wie sich die Spannung aufteilt."
-            },
-            "parallel": {
-                "title": "Parallelschaltungen",
-                "description": "Zwei Zweige zwischen denselben Knoten: Verstehe, warum an beiden dieselbe Spannung anliegt und sich ihre Ströme addieren."
-            },
-            "power": {
-                "title": "Leistung",
-                "description": "Unterscheide Leistung und Energie, berechne die Verlustleistung und wähle die Nennleistung eines Widerstands."
-            },
             "measurement": {
                 "title": "Mit dem Multimeter messen",
                 "description": "Wo das Messgerät angeschlossen wird, um Spannung, Stromstärke und Widerstand in Gleichstromkreisen mit niedriger Spannung zu messen."
-            },
-            "practice": {
-                "title": "Teste dein Wissen",
-                "description": "Löse vier Aufgaben und prüfe die Begründung jeder Antwort."
             },
             "laboratory": {
                 "title": "Schaltungslabor",
@@ -5395,28 +5363,6 @@
             "bands": {
                 "title": "Frequenzbänder",
                 "description": "Vergleiche Amateurfunkbänder, ihre Ausbreitung, Antennen und Technologien und ordne ihre Frequenzen im Spektrum ein."
-            },
-            "waves": {
-                "title": "Wellen und Frequenz",
-                "description": "Miss eine Schwingung in Zeit und Raum.",
-                "definition": "Eine Antenne sendet eine elektromagnetische Welle aus. An einem festen Ort gibt die Amplitude die maximale Auslenkung des Feldes an. Die Periodendauer T ist die Zeit zwischen zwei aufeinanderfolgenden Maxima. Die Frequenz f zählt die Schwingungen pro Sekunde (Hz).",
-                "caption": "Die Kurve zeigt das Feld zu einem Zeitpunkt an verschiedenen Orten. Der Abstand benachbarter Wellenberge ist die Wellenlänge λ.",
-                "question": "Wie lang ist eine Welle bei 10 MHz?",
-                "example": "In Luft legt die Welle in einer Mikrosekunde etwa 300 Meter zurück. Bei 10 MHz durchläuft sie in dieser Zeit zehn Perioden.",
-                "calculation": "λ = v / f ≈ (300 m/µs) / (10 MHz) = 30 m",
-                "answer": "Eine Periode dauert 0,1 µs. Bei der doppelten Frequenz von 20 MHz sinkt die Periodendauer auf 0,05 µs und die Wellenlänge auf 15 m.",
-                "link": "Mit dem Wellensimulator experimentieren"
-            },
-            "propagation": {
-                "title": "Ausbreitung von Funkwellen",
-                "description": "Verfolge den Weg zwischen zwei Antennen.",
-                "definition": "Ein Funksignal kann mehrere Wege nehmen. Bei VHF und UHF überwiegt oft der direkte Weg. Bei Kurzwelle kann die Ionosphäre eine Welle so brechen, dass sie hinter dem Horizont wieder auf die Erde trifft. Das hängt von Frequenz, Tageszeit und Zustand der Ionosphäre ab.",
-                "caption": "Die gerade Linie verbindet die Antennenspitzen über dem Gelände. Ragt ein Hügel in diese Linie, kann er das Signal schwächen.",
-                "question": "Was bringt eine höhere Antenne?",
-                "example": "Bei freiem Gelände und typischer atmosphärischer Brechung ergibt die Quadratwurzel der Antennenhöhe in Metern mal 4,12 den ungefähren Funkhorizont in Kilometern. Für zwei Antennen addiert man beide Horizonte.",
-                "calculation": "4,12 × (√4 + √9) km ≈ 20,6 km",
-                "answer": "Bei 4 und 9 m Höhe beträgt der gemeinsame Horizont rund 21 km. Erhöht man die erste Antenne auf 16 m, sind es etwa 29 km. Gebäude, Gelände und Verluste beeinflussen die tatsächliche Reichweite.",
-                "link": "Ausbreitung nach Frequenzband vergleichen"
             },
             "morse": {
                 "title": "Morsecode",

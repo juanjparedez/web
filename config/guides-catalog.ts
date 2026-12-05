@@ -19,7 +19,7 @@ export const GUIDE_CATEGORIES: readonly { id: GuideCategoryId; code: string; lab
 
 export const GUIDE_ENTRIES: readonly GuideEntry[] = [
   // 01 Fundamentals
-  { id: 'guide-radio-course', category: 'fundamentals', href: '/radio', badge: '11 LECC', title: 'Curso de Electricidad y Radio', summary: 'Once lecciones breves con diagramas y ejemplos: tensión, corriente, Ohm, serie, paralelo, ondas y Morse.', keywords: 'curso electricidad radio tension corriente ohm ondas lecciones' },
+  { id: 'guide-radio-course', category: 'fundamentals', href: '/radio', badge: 'NOVICIO', title: 'Guía de radioaficionado Novicio', summary: 'El temario en cuatro bloques con ejemplos resueltos, simuladores y las preguntas del examen con su respuesta.', keywords: 'curso electricidad radio tension corriente ohm ondas novicio examen' },
   { id: 'guide-multimeter', category: 'fundamentals', href: '/medicion/multimetro', badge: 'DMM', title: 'Medir con un multímetro', summary: 'Cómo conectar tensión en paralelo, corriente en serie y medir resistencia sin dañar el equipo.', keywords: 'multimetro medir tension corriente resistencia seguridad' },
   { id: 'guide-spectrum', category: 'fundamentals', href: '/espectro', badge: 'EM', title: 'Guía visual del espectro electromagnético', summary: 'De 1 Hz a rayos gamma: relaciones físicas fundamentales y laboratorios de ondas, óptica y radiación.', keywords: 'espectro electromagnetico ondas luz frecuencia fisica' },
 

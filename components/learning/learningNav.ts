@@ -1,4 +1,4 @@
-import { radioLessons, radioPagePath } from '@/config/radio-course';
+import { radioPagePath } from '@/config/radio-course';
 
 /**
  * Single navigation model for the study areas (Radioaficionado and Medición).
@@ -42,19 +42,22 @@ export const KIND_META: Record<LearnKind, { title: string; short: string; code: 
   reference: { title: 'Consultar', short: 'Consultar', code: '04', icon: '04' },
 };
 
-const lessonItems: LearnNavItem[] = radioLessons.map(({ id }, index) => ({
-  id,
-  path: radioPagePath(id),
-  marker: String(index + 1).padStart(2, '0'),
-}));
-
 const RADIO: LearnSection = {
   id: 'radio',
   title: 'Radioaficionado',
   icon: 'RF',
   path: '/radio',
   groups: [
-    { kind: 'learn', hint: `${lessonItems.length} lecciones, en orden`, items: lessonItems },
+    {
+      kind: 'learn',
+      hint: 'El temario de Novicio, por bloque',
+      items: [
+        { id: 'a-electricidad', path: '/radio/a-electricidad', label: 'A · Electricidad y circuitos', marker: 'A', summary: 'Ohm, alterna, reactancia, resonancia, filtros y semiconductores.' },
+        { id: 'b-modulacion-equipos', path: '/radio/b-modulacion-equipos', label: 'B · Señales, modos y equipos', marker: 'B', summary: 'CW, AM, FM y BLU, modos digitales, receptor, transmisor e instrumentos.' },
+        { id: 'c-antenas-propagacion', path: '/radio/c-antenas-propagacion', label: 'C · Antenas y propagación', marker: 'C', summary: 'Coaxil y ROE, antenas, ionosfera, enlaces y seguridad.' },
+        { id: 'd-reglamento', path: '/radio/d-reglamento', label: 'D · Reglamentación', marker: 'D', summary: 'Licencia, señales distintivas, bandas, ética e infracciones.' },
+      ],
+    },
     {
       kind: 'practice',
       hint: 'Simuladores y entrenadores interactivos',
@@ -78,11 +81,7 @@ const RADIO: LearnSection = {
       hint: 'Programa oficial Novicio',
       items: [
         { id: 'programa', path: '/radio/programa', label: 'Temario y categorías', marker: 'LU', summary: 'Las cuatro categorías, el temario y cómo rendir.' },
-        { id: 'a-electricidad', path: '/radio/a-electricidad', label: 'Electricidad y RF', marker: 'A', summary: 'Ohm, alterna, reactancia, resonancia, filtros.' },
-        { id: 'b-modulacion-equipos', path: '/radio/b-modulacion-equipos', label: 'Modulación y SDR', marker: 'B', summary: 'CW, AM, FM, BLU, modos digitales y equipos.' },
-        { id: 'c-antenas-propagacion', path: '/radio/c-antenas-propagacion', label: 'Antenas y ROE', marker: 'C', summary: 'Líneas, antenas, propagación y seguridad.' },
-        { id: 'd-reglamento', path: '/radio/d-reglamento', label: 'Reglamentación', marker: 'D', summary: 'Licencia, señales distintivas, bandas y ética.' },
-        { id: 'practica', path: '/radio/practica', label: 'Simulacro de examen', marker: 'Q', summary: 'Preguntas oficiales con corrección.' },
+        { id: 'practica', path: '/radio/practica', label: 'Práctica y simulacro', marker: 'Q', summary: 'Preguntas del banco por bloque, simulacro cronometrado y tarjetas.' },
       ],
     },
     {

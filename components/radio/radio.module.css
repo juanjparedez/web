@@ -77,5 +77,12 @@
 .bankList { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 10px; }
 .bankList li { display: grid; gap: 2px; padding: 10px 12px; border-radius: 10px; background: var(--hios-bg-elevated); border: 1px solid var(--hios-border); }
 .bankList strong { color: var(--accent-2-text); }
+.bankList li { justify-items: start; }
+.bankBar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 10px; font-size: 0.85rem; color: var(--hios-text-secondary); }
+.bankBtn { min-height: var(--touch-target); padding: 0 14px; border-radius: 8px; border: 1px solid var(--hios-border); background: transparent; color: var(--hios-text); font: inherit; font-size: 0.85rem; cursor: pointer; }
+.bankBtn:hover { border-color: var(--accent-2-text); color: var(--accent-2-text); }
+.bankAnswer { display: none; gap: 2px; }
+.bankAnswer[data-open='true'] { display: grid; }
+.greek { font-family: var(--font-stack-sans); }
 .bankList em { font-style: normal; font-size: 0.85rem; color: var(--hios-warning); }
 .bankSource { font-family: var(--font-stack-mono); font-size: 0.72rem; color: var(--hios-text-muted); }

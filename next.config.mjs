@@ -96,6 +96,18 @@ const nextConfig = {
 				destination: '/:locale/medicion/instrumentos',
 				permanent: true,
 			},
+			// Lecciones unificadas en los bloques A–D del temario.
+			...Object.entries({
+				'voltage|current|resistance|ohm|series|parallel|power': '/radio/a-electricidad#ohm',
+				waves: '/radio/a-electricidad#alterna',
+				propagation: '/radio/c-antenas-propagacion#ionosfera',
+				morse: '/radio/morse',
+				practice: '/radio/practica',
+			}).map(([ids, target]) => ({
+				source: `/:locale(en|es|de|it)/radio/lecciones/:lesson(${ids})`,
+				destination: `/:locale${target}`,
+				permanent: true,
+			})),
 			{
 				source: '/:locale(en|es|de|it)/radio/lecciones/measurement',
 				destination: '/:locale/medicion/multimetro',
