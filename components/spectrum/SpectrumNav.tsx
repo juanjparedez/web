@@ -4,10 +4,12 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useRef } from 'react';
 import { LABS } from '@/lib/spectrum/labs';
+import { useSpectrumText } from './useSpectrumText';
 import styles from './spectrum.module.css';
 
 /** The same menu on every spectrum page: the index plus one link per simulator. */
 export function SpectrumNav({ locale }: { locale: string }) {
+  const { t } = useSpectrumText();
   const path = usePathname();
   const router = useRouter();
   const base = `/${locale}/espectro`;
@@ -27,9 +29,9 @@ export function SpectrumNav({ locale }: { locale: string }) {
     const list = listRef.current, current = list?.querySelector<HTMLElement>('[aria-current="page"]');
     if (list && current) list.scrollLeft = current.offsetLeft - (list.clientWidth - current.offsetWidth) / 2;
   }, [path]);
-  const items = [{ href: base, label: 'Índice', n: '' }, ...LABS.map((l, i) => ({ href: `${base}/${l.slug}`, label: l.short, n: String(i + 1) }))];
+  const items = [{ href: base, label: t('ui.navIndex'), n: '' }, ...LABS.map((l, i) => ({ href: `${base}/${l.slug}`, label: t(`labs.${l.slug}.short`), n: String(i + 1) }))];
   return (
-    <nav className={styles.labNav} aria-label="Secciones del espectro">
+    <nav className={styles.labNav} aria-label={t('ui.navAria')}>
       <ol ref={listRef}>
         {items.map((it) => (
           <li key={it.href}>

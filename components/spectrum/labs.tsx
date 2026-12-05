@@ -1,6 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
+import { useTranslations } from 'next-intl';
 import type { LabSlug } from '@/lib/spectrum/labs';
 import styles from './spectrum.module.css';
 
@@ -8,7 +9,11 @@ import styles from './spectrum.module.css';
  * Each simulator is its own chunk and only exists on its own page. Navigating away unmounts it,
  * which disposes its GPU context and stops its animation loop.
  */
-const loading = () => <div className={styles.labLoading} role="status">Cargando simulador…</div>;
+function Loading() {
+  const t = useTranslations('Spectrum');
+  return <div className={styles.labLoading} role="status">{t('ui.loading')}</div>;
+}
+const loading = () => <Loading />;
 
 const VIEWS: Record<LabSlug, React.ComponentType> = {
   explorador: dynamic(() => import('./SpectrumExplorer').then((m) => m.SpectrumExplorer), { ssr: false, loading }),

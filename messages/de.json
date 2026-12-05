@@ -5521,7 +5521,401 @@
     },
     "Spectrum": {
         "title": "Das elektromagnetische Spektrum",
-        "description": "Von 1 Hz bis 10²⁶ Hz: Wellenlänge, Photonenenergie, Atmosphäre, E/B-Welle in 3D und Wärmestrahlung (auf Spanisch)."
+        "description": "Erkunde von 1 Hz bis 10²⁶ Hz: Wellenlänge, Photonenenergie, atmosphärische Fenster, die 3D-E/B-Welle und Wärmestrahlung.",
+        "labs": {
+            "explorador": {
+                "short": "Spektrum",
+                "title": "Von 1 Hz bis 10²⁶ Hz auf einem einzigen Lineal",
+                "summary": "Das gesamte Spektrum auf logarithmischer Skala: Frequenz, Wellenlänge, Photonenenergie und was die Atmosphäre durchdringt.",
+                "lead": "Sechsundzwanzig Größenordnungen: von Wellen, die länger sind als die Erde, bis zu Photonen mit der Energie eines Teilchenbeschleunigers. Die Skala ist logarithmisch: Jeder Strich multipliziert mit zehn. Unten siehst du, welcher Teil die Atmosphäre durchquert und den Boden erreicht."
+            },
+            "onda": {
+                "short": "3D-Welle",
+                "title": "Die Welle von innen",
+                "summary": "Das elektrische und das magnetische Feld jeder Frequenz in 3D. Lineare oder zirkulare Polarisation.",
+                "lead": "Ein elektrisches (E) und ein magnetisches Feld (B) schwingen in Phase, senkrecht zueinander und zur Ausbreitungsrichtung. Keines braucht ein Medium: Eines trägt das andere, und gemeinsam laufen sie im Vakuum mit 299 792 458 m/s. Wähle eine Frequenz, ändere die Polarisation und drehe die Ansicht."
+            },
+            "cubeta": {
+                "short": "Wellenwanne",
+                "title": "Interferenz: zwei Wellen auf dem Wasser",
+                "summary": "Wellengleichung in 2D: zwei Quellen, Doppelspalt, Beugung und Interferenz.",
+                "lead": "Zwei Wellen, die sich kreuzen, addieren sich Punkt für Punkt. Wo zwei Wellenberge zusammentreffen, verdoppelt sich die Amplitude; wo ein Berg auf ein Tal trifft, heben sie sich auf. Es ist dieselbe Physik wie beim Doppelspaltversuch von Young (1801). Berühre das Wasser, um einen Impuls zu erzeugen.",
+                "footnote": "Modell: lineare 2D-Wellengleichung (finite Differenzen, 1 Zelle = 1 mm) mit absorbierenden Rändern. In echtem Wasser hängt die Geschwindigkeit von der Wellenlänge ab; das Interferenzmuster ist dasselbe."
+            },
+            "chladni": {
+                "short": "Chladni-Platte",
+                "title": "Wellen, die man sieht: die Chladni-Platte",
+                "summary": "Eine Aluminiumplatte mit Sand darauf: Ändere die Frequenz und sieh zu, wie der Sand die Knoten zeichnet.",
+                "lead": "Ernst Chladni (1787) streute Sand auf eine Metallplatte und brachte sie mit einem Geigenbogen zum Schwingen. Der Sand springt weg von den Stellen, an denen sich die Platte bewegt, und sammelt sich dort, wo sie ruht: den Knotenlinien. Jede Resonanz zeichnet eine andere Figur. Es ist eine stehende Welle in 2D, dieselbe Idee, die die Moden einer Antenne, eines Mikrowellenresonators oder der Orbitale eines Atoms festlegt.",
+                "footnote": "Modell: quadratische Aluminiumplatte mit 240 mm Kantenlänge und 1 mm Dicke, freie Ränder, an einem Punkt angeregt. Moden und Frequenzen nach der Ritz-Energiemethode (1909), weniger als 6 % von den exakten Werten entfernt; Dämpfung Q = 60. Jedes Korn macht zufällige Sprünge proportional zur Schwingung der Platte unter ihm."
+            },
+            "fibra": {
+                "short": "Glasfaser",
+                "title": "Glasfaser: im Glas gefangenes Licht",
+                "summary": "Totalreflexion: Ändere die Brechzahlen und den Winkel und sieh, wann das Licht entweicht.",
+                "lead": "Wenn Licht von einem dichteren in ein dünneres Medium übergeht und mit einem Winkel größer als dem Grenzwinkel auftrifft, tritt es nicht aus: Es wird vollständig reflektiert. Eine Faser ist ein Kern mit der Brechzahl n₁, umgeben von einem Mantel mit etwas kleinerer Brechzahl n₂. Neige stärker als der Akzeptanzkegel, und das Licht beginnt bei jeder Reflexion zu entweichen."
+            },
+            "cuerpo-negro": {
+                "short": "Schwarzer Körper",
+                "title": "Alles mit einer Temperatur glüht",
+                "summary": "Das Plancksche Gesetz live: von einem Menschen mit 310 K bis zur Sonne und blauen Sternen.",
+                "lead": "Ein idealer schwarzer Körper strahlt nach dem Planckschen Gesetz. Erhöhe die Temperatur: Das Maximum wandert zu höheren Frequenzen und die Gesamtleistung schnellt hoch. Beide Achsen sind logarithmisch."
+            }
+        },
+        "bands": {
+            "radio": {
+                "name": "Radio",
+                "matter": "Bewegt freie Elektronen in einem Leiter: In einer Antenne wird daraus Wechselstrom. Sie durchdringt Wände, Wolken und Körper fast ohne Wechselwirkung.",
+                "sources": "Antennen, Blitze, Pulsare, der galaktische Kern, die 21-cm-Linie des Wasserstoffs."
+            },
+            "micro": {
+                "name": "Mikrowellen",
+                "matter": "Bringt polare Moleküle wie Wasser zum Rotieren: So heizt ein Ofen. Die Absorptionsbanden von O₂ und H₂O machen die Atmosphäre bei bestimmten Frequenzen undurchsichtig.",
+                "sources": "Magnetrons, Radar, WLAN, Mobilfunk, die kosmische Mikrowellen-Hintergrundstrahlung (2,725 K)."
+            },
+            "ir": {
+                "name": "Infrarot",
+                "matter": "Regt Schwingungen molekularer Bindungen an. Es ist die Wärmestrahlung von allem bei Raumtemperatur: Du strahlst mit einem Maximum bei etwa 9,4 µm.",
+                "sources": "Warme Körper, die Erde, Fernbedienungen (940 nm), Glasfaser (1550 nm), CO₂-Laser."
+            },
+            "visible": {
+                "name": "Sichtbar",
+                "matter": "Bewegt Valenzelektronen zwischen Niveaus: genug, um die Isomerisierung des Retinals in deinen Zapfen und Stäbchen auszulösen und für die Photosynthese.",
+                "sources": "Die Sonne (Maximum bei etwa 500 nm), Flammen, LEDs, Laser, Atomlinien wie das Natrium-Doublett."
+            },
+            "uv": {
+                "name": "Ultraviolett",
+                "matter": "Bricht chemische Bindungen und schädigt die DNA (Thymindimere). Oberhalb von ~10 eV (≈124 nm) löst es bereits Elektronen heraus: Es ist ionisierende Strahlung.",
+                "sources": "Die Sonne (Ozon hält fast alles unter 300 nm zurück), keimtötende Quecksilberlampen (254 nm), heiße Sterne."
+            },
+            "xray": {
+                "name": "Röntgenstrahlen",
+                "matter": "Löst Elektronen aus den inneren Schalen der Atome (Photoeffekt) und wird an freien Elektronen gestreut (Compton). Knochen mit Kalzium absorbieren mehr als Weichgewebe.",
+                "sources": "Röntgenröhren (Kupferanode: 8,05 keV), Synchrotrons, die Sonnenkorona, millionengradheißes Gas in Galaxienhaufen."
+            },
+            "gamma": {
+                "name": "Gammastrahlen",
+                "matter": "Durchdringt Zentimeter von Blei. Oberhalb von 1,022 MeV kann sie sich beim Vorbeiflug an einem Kern in ein Elektron-Positron-Paar umwandeln.",
+                "sources": "Kernzerfälle (⁶⁰Co: 1,17 und 1,33 MeV), Elektron-Positron-Vernichtung (511 keV), Gammastrahlenausbrüche, aktive Galaxienkerne."
+            }
+        },
+        "subBands": {
+            "elf": "ELF · extrem niedrige Frequenz",
+            "slf": "SLF · super niedrige Frequenz",
+            "ulf": "ULF · ultra niedrige Frequenz",
+            "vlf": "VLF · sehr niedrige Frequenz",
+            "lf": "LF · Langwelle",
+            "mf": "MF · Mittelwelle (AM)",
+            "hf": "HF · Kurzwelle",
+            "vhf": "VHF · sehr hohe Frequenz",
+            "uhf": "UHF · ultrahohe Frequenz",
+            "shf": "SHF · super hohe Frequenz",
+            "ehf": "EHF · Millimeterwelle",
+            "irc": "IR-C · fernes und thermisches Infrarot",
+            "irb": "IR-B · mittleres Infrarot",
+            "ira": "IR-A · nahes Infrarot",
+            "uva": "UV-A",
+            "uvb": "UV-B",
+            "uvc": "UV-C",
+            "uvx": "Extremes UV",
+            "xsoft": "Weiche Röntgenstrahlen",
+            "xhard": "Harte Röntgenstrahlen"
+        },
+        "landmarks": {
+            "schumann": {
+                "label": "Schumann-Resonanz",
+                "note": "Der Hohlraum Erde–Ionosphäre schwingt bei 7,83 Hz, angeregt von Blitzen auf dem ganzen Planeten."
+            },
+            "grid": {
+                "label": "Stromnetz",
+                "note": "50 Hz in Argentinien und Europa. Ihre Wellenlänge (6000 km) ist der halbe Erddurchmesser."
+            },
+            "am": {
+                "label": "AM-Radio",
+                "note": "Das AM-Band reicht von 530 bis 1710 kHz. Nachts wird es an der Ionosphäre reflektiert und erreicht Tausende von km."
+            },
+            "fm": {
+                "label": "UKW-Radio",
+                "note": "88–108 MHz. Mit λ ≈ 3 m ist eine Viertelwellenantenne etwa 75 cm lang."
+            },
+            "h21": {
+                "label": "Wasserstoff 21 cm",
+                "note": "Hyperfeinübergang des neutralen Wasserstoffs. Damit wurde die Spiralstruktur der Milchstraße kartiert."
+            },
+            "wifi": {
+                "label": "WLAN / Ofen",
+                "note": "2,45 GHz: ISM-Band, das sich Mikrowellenherde, WLAN und Bluetooth teilen."
+            },
+            "cmb": {
+                "label": "Kosmischer Hintergrund",
+                "note": "Das Echo des Universums 380 000 Jahre nach dem Urknall: ein schwarzer Körper von 2,725 K mit Maximum bei 160 GHz."
+            },
+            "body": {
+                "label": "Dein Körper",
+                "note": "Bei 310 K strahlt deine Haut wie ein schwarzer Körper mit Maximum bei 9,35 µm: So sehen dich Wärmebildkameras."
+            },
+            "remote": {
+                "label": "Fernbedienung",
+                "note": "Infrarot-LED mit 940 nm. Dein Auge sieht sie nicht; die Handykamera manchmal schon."
+            },
+            "sodium": {
+                "label": "Natrium D",
+                "note": "Natrium-Doublett bei 589,0 und 589,6 nm: das Orange alter Straßenlampen."
+            },
+            "sun": {
+                "label": "Sonnenmaximum",
+                "note": "Eine Oberfläche mit 5772 K hat ihr Maximum bei 502 nm, im Blaugrünen."
+            },
+            "uvc": {
+                "label": "Entkeimungslampe",
+                "note": "Quecksilberlinie bei 253,7 nm, nahe dem Absorptionsmaximum der DNA."
+            },
+            "lyman": {
+                "label": "Lyman-α",
+                "note": "Der Übergang n=2→1 des Wasserstoffs. Für viele Moleküle ist er bereits ionisierend."
+            },
+            "cuka": {
+                "label": "Röntgen Cu Kα",
+                "note": "8,05 keV, die am häufigsten verwendete Linie der Röntgenbeugung: Mit ihr wurde die DNA-Doppelhelix aufgeklärt."
+            },
+            "xray-med": {
+                "label": "Röntgenaufnahme",
+                "note": "Eine Diagnostikröhre arbeitet mit Photonen von 20 bis 150 keV."
+            },
+            "pet": {
+                "label": "e⁺e⁻-Vernichtung",
+                "note": "Elektron und Positron vernichten sich in zwei Photonen von 511 keV: die Grundlage der PET."
+            },
+            "co60": {
+                "label": "Kobalt-60",
+                "note": "Sendet Photonen von 1,17 und 1,33 MeV aus. Jahrzehntelang in der Strahlentherapie eingesetzt."
+            },
+            "vhe": {
+                "label": "Gamma mit 100 GeV",
+                "note": "Photonen sehr hoher Energie von Blazaren. Beim Auftreffen auf die Atmosphäre erzeugen sie einen Teilchenschauer, der Tscherenkow-Licht aussendet."
+            }
+        },
+        "scale": {
+            "s0": "der Durchmesser der Erde",
+            "s1": "die Entfernung Buenos Aires–Córdoba (≈700 km)",
+            "s2": "eine Großstadt",
+            "s3": "die Höhe des Mount Everest",
+            "s4": "zehn Häuserblocks",
+            "s5": "ein Fußballfeld",
+            "s6": "ein Haus",
+            "s7": "ein Mensch",
+            "s8": "ein Fußball",
+            "s9": "eine Münze",
+            "s10": "eine Ameise",
+            "s11": "die Dicke eines Haares",
+            "s12": "ein rotes Blutkörperchen",
+            "s13": "ein Bakterium",
+            "s14": "ein Virus",
+            "s15": "die Breite der DNA-Doppelhelix",
+            "s16": "ein Atom",
+            "s17": "ein Hundertstel eines Atoms",
+            "s18": "ein Atomkern",
+            "s19": "ein Proton",
+            "s20": "ein Tausendstel eines Protons"
+        },
+        "fibers": {
+            "mm": {
+                "name": "Multimode-Glas",
+                "note": "Dotiertes Quarzglas, 50-µm-Kern: lokale Netze und Rechenzentren."
+            },
+            "pof": {
+                "name": "Kunststoff (POF)",
+                "note": "PMMA mit fluoriertem Mantel, Kern von fast 1 mm: optisches TOSLINK-Audio und Autos."
+            },
+            "water": {
+                "name": "Wasserstrahl",
+                "note": "Colladons Experiment (1841): Das Licht bleibt in einem fallenden Wasserstrahl gefangen."
+            },
+            "sm": {
+                "name": "Singlemode (SMF-28)",
+                "note": "Δn von nur 0,36 %: Der Akzeptanzwinkel beträgt 7°. Bei einem 8-µm-Kern breitet sich nur eine Mode aus, deshalb reicht die Strahlenoptik nicht mehr."
+            }
+        },
+        "atmosphere": {
+            "iono": "Die Ionosphäre reflektiert sie: Aus dem All kommt sie nicht an, aber am Boden wird sie reflektiert und umrundet die Welt.",
+            "open": "Sie durchquert die Atmosphäre: Sie kann vom Boden aus beobachtet werden.",
+            "partial": "Teilweises Fenster: Sie kommt abgeschwächt an, besser von hohen, trockenen Orten.",
+            "almost": "Fast undurchsichtig: Nur ein kleiner Bruchteil kommt durch.",
+            "blocked": "Die Atmosphäre blockiert sie: Um sie zu beobachten, braucht man einen Satelliten."
+        },
+        "facts": {
+            "c": {
+                "name": "Eine einzige Geschwindigkeit",
+                "text": "Im Vakuum breitet sich jede Strahlung mit c = 299 792 458 m/s aus. Steigt die Frequenz, sinkt die Wellenlänge im gleichen Verhältnis."
+            },
+            "e": {
+                "name": "Licht kommt in Paketen",
+                "text": "Jedes Photon trägt eine Energie proportional zu seiner Frequenz (h = 6,626 × 10⁻³⁴ J·s). Deshalb kann ein einziges UV-Photon eine Bindung brechen, eine Million Radiophotonen aber nicht."
+            },
+            "wien": {
+                "name": "Wiensches Gesetz",
+                "text": "Ein Körper der Temperatur T strahlt mit einem Maximum bei b / T, mit b = 2,898 mm·K. Die Sonne im Sichtbaren; du im Infraroten; das Universum in Mikrowellen."
+            },
+            "stefan": {
+                "name": "Stefan–Boltzmann",
+                "text": "Die gesamte abgestrahlte Leistung wächst mit der vierten Potenz der Temperatur: doppelt so heiß, sechzehnmal heller."
+            }
+        },
+        "notes": [
+            "Die Bandgrenzen sind Konventionen (ISO 21348, ITU, CIE): Das Spektrum ist kontinuierlich. Röntgen- und Gammastrahlen überlappen sich; der Name hängt vom Ursprung (Elektronen oder Kern) ab, nicht von der Energie.",
+            "Außerhalb des Sichtbaren sind die Farben falsch und unterscheiden nur Bänder. Im Sichtbaren werden sie mit den CIE-1931-Funktionen berechnet; reine Spektralfarben passen auf keinen Bildschirm und werden daher mit möglichst geringer Entsättigung dargestellt.",
+            "Die Atmosphärenkurve ist eine Näherung für klaren Himmel, Blick zum Zenit, auf Meereshöhe. Sie zeigt die Fenster, eignet sich aber nicht zur Berechnung einer Funkstrecke.",
+            "Alle Zahlen werden in deinem Browser mit den exakten SI-Konstanten berechnet (Neudefinition 2019)."
+        ],
+        "ui": {
+            "pageEyebrow": "Physik · Wellen",
+            "pageTitle": "Das elektromagnetische Spektrum",
+            "pageDescription": "Radio, Mikrowellen, Infrarot, Licht, Ultraviolett, Röntgen- und Gammastrahlen sind dasselbe: sich ausbreitende elektrische und magnetische Felder. Nur die Frequenz ändert sich, und mit ihr alles andere.",
+            "labsTitle": "Interaktive Labore",
+            "labsLead": "Gehe das gesamte Spektrum durch oder spring direkt zu einem Phänomen: Wellenausbreitung, Interferenz, Resonanz, Glasfaser oder Wärmestrahlung.",
+            "lawsTitle": "Grundlegende Beziehungen",
+            "related": "Um diese Wellen zu nutzen: der <radio>Amateurfunkkurs</radio>. Um sie zu messen: <measure>Messtechnik und Instrumente</measure>.",
+            "labEyebrow": "Elektromagnetisches Spektrum · {i} von {n}",
+            "labAbout": "Was du hier siehst",
+            "metaSuffix": "Elektromagnetisches Spektrum",
+            "pagerAria": "Zurück und weiter",
+            "prev": "Zurück",
+            "back": "Zurück",
+            "indexName": "Spektrum-Übersicht",
+            "next": "Weiter →",
+            "navAria": "Spektrum-Bereiche",
+            "navIndex": "Übersicht",
+            "zoomGroup": "Spektrum-Zoom",
+            "zoomIn": "Hineinzoomen",
+            "zoomOut": "Herauszoomen",
+            "showAll": "Gesamtes Spektrum",
+            "pause": "Pause",
+            "resume": "Fortsetzen",
+            "animate": "Animieren",
+            "decades": "{n} Dekaden auf dem Bildschirm · logarithmische Skala",
+            "jumpBand": "Zu einem Band springen",
+            "realSources": "Reale Quellen",
+            "dragHint": "Ziehe über das Spektrum oder nutze die Pfeiltasten. Die Punkte sind reale Quellen: Tippe sie an.",
+            "noWebglStatic": " Dein Browser unterstützt kein WebGL: Es wird eine statische Version angezeigt.",
+            "view3d": "Diese Welle in 3D ansehen →",
+            "selectedFreq": "Ausgewählte Frequenz im Spektrum",
+            "reachesGround": "Erreicht den Boden aus dem All ↓",
+            "axisFrequency": "Frequenz",
+            "axisWavelength": "Wellenlänge",
+            "axisEnergy": "Photonenenergie",
+            "ionizing": "Ionisierend",
+            "nonIonizing": "Nicht ionisierend",
+            "period": "Periode",
+            "photonsPerSecond": "Photonen pro Sekunde bei 1 W",
+            "blackbodyHere": "Schwarzer Körper mit Maximum hier",
+            "wienLaw": "Wiensches Gesetz",
+            "withMatter": "Mit Materie:",
+            "whereFrom": "Woher sie kommt:",
+            "atmosphereLabel": "Atmosphäre ({pct} % erreichen den Boden):",
+            "orderOf": "in der Größenordnung von {name}",
+            "waveAria": "Ebene elektromagnetische Welle in 3D: senkrechtes elektrisches und magnetisches Feld",
+            "legend": "Legende",
+            "legendE": "elektrisches Feld",
+            "legendB": "magnetisches Feld (×c)",
+            "legendK": "Ausbreitung",
+            "polarization": "Polarisation",
+            "linear": "Linear",
+            "circular": "Zirkular",
+            "viewGroup": "Ansicht",
+            "oblique": "Perspektive",
+            "side": "Seitlich",
+            "front": "Von vorn",
+            "threeWaves": "Zu sehen sind 3 Wellenlängen: <b>{len}</b>, {order}.",
+            "slowMo": "Zeitlupe ×{x}: In Wirklichkeit dauert jeder Zyklus <b>{dur}</b>. Ziehe über die Welle, um die Kamera zu drehen.",
+            "loading": "Simulator wird geladen …",
+            "frequencyLabel": "Frequenz",
+            "bbXTitle": "Wellenlänge →",
+            "bbAria": "Spektrale Strahldichte eines schwarzen Körpers bei {k}",
+            "bbPeakSub": "max",
+            "bbTemperature": "Temperatur",
+            "bbRefTemps": "Referenztemperaturen",
+            "bbPeakWien": "Maximum (Wien)",
+            "bbPower": "Leistung pro m² (σT⁴)",
+            "bbVisible": "Sichtbarer Anteil",
+            "bbColor": "Farbe, die du sehen würdest",
+            "bbCie": "CIE-1931-Farbart, normalisierte Helligkeit",
+            "bbDark": "sendet kein nennenswertes sichtbares Licht aus",
+            "bbGray": "Graue Kurven: {list}.",
+            "bb": {
+                "cmb": "Kosmischer Hintergrund",
+                "ln2": "Flüssiger Stickstoff",
+                "body": "Menschlicher Körper",
+                "ember": "Glut",
+                "bulb": "Glühlampe",
+                "sun": "Sonne",
+                "rigel": "Rigel",
+                "ostar": "Stern vom Typ O"
+            },
+            "chMode": "Mode",
+            "chResonant": "Resonanz der Mode {label} ({hz}): Die Platte schwingt stark, der Sand springt aus den bewegten Bereichen und sammelt sich auf den Knotenlinien, wo sich die Platte nicht bewegt.",
+            "chOff": "Zwischen den Resonanzen reagiert die Platte kaum: Der Sand bewegt sich wenig und das Bild ist ein Gemisch. Die nächstliegende Mode ist {label}, bei {hz}. Nutze „Nächste Resonanz“.",
+            "chAria": "Chladni-Platte schwingt bei {hz}: Der Sand zeichnet die Knotenlinien der Mode {label}",
+            "chDriveFreq": "Erregerfrequenz",
+            "chResonances": "Resonanzen",
+            "chPrev": "← Vorherige Resonanz",
+            "chNext": "Nächste Resonanz →",
+            "chExcitation": "Anregungspunkt",
+            "chCenter": "Mitte",
+            "chOffset": "Außermittig",
+            "chControls": "Plattensteuerung",
+            "chScatter": "Sand verteilen",
+            "chShowField": "Schwingung anzeigen",
+            "chResponse": "Antwort der Platte: <b>{pct} %</b> der Resonanz",
+            "chNoWebgl": "Dein Browser unterstützt kein WebGL 2: Es läuft auf der CPU mit weniger Körnern.",
+            "fiType": "Fasertyp",
+            "fiLaserGroup": "Laserfarbe",
+            "fiRed": "Rot 650 nm",
+            "fiGreen": "Grün 532 nm",
+            "fiAriaGuided": "Lichtstrahl in einer Faser, eingekoppelt unter {deg}°: durch Totalreflexion geführt",
+            "fiAriaLeak": "Lichtstrahl in einer Faser, eingekoppelt unter {deg}°: entweicht durch den Mantel",
+            "fiCore": "Kern n₁ = {v}",
+            "fiAir": "Luft n₂ = {v}",
+            "fiCladding": "Mantel n₂ = {v}",
+            "fiGuided": "Totalreflexion: Das Licht bleibt gefangen",
+            "fiLeak": "Winkel außerhalb des Kegels: Das Licht entweicht bei jeder Reflexion",
+            "fiLaunch": "Eintrittswinkel",
+            "fiAccept": "Akzeptanz",
+            "fiInside": "Winkel im Kern",
+            "fiSnell": "Snellius: sin θ₀ = n₁ sin θ₁",
+            "fiIncCrit": "Einfallswinkel vs. kritisch",
+            "fiCritF": "θc = arcsin(n₂/n₁)",
+            "fiNa": "Numerische Apertur",
+            "fiDelivered": "Erreicht das andere Ende",
+            "fiBounces": "{n} Reflexionen in diesem Abschnitt",
+            "fiPerMetre": "Reflexionen pro Meter",
+            "fiRealCore": "realer Kern von {v} µm",
+            "fiModal": "Modendispersion",
+            "fiModalHint": "axialer Strahl vs. der am stärksten geneigte",
+            "fiNotScale": "Zeichnung nicht maßstäblich.",
+            "fiNoWebgl": "Dein Browser unterstützt kein WebGL: Es wird eine vereinfachte Version angezeigt.",
+            "rtTwo": "Zwei Quellen",
+            "rtDouble": "Doppelspalt",
+            "rtSingle": "Einzelspalt",
+            "rtFree": "Freie Tropfen",
+            "rtSpTwo": "Abstand der Quellen",
+            "rtSpDouble": "Abstand der Spalte",
+            "rtSpSingle": "Spaltbreite",
+            "rtSpFree": "Abstand",
+            "rtFreeText": "Berühre das Wasser. Jeder Tropfen öffnet eine kreisförmige Front; wo sich zwei Fronten kreuzen, addieren sich die Höhen, und danach setzt jede ungestört ihren Weg fort: Das ist die Superposition.",
+            "rtNarrow": "Der Spalt ({spacing} mm) ist schmaler als λ ({lambda} mm): Die Welle tritt als Halbkreis aus. Das ist Beugung.",
+            "rtFirstMin": "Erstes Minimum bei a·sin θ = λ: θ = {deg}°. Je schmaler der Spalt, desto stärker öffnet sich der Strahl.",
+            "rtMaxima": "Maxima bei d·sin θ = m·λ: {list}. Es gibt {fringes} helle Streifen. Die gestrichelten Linien markieren, wo die Theorie völlige Ruhe vorhersagt.",
+            "rtOnlyCentral": "nur das zentrale",
+            "rtExperiment": "Experiment",
+            "rtAria": "Wellenwanne: simulierte Wasseroberfläche. Berühren, um einen Tropfen fallen zu lassen.",
+            "rtWavelength": "Wellenlänge",
+            "rtViewGroup": "Ansicht der Wanne",
+            "rtSurface": "Oberfläche",
+            "rtIntensity": "Mittlere Intensität",
+            "rtTheory": "Theorie",
+            "rtCalm": "Wasser beruhigen",
+            "rtNoWebgl": "Dein Browser unterstützt kein WebGL 2: Die Simulation läuft langsamer auf der CPU."
+        }
     },
     "LabHub": {
         "title": "Interaktives Labor",

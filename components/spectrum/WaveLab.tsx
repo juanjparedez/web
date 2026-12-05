@@ -7,12 +7,14 @@ import { si } from '@/lib/spectrum/format';
 import { LOG_F_MAX, LOG_F_MIN } from '@/lib/spectrum/physics';
 import { WaveSection } from './WaveSection';
 import { readSharedSpectrumFreq, writeSharedSpectrumFreq } from './useRenderer';
+import { useSpectrumText } from './useSpectrumText';
 import styles from './spectrum.module.css';
 
 const SUN = LANDMARKS.find((l) => l.id === 'sun')!.logF;
 
 /** The 3D wave on its own page; restores ?f= or shared explorer frequency. */
 export function WaveLab() {
+  const { t } = useSpectrumText();
   const [logF, setLogF] = useState(SUN);
   useEffect(() => {
     const raw = new URLSearchParams(window.location.search).get('f');
@@ -33,19 +35,19 @@ export function WaveLab() {
     <div className={styles.waveLab}>
       <div className={styles.panel}>
         <label className={styles.slider}>
-          <span>Frecuencia: <strong data-testid="wave-frequency">{si(10 ** logF, 'Hz')}</strong> · {band.name}</span>
+          <span>{t('ui.frequencyLabel')}: <strong data-testid="wave-frequency">{si(10 ** logF, 'Hz')}</strong> · {t(`bands.${band.id}.name`)}</span>
           <input type="range" min={LOG_F_MIN} max={LOG_F_MAX} step={0.01} value={logF}
             onChange={(e) => pickFreq(Number(e.target.value))} aria-valuetext={si(10 ** logF, 'Hz')} />
         </label>
-        <div className={styles.chips} role="group" aria-label="Ir a una banda">
+        <div className={styles.chips} role="group" aria-label={t('ui.jumpBand')}>
           {BANDS.map((b) => (
             <button key={b.id} type="button" className={styles.chip} data-band={b.id} aria-pressed={band.id === b.id}
-              onClick={() => pickFreq((b.from + b.to) / 2)}>{b.name}</button>
+              onClick={() => pickFreq((b.from + b.to) / 2)}>{t(`bands.${b.id}.name`)}</button>
           ))}
         </div>
-        <div className={styles.landmarks} role="group" aria-label="Fuentes reales">
+        <div className={styles.landmarks} role="group" aria-label={t('ui.realSources')}>
           {LANDMARKS.map((l) => (
-            <button key={l.id} type="button" onClick={() => pickFreq(l.logF)} aria-pressed={Math.abs(logF - l.logF) < 1e-6}>{l.label}</button>
+            <button key={l.id} type="button" onClick={() => pickFreq(l.logF)} aria-pressed={Math.abs(logF - l.logF) < 1e-6}>{t(`landmarks.${l.id}.label`)}</button>
           ))}
         </div>
       </div>

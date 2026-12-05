@@ -5521,7 +5521,401 @@
     },
     "Spectrum": {
         "title": "El espectro electromagnético",
-        "description": "Explorá de 1 Hz a 10²⁶ Hz: longitud de onda, energía del fotón, atmósfera, onda E/B en 3D y radiación térmica."
+        "description": "Explorá de 1 Hz a 10²⁶ Hz: longitud de onda, energía del fotón, ventanas atmosféricas, onda E/B en 3D y radiación térmica.",
+        "labs": {
+            "explorador": {
+                "short": "Espectro",
+                "title": "De 1 Hz a 10²⁶ Hz, en una sola regla",
+                "summary": "Todo el espectro en escala logarítmica: frecuencia, longitud de onda, energía del fotón y qué atraviesa la atmósfera.",
+                "lead": "Veintiséis órdenes de magnitud: de ondas más largas que la Tierra a fotones con la energía de un acelerador de partículas. La escala es logarítmica: cada marca multiplica por diez. Abajo ves qué parte llega al suelo atravesando la atmósfera."
+            },
+            "onda": {
+                "short": "Onda en 3D",
+                "title": "La onda por dentro",
+                "summary": "El campo eléctrico y el magnético de cualquier frecuencia, en 3D. Polarización lineal o circular.",
+                "lead": "Un campo eléctrico (E) y uno magnético (B) oscilan en fase, perpendiculares entre sí y a la dirección de avance. Ninguno necesita un medio: uno sostiene al otro y viajan juntos a 299 792 458 m/s en el vacío. Elegí una frecuencia, cambiá la polarización y girá la vista."
+            },
+            "cubeta": {
+                "short": "Cubeta de ondas",
+                "title": "Interferencia: dos ondas en el agua",
+                "summary": "Ecuación de onda en 2D: dos fuentes, doble rendija, difracción e interferencia.",
+                "lead": "Dos ondas que se cruzan se suman punto por punto. Donde coinciden dos crestas la amplitud se duplica; donde una cresta encuentra un valle se cancelan. Es la misma física del experimento de la doble rendija de Young (1801). Tocá el agua para generar un pulso.",
+                "footnote": "Modelo: ecuación de onda lineal en 2D (diferencias finitas, 1 celda = 1 mm) con bordes absorbentes. En el agua real la velocidad depende de la longitud de onda; el patrón de interferencia es el mismo."
+            },
+            "chladni": {
+                "short": "Placa de Chladni",
+                "title": "Ondas que se ven: la placa de Chladni",
+                "summary": "Una placa de aluminio con arena encima: cambiá la frecuencia y mirá cómo la arena dibuja los nodos.",
+                "lead": "Ernst Chladni (1787) espolvoreó arena sobre una placa de metal y la hizo vibrar con un arco de violín. La arena salta lejos de donde la placa se mueve y se acumula donde queda quieta: las líneas nodales. Cada resonancia dibuja una figura distinta. Es una onda estacionaria en 2D, la misma idea que fija los modos de una antena, de una cavidad de microondas o de los orbitales de un átomo.",
+                "footnote": "Modelo: placa cuadrada de aluminio de 240 mm y 1 mm de espesor, bordes libres, excitada en un punto. Modos y frecuencias por el método de energía de Ritz (1909), a menos de un 6 % de los valores exactos; amortiguamiento Q = 60. Cada grano da saltos al azar proporcionales a cuánto vibra la placa debajo suyo."
+            },
+            "fibra": {
+                "short": "Fibra óptica",
+                "title": "Fibra óptica: luz atrapada en vidrio",
+                "summary": "Reflexión total interna: cambiá los índices y el ángulo, y mirá cuándo la luz se escapa.",
+                "lead": "Cuando la luz va de un medio más denso a uno menos denso y pega con un ángulo mayor al crítico, no sale: se refleja entera. Una fibra es un núcleo de índice n₁ rodeado de un revestimiento de índice n₂ un poco menor. Inclinate más que el cono de aceptación y la luz empieza a escaparse en cada rebote."
+            },
+            "cuerpo-negro": {
+                "short": "Cuerpo negro",
+                "title": "Todo lo que tiene temperatura brilla",
+                "summary": "La ley de Planck en vivo: de una persona a 310 K hasta el Sol y las estrellas azules.",
+                "lead": "Un cuerpo negro ideal emite según la ley de Planck. Subí la temperatura: el pico se corre hacia frecuencias más altas y la potencia total se dispara. Los ejes son logarítmicos en los dos sentidos."
+            }
+        },
+        "bands": {
+            "radio": {
+                "name": "Radio",
+                "matter": "Empuja electrones libres de un conductor: en una antena se convierte en corriente alterna. Atraviesa paredes, nubes y cuerpos casi sin interactuar.",
+                "sources": "Antenas, rayos, púlsares, el núcleo de la galaxia, la línea de 21 cm del hidrógeno."
+            },
+            "micro": {
+                "name": "Microondas",
+                "matter": "Hace rotar moléculas polares como el agua: así calienta un horno. Las bandas de absorción del O₂ y el H₂O vuelven opaca la atmósfera en ciertas frecuencias.",
+                "sources": "Magnetrones, radares, Wi-Fi, telefonía, el fondo cósmico de microondas (2,725 K)."
+            },
+            "ir": {
+                "name": "Infrarrojo",
+                "matter": "Excita vibraciones de los enlaces moleculares. Es la radiación térmica de todo lo que está a temperatura ambiente: vos emitís con pico cerca de 9,4 µm.",
+                "sources": "Cuerpos tibios, la Tierra, controles remotos (940 nm), fibra óptica (1550 nm), láseres de CO₂."
+            },
+            "visible": {
+                "name": "Visible",
+                "matter": "Mueve electrones de valencia entre niveles: alcanza para disparar la isomerización del retinal en tus conos y bastones, y para la fotosíntesis.",
+                "sources": "El Sol (pico cerca de 500 nm), llamas, LEDs, láseres, líneas atómicas como el doblete del sodio."
+            },
+            "uv": {
+                "name": "Ultravioleta",
+                "matter": "Rompe enlaces químicos y daña el ADN (dímeros de timina). Por encima de ~10 eV (≈124 nm) ya arranca electrones: es radiación ionizante.",
+                "sources": "El Sol (el ozono frena casi todo lo que está por debajo de 300 nm), lámparas germicidas de mercurio (254 nm), estrellas calientes."
+            },
+            "xray": {
+                "name": "Rayos X",
+                "matter": "Arranca electrones de las capas internas de los átomos (efecto fotoeléctrico) y rebota en electrones libres (Compton). Los huesos, con calcio, absorben más que el tejido blando.",
+                "sources": "Tubos de rayos X (ánodo de cobre: 8,05 keV), sincrotrones, la corona solar, gas a millones de grados en cúmulos de galaxias."
+            },
+            "gamma": {
+                "name": "Rayos gamma",
+                "matter": "Atraviesa centímetros de plomo. Por encima de 1,022 MeV puede convertirse en un par electrón-positrón al pasar junto a un núcleo.",
+                "sources": "Desintegraciones nucleares (⁶⁰Co: 1,17 y 1,33 MeV), aniquilación electrón-positrón (511 keV), explosiones de rayos gamma, núcleos activos de galaxias."
+            }
+        },
+        "subBands": {
+            "elf": "ELF · frecuencia extremadamente baja",
+            "slf": "SLF · súper baja frecuencia",
+            "ulf": "ULF · ultra baja frecuencia",
+            "vlf": "VLF · muy baja frecuencia",
+            "lf": "LF · onda larga",
+            "mf": "MF · onda media (AM)",
+            "hf": "HF · onda corta",
+            "vhf": "VHF · muy alta frecuencia",
+            "uhf": "UHF · ultra alta frecuencia",
+            "shf": "SHF · súper alta frecuencia",
+            "ehf": "EHF · onda milimétrica",
+            "irc": "IR-C · infrarrojo lejano y térmico",
+            "irb": "IR-B · infrarrojo medio",
+            "ira": "IR-A · infrarrojo cercano",
+            "uva": "UV-A",
+            "uvb": "UV-B",
+            "uvc": "UV-C",
+            "uvx": "UV extremo",
+            "xsoft": "Rayos X blandos",
+            "xhard": "Rayos X duros"
+        },
+        "landmarks": {
+            "schumann": {
+                "label": "Resonancia Schumann",
+                "note": "La cavidad Tierra-ionosfera resuena a 7,83 Hz, excitada por los rayos de todo el planeta."
+            },
+            "grid": {
+                "label": "Red eléctrica",
+                "note": "50 Hz en Argentina y Europa. Su longitud de onda (6000 km) es la mitad del diámetro de la Tierra."
+            },
+            "am": {
+                "label": "Radio AM",
+                "note": "La banda de AM va de 530 a 1710 kHz. De noche rebota en la ionosfera y llega a miles de km."
+            },
+            "fm": {
+                "label": "Radio FM",
+                "note": "88–108 MHz. Con λ ≈ 3 m, una antena de un cuarto de onda mide unos 75 cm."
+            },
+            "h21": {
+                "label": "Hidrógeno 21 cm",
+                "note": "Transición hiperfina del hidrógeno neutro. Con ella se cartografió la estructura espiral de la Vía Láctea."
+            },
+            "wifi": {
+                "label": "Wi-Fi / horno",
+                "note": "2,45 GHz: banda ISM compartida por hornos de microondas, Wi-Fi y Bluetooth."
+            },
+            "cmb": {
+                "label": "Fondo cósmico",
+                "note": "El eco del universo a 380 000 años del Big Bang: un cuerpo negro de 2,725 K con pico en 160 GHz."
+            },
+            "body": {
+                "label": "Tu cuerpo",
+                "note": "A 310 K tu piel emite como un cuerpo negro con pico en 9,35 µm: así te ven las cámaras térmicas."
+            },
+            "remote": {
+                "label": "Control remoto",
+                "note": "LED infrarrojo de 940 nm. Tu ojo no lo ve; la cámara del celular, a veces sí."
+            },
+            "sodium": {
+                "label": "Sodio D",
+                "note": "Doblete del sodio a 589,0 y 589,6 nm: el naranja de las lámparas de calle viejas."
+            },
+            "sun": {
+                "label": "Pico del Sol",
+                "note": "Una superficie a 5772 K tiene su pico en 502 nm, en el verde-azulado."
+            },
+            "uvc": {
+                "label": "Lámpara germicida",
+                "note": "Línea del mercurio a 253,7 nm, cerca del máximo de absorción del ADN."
+            },
+            "lyman": {
+                "label": "Lyman-α",
+                "note": "La transición n=2→1 del hidrógeno. Ya es ionizante para muchas moléculas."
+            },
+            "cuka": {
+                "label": "Rayos X Cu Kα",
+                "note": "8,05 keV, la línea más usada en difracción de rayos X: con ella se resolvió la doble hélice del ADN."
+            },
+            "xray-med": {
+                "label": "Radiografía",
+                "note": "Un tubo de diagnóstico trabaja con fotones de 20 a 150 keV."
+            },
+            "pet": {
+                "label": "Aniquilación e⁺e⁻",
+                "note": "Electrón y positrón se aniquilan en dos fotones de 511 keV: es la base de la tomografía PET."
+            },
+            "co60": {
+                "label": "Cobalto-60",
+                "note": "Emite fotones de 1,17 y 1,33 MeV. Se usó durante décadas en radioterapia."
+            },
+            "vhe": {
+                "label": "Gamma de 100 GeV",
+                "note": "Fotones de muy alta energía de blázares. Al chocar con la atmósfera generan una cascada de partículas que emite luz Cherenkov."
+            }
+        },
+        "scale": {
+            "s0": "el diámetro de la Tierra",
+            "s1": "la distancia Buenos Aires–Córdoba (≈700 km)",
+            "s2": "una ciudad grande",
+            "s3": "el monte Everest de alto",
+            "s4": "diez cuadras",
+            "s5": "una cancha de fútbol",
+            "s6": "una casa",
+            "s7": "una persona",
+            "s8": "una pelota de fútbol",
+            "s9": "una moneda",
+            "s10": "una hormiga",
+            "s11": "el grosor de un cabello",
+            "s12": "un glóbulo rojo",
+            "s13": "una bacteria",
+            "s14": "un virus",
+            "s15": "el ancho de la doble hélice del ADN",
+            "s16": "un átomo",
+            "s17": "la centésima parte de un átomo",
+            "s18": "un núcleo atómico",
+            "s19": "un protón",
+            "s20": "la milésima parte de un protón"
+        },
+        "fibers": {
+            "mm": {
+                "name": "Vidrio multimodo",
+                "note": "Sílice dopada, núcleo de 50 µm: redes locales y centros de datos."
+            },
+            "pof": {
+                "name": "Plástico (POF)",
+                "note": "PMMA con revestimiento fluorado, núcleo de casi 1 mm: audio óptico TOSLINK y autos."
+            },
+            "water": {
+                "name": "Chorro de agua",
+                "note": "El experimento de Colladon (1841): la luz queda atrapada en un chorro de agua que cae."
+            },
+            "sm": {
+                "name": "Monomodo (SMF-28)",
+                "note": "Δn de apenas 0,36 %: el ángulo de aceptación es de 7°. Con un núcleo de 8 µm sólo viaja un modo, por eso la óptica de rayos ya no alcanza."
+            }
+        },
+        "atmosphere": {
+            "iono": "La ionosfera la refleja: desde el espacio no llega, pero en tierra rebota y da la vuelta al mundo.",
+            "open": "Atraviesa la atmósfera: se observa desde el suelo.",
+            "partial": "Ventana parcial: llega atenuada, mejor desde sitios altos y secos.",
+            "almost": "Casi opaca: sólo pasa una fracción pequeña.",
+            "blocked": "La atmósfera la bloquea: para observarla desde el espacio hace falta un satélite."
+        },
+        "facts": {
+            "c": {
+                "name": "Una sola velocidad",
+                "text": "En el vacío toda la radiación viaja a c = 299 792 458 m/s. Si la frecuencia sube, la longitud de onda baja en la misma proporción."
+            },
+            "e": {
+                "name": "La luz viene en paquetes",
+                "text": "Cada fotón lleva una energía proporcional a su frecuencia (h = 6,626 × 10⁻³⁴ J·s). Por eso un solo fotón UV puede romper un enlace y un millón de fotones de radio, no."
+            },
+            "wien": {
+                "name": "Ley de Wien",
+                "text": "Un cuerpo a temperatura T emite con pico en b / T, con b = 2,898 mm·K. El Sol, en el visible; vos, en el infrarrojo; el universo, en microondas."
+            },
+            "stefan": {
+                "name": "Stefan–Boltzmann",
+                "text": "La potencia total radiada crece con la cuarta potencia de la temperatura: el doble de caliente, dieciséis veces más brillante."
+            }
+        },
+        "notes": [
+            "Los límites entre bandas son convenciones (ISO 21348, UIT, CIE): el espectro es continuo. Rayos X y gamma se solapan; el nombre depende del origen (electrones o núcleo), no de la energía.",
+            "Fuera del visible los colores son falsos y sólo distinguen bandas. Dentro del visible se calculan con las funciones CIE 1931; los colores espectrales puros no entran en ninguna pantalla, así que se muestran con la mínima desaturación posible.",
+            "La curva de la atmósfera es una aproximación para cielo despejado, mirando al cenit, a nivel del mar. Sirve para ver las ventanas, no para calcular un enlace.",
+            "Todos los números se calculan en tu navegador con las constantes exactas del SI (redefinición 2019)."
+        ],
+        "ui": {
+            "pageEyebrow": "Física · Ondas",
+            "pageTitle": "El espectro electromagnético",
+            "pageDescription": "Radio, microondas, infrarrojo, luz, ultravioleta, rayos X y gamma son lo mismo: campos eléctricos y magnéticos que se propagan. Sólo cambia la frecuencia, y con ella todo lo demás.",
+            "labsTitle": "Laboratorios interactivos",
+            "labsLead": "Recorré el espectro completo o entrá directo a un fenómeno: propagación de ondas, interferencia, resonancia, fibra óptica o radiación térmica.",
+            "lawsTitle": "Relaciones fundamentales",
+            "related": "Para usar estas ondas: el <radio>curso de radioaficionado</radio>. Para medirlas: <measure>medición e instrumentos</measure>.",
+            "labEyebrow": "Espectro electromagnético · {i} de {n}",
+            "labAbout": "Qué estás viendo",
+            "metaSuffix": "Espectro electromagnético",
+            "pagerAria": "Anterior y siguiente",
+            "prev": "Anterior",
+            "back": "Volver",
+            "indexName": "Índice del espectro",
+            "next": "Siguiente →",
+            "navAria": "Secciones del espectro",
+            "navIndex": "Índice",
+            "zoomGroup": "Zoom del espectro",
+            "zoomIn": "Acercar",
+            "zoomOut": "Alejar",
+            "showAll": "Todo el espectro",
+            "pause": "Pausar",
+            "resume": "Reanudar",
+            "animate": "Animar",
+            "decades": "{n} décadas en pantalla · escala logarítmica",
+            "jumpBand": "Ir a una banda",
+            "realSources": "Fuentes reales",
+            "dragHint": "Arrastrá sobre el espectro o usá las flechas del teclado. Los puntos son fuentes reales: tocalos.",
+            "noWebglStatic": " Tu navegador no ofrece WebGL: se muestra una versión estática.",
+            "view3d": "Ver esta onda en 3D →",
+            "selectedFreq": "Frecuencia seleccionada en el espectro",
+            "reachesGround": "Llega al suelo desde el espacio ↓",
+            "axisFrequency": "Frecuencia",
+            "axisWavelength": "Longitud de onda",
+            "axisEnergy": "Energía del fotón",
+            "ionizing": "Ionizante",
+            "nonIonizing": "No ionizante",
+            "period": "Período",
+            "photonsPerSecond": "Fotones por segundo en 1 W",
+            "blackbodyHere": "Cuerpo negro con pico acá",
+            "wienLaw": "ley de Wien",
+            "withMatter": "Con la materia:",
+            "whereFrom": "De dónde sale:",
+            "atmosphereLabel": "Atmósfera ({pct} % llega al suelo):",
+            "orderOf": "del orden de {name}",
+            "waveAria": "Onda electromagnética plana en 3D: campo eléctrico y magnético perpendiculares",
+            "legend": "Referencias",
+            "legendE": "campo eléctrico",
+            "legendB": "campo magnético (×c)",
+            "legendK": "propagación",
+            "polarization": "Polarización",
+            "linear": "Lineal",
+            "circular": "Circular",
+            "viewGroup": "Vista",
+            "oblique": "Perspectiva",
+            "side": "De costado",
+            "front": "De frente",
+            "threeWaves": "Se ven 3 longitudes de onda: <b>{len}</b>, {order}.",
+            "slowMo": "Cámara lenta ×{x}: en la realidad cada ciclo dura <b>{dur}</b>. Arrastrá sobre la onda para rotar la cámara.",
+            "loading": "Cargando simulador…",
+            "frequencyLabel": "Frecuencia",
+            "bbXTitle": "longitud de onda →",
+            "bbAria": "Radiancia espectral de un cuerpo negro a {k}",
+            "bbPeakSub": "máx",
+            "bbTemperature": "Temperatura",
+            "bbRefTemps": "Temperaturas de referencia",
+            "bbPeakWien": "Pico (Wien)",
+            "bbPower": "Potencia por m² (σT⁴)",
+            "bbVisible": "Fracción visible",
+            "bbColor": "Color que verías",
+            "bbCie": "cromaticidad CIE 1931, brillo normalizado",
+            "bbDark": "no emite luz visible apreciable",
+            "bbGray": "Curvas grises: {list}.",
+            "bb": {
+                "cmb": "Fondo cósmico",
+                "ln2": "Nitrógeno líquido",
+                "body": "Cuerpo humano",
+                "ember": "Brasa",
+                "bulb": "Lámpara incandescente",
+                "sun": "Sol",
+                "rigel": "Rigel",
+                "ostar": "Estrella tipo O"
+            },
+            "chMode": "modo",
+            "chResonant": "Resonancia del modo {label} ({hz}): la placa vibra fuerte, la arena salta de las zonas que se mueven y se junta en las líneas nodales, donde la placa no se mueve.",
+            "chOff": "Entre resonancias la placa apenas responde: la arena se mueve poco y el dibujo es una mezcla. El modo más cercano es {label}, a {hz}. Usá «Siguiente resonancia».",
+            "chAria": "Placa de Chladni vibrando a {hz}: la arena dibuja las líneas nodales del modo {label}",
+            "chDriveFreq": "Frecuencia del excitador",
+            "chResonances": "Resonancias",
+            "chPrev": "← Resonancia anterior",
+            "chNext": "Siguiente resonancia →",
+            "chExcitation": "Punto de excitación",
+            "chCenter": "Centro",
+            "chOffset": "Fuera de centro",
+            "chControls": "Controles de la placa",
+            "chScatter": "Esparcir arena",
+            "chShowField": "Ver vibración",
+            "chResponse": "Respuesta de la placa: <b>{pct} %</b> de la resonancia",
+            "chNoWebgl": "Tu navegador no ofrece WebGL 2: corre en el procesador con menos granos.",
+            "fiType": "Tipo de fibra",
+            "fiLaserGroup": "Color del láser",
+            "fiRed": "Rojo 650 nm",
+            "fiGreen": "Verde 532 nm",
+            "fiAriaGuided": "Rayo de luz en una fibra, lanzado a {deg}°: guiado por reflexión total",
+            "fiAriaLeak": "Rayo de luz en una fibra, lanzado a {deg}°: se escapa por el revestimiento",
+            "fiCore": "núcleo n₁ = {v}",
+            "fiAir": "aire n₂ = {v}",
+            "fiCladding": "revestimiento n₂ = {v}",
+            "fiGuided": "Reflexión total: la luz queda atrapada",
+            "fiLeak": "Ángulo fuera del cono: la luz se fuga en cada rebote",
+            "fiLaunch": "Ángulo de entrada",
+            "fiAccept": "aceptación",
+            "fiInside": "Ángulo dentro del núcleo",
+            "fiSnell": "Snell: sen θ₀ = n₁ sen θ₁",
+            "fiIncCrit": "Incidencia vs crítico",
+            "fiCritF": "θc = arcsen(n₂/n₁)",
+            "fiNa": "Apertura numérica",
+            "fiDelivered": "Llega al otro extremo",
+            "fiBounces": "{n} rebotes en este tramo",
+            "fiPerMetre": "Rebotes por metro",
+            "fiRealCore": "núcleo real de {v} µm",
+            "fiModal": "Dispersión modal",
+            "fiModalHint": "rayo axial vs. el más inclinado",
+            "fiNotScale": "Dibujo fuera de escala.",
+            "fiNoWebgl": "Tu navegador no ofrece WebGL: se muestra una versión simplificada.",
+            "rtTwo": "Dos fuentes",
+            "rtDouble": "Doble rendija",
+            "rtSingle": "Una rendija",
+            "rtFree": "Gotas libres",
+            "rtSpTwo": "Separación entre fuentes",
+            "rtSpDouble": "Separación entre rendijas",
+            "rtSpSingle": "Ancho de la rendija",
+            "rtSpFree": "Separación",
+            "rtFreeText": "Tocá el agua. Cada gota abre un frente circular; donde dos frentes se cruzan, las alturas se suman y después cada uno sigue su camino intacto: eso es la superposición.",
+            "rtNarrow": "La rendija ({spacing} mm) es más angosta que λ ({lambda} mm): la onda sale como un semicírculo. Eso es la difracción.",
+            "rtFirstMin": "Primer mínimo donde a·sen θ = λ: θ = {deg}°. Cuanto más angosta la rendija, más se abre el haz.",
+            "rtMaxima": "Máximos donde d·sen θ = m·λ: {list}. Hay {fringes} franjas brillantes. Las líneas punteadas marcan dónde la teoría predice calma total.",
+            "rtOnlyCentral": "sólo el central",
+            "rtExperiment": "Experimento",
+            "rtAria": "Cubeta de ondas: superficie del agua simulada. Tocá para tirar una gota.",
+            "rtWavelength": "Longitud de onda",
+            "rtViewGroup": "Vista de la cubeta",
+            "rtSurface": "Superficie",
+            "rtIntensity": "Intensidad media",
+            "rtTheory": "Teoría",
+            "rtCalm": "Calmar el agua",
+            "rtNoWebgl": "Tu navegador no ofrece WebGL 2: la simulación corre en el procesador, más lenta."
+        }
     },
     "LabHub": {
         "title": "Laboratorio interactivo",

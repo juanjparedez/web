@@ -5521,7 +5521,401 @@
     },
     "Spectrum": {
         "title": "The electromagnetic spectrum",
-        "description": "Explore from 1 Hz to 10²⁶ Hz: wavelength, photon energy, atmospheric windows, 3D E/B wave and thermal radiation (in Spanish)."
+        "description": "Explore from 1 Hz to 10²⁶ Hz: wavelength, photon energy, atmospheric windows, the 3D E/B wave and thermal radiation.",
+        "labs": {
+            "explorador": {
+                "short": "Spectrum",
+                "title": "From 1 Hz to 10²⁶ Hz, on a single ruler",
+                "summary": "The whole spectrum on a logarithmic scale: frequency, wavelength, photon energy and what crosses the atmosphere.",
+                "lead": "Twenty-six orders of magnitude: from waves longer than the Earth to photons with the energy of a particle accelerator. The scale is logarithmic: every tick multiplies by ten. Below you can see which part reaches the ground through the atmosphere."
+            },
+            "onda": {
+                "short": "3D wave",
+                "title": "Inside the wave",
+                "summary": "The electric and magnetic field of any frequency, in 3D. Linear or circular polarization.",
+                "lead": "An electric field (E) and a magnetic field (B) oscillate in phase, perpendicular to each other and to the direction of travel. Neither needs a medium: each sustains the other and they travel together at 299,792,458 m/s in vacuum. Pick a frequency, change the polarization and rotate the view."
+            },
+            "cubeta": {
+                "short": "Ripple tank",
+                "title": "Interference: two waves on water",
+                "summary": "2D wave equation: two sources, double slit, diffraction and interference.",
+                "lead": "Two crossing waves add up point by point. Where two crests meet the amplitude doubles; where a crest meets a trough they cancel. It is the same physics as Young’s double-slit experiment (1801). Touch the water to create a pulse.",
+                "footnote": "Model: linear 2D wave equation (finite differences, 1 cell = 1 mm) with absorbing borders. In real water the speed depends on the wavelength; the interference pattern is the same."
+            },
+            "chladni": {
+                "short": "Chladni plate",
+                "title": "Waves you can see: the Chladni plate",
+                "summary": "An aluminium plate with sand on top: change the frequency and watch the sand draw the nodes.",
+                "lead": "Ernst Chladni (1787) sprinkled sand on a metal plate and made it vibrate with a violin bow. The sand jumps away from where the plate moves and piles up where it stays still: the nodal lines. Each resonance draws a different figure. It is a 2D standing wave, the same idea that sets the modes of an antenna, a microwave cavity or the orbitals of an atom.",
+                "footnote": "Model: 240 mm square aluminium plate, 1 mm thick, free edges, driven at one point. Modes and frequencies from the Ritz energy method (1909), within 6 % of the exact values; damping Q = 60. Each grain makes random hops proportional to how much the plate shakes beneath it."
+            },
+            "fibra": {
+                "short": "Optical fibre",
+                "title": "Optical fibre: light trapped in glass",
+                "summary": "Total internal reflection: change the indices and the angle, and see when the light escapes.",
+                "lead": "When light goes from a denser medium to a less dense one and hits at an angle larger than the critical angle, it does not get out: it is fully reflected. A fibre is a core of index n₁ surrounded by a cladding of slightly lower index n₂. Tilt beyond the acceptance cone and the light starts to leak at every bounce."
+            },
+            "cuerpo-negro": {
+                "short": "Black body",
+                "title": "Everything with a temperature glows",
+                "summary": "Planck’s law live: from a person at 310 K to the Sun and blue stars.",
+                "lead": "An ideal black body emits according to Planck’s law. Raise the temperature: the peak shifts toward higher frequencies and the total power soars. Both axes are logarithmic."
+            }
+        },
+        "bands": {
+            "radio": {
+                "name": "Radio",
+                "matter": "Pushes free electrons in a conductor: in an antenna it becomes alternating current. It passes through walls, clouds and bodies almost without interacting.",
+                "sources": "Antennas, lightning, pulsars, the galactic core, the 21 cm hydrogen line."
+            },
+            "micro": {
+                "name": "Microwaves",
+                "matter": "Rotates polar molecules such as water: that is how an oven heats. The O₂ and H₂O absorption bands make the atmosphere opaque at certain frequencies.",
+                "sources": "Magnetrons, radar, Wi-Fi, mobile phones, the cosmic microwave background (2.725 K)."
+            },
+            "ir": {
+                "name": "Infrared",
+                "matter": "Excites vibrations of molecular bonds. It is the thermal radiation of everything at room temperature: you emit with a peak near 9.4 µm.",
+                "sources": "Warm bodies, the Earth, remote controls (940 nm), optical fibre (1550 nm), CO₂ lasers."
+            },
+            "visible": {
+                "name": "Visible",
+                "matter": "Moves valence electrons between levels: enough to trigger retinal isomerization in your cones and rods, and for photosynthesis.",
+                "sources": "The Sun (peak near 500 nm), flames, LEDs, lasers, atomic lines such as the sodium doublet."
+            },
+            "uv": {
+                "name": "Ultraviolet",
+                "matter": "Breaks chemical bonds and damages DNA (thymine dimers). Above ~10 eV (≈124 nm) it already knocks out electrons: it is ionizing radiation.",
+                "sources": "The Sun (ozone stops almost everything below 300 nm), germicidal mercury lamps (254 nm), hot stars."
+            },
+            "xray": {
+                "name": "X-rays",
+                "matter": "Knocks electrons out of the inner shells of atoms (photoelectric effect) and scatters off free electrons (Compton). Bones, rich in calcium, absorb more than soft tissue.",
+                "sources": "X-ray tubes (copper anode: 8.05 keV), synchrotrons, the solar corona, million-degree gas in galaxy clusters."
+            },
+            "gamma": {
+                "name": "Gamma rays",
+                "matter": "Passes through centimetres of lead. Above 1.022 MeV it can turn into an electron–positron pair when passing near a nucleus.",
+                "sources": "Nuclear decays (⁶⁰Co: 1.17 and 1.33 MeV), electron–positron annihilation (511 keV), gamma-ray bursts, active galactic nuclei."
+            }
+        },
+        "subBands": {
+            "elf": "ELF · extremely low frequency",
+            "slf": "SLF · super low frequency",
+            "ulf": "ULF · ultra low frequency",
+            "vlf": "VLF · very low frequency",
+            "lf": "LF · long wave",
+            "mf": "MF · medium wave (AM)",
+            "hf": "HF · short wave",
+            "vhf": "VHF · very high frequency",
+            "uhf": "UHF · ultra high frequency",
+            "shf": "SHF · super high frequency",
+            "ehf": "EHF · millimetre wave",
+            "irc": "IR-C · far and thermal infrared",
+            "irb": "IR-B · mid infrared",
+            "ira": "IR-A · near infrared",
+            "uva": "UV-A",
+            "uvb": "UV-B",
+            "uvc": "UV-C",
+            "uvx": "Extreme UV",
+            "xsoft": "Soft X-rays",
+            "xhard": "Hard X-rays"
+        },
+        "landmarks": {
+            "schumann": {
+                "label": "Schumann resonance",
+                "note": "The Earth–ionosphere cavity resonates at 7.83 Hz, excited by lightning all over the planet."
+            },
+            "grid": {
+                "label": "Power grid",
+                "note": "50 Hz in Argentina and Europe. Its wavelength (6000 km) is half the Earth’s diameter."
+            },
+            "am": {
+                "label": "AM radio",
+                "note": "The AM band runs from 530 to 1710 kHz. At night it bounces off the ionosphere and reaches thousands of km."
+            },
+            "fm": {
+                "label": "FM radio",
+                "note": "88–108 MHz. With λ ≈ 3 m, a quarter-wave antenna is about 75 cm long."
+            },
+            "h21": {
+                "label": "Hydrogen 21 cm",
+                "note": "Hyperfine transition of neutral hydrogen. It was used to map the spiral structure of the Milky Way."
+            },
+            "wifi": {
+                "label": "Wi-Fi / oven",
+                "note": "2.45 GHz: ISM band shared by microwave ovens, Wi-Fi and Bluetooth."
+            },
+            "cmb": {
+                "label": "Cosmic background",
+                "note": "The echo of the universe 380,000 years after the Big Bang: a 2.725 K black body peaking at 160 GHz."
+            },
+            "body": {
+                "label": "Your body",
+                "note": "At 310 K your skin emits like a black body peaking at 9.35 µm: that is how thermal cameras see you."
+            },
+            "remote": {
+                "label": "Remote control",
+                "note": "940 nm infrared LED. Your eye cannot see it; a phone camera sometimes can."
+            },
+            "sodium": {
+                "label": "Sodium D",
+                "note": "Sodium doublet at 589.0 and 589.6 nm: the orange of old street lamps."
+            },
+            "sun": {
+                "label": "Solar peak",
+                "note": "A surface at 5772 K peaks at 502 nm, in the blue-green."
+            },
+            "uvc": {
+                "label": "Germicidal lamp",
+                "note": "Mercury line at 253.7 nm, close to the DNA absorption maximum."
+            },
+            "lyman": {
+                "label": "Lyman-α",
+                "note": "The n=2→1 transition of hydrogen. It is already ionizing for many molecules."
+            },
+            "cuka": {
+                "label": "Cu Kα X-rays",
+                "note": "8.05 keV, the most used line in X-ray diffraction: it was used to resolve the DNA double helix."
+            },
+            "xray-med": {
+                "label": "Radiography",
+                "note": "A diagnostic tube works with photons of 20 to 150 keV."
+            },
+            "pet": {
+                "label": "e⁺e⁻ annihilation",
+                "note": "An electron and a positron annihilate into two 511 keV photons: the basis of PET scanning."
+            },
+            "co60": {
+                "label": "Cobalt-60",
+                "note": "Emits photons of 1.17 and 1.33 MeV. It was used for decades in radiotherapy."
+            },
+            "vhe": {
+                "label": "100 GeV gamma",
+                "note": "Very high energy photons from blazars. When they hit the atmosphere they create a particle shower that emits Cherenkov light."
+            }
+        },
+        "scale": {
+            "s0": "the diameter of the Earth",
+            "s1": "the distance from Buenos Aires to Córdoba (≈700 km)",
+            "s2": "a big city",
+            "s3": "the height of Mount Everest",
+            "s4": "ten city blocks",
+            "s5": "a football pitch",
+            "s6": "a house",
+            "s7": "a person",
+            "s8": "a football",
+            "s9": "a coin",
+            "s10": "an ant",
+            "s11": "the thickness of a hair",
+            "s12": "a red blood cell",
+            "s13": "a bacterium",
+            "s14": "a virus",
+            "s15": "the width of the DNA double helix",
+            "s16": "an atom",
+            "s17": "a hundredth of an atom",
+            "s18": "an atomic nucleus",
+            "s19": "a proton",
+            "s20": "a thousandth of a proton"
+        },
+        "fibers": {
+            "mm": {
+                "name": "Multimode glass",
+                "note": "Doped silica, 50 µm core: local networks and data centres."
+            },
+            "pof": {
+                "name": "Plastic (POF)",
+                "note": "PMMA with fluorinated cladding, core of almost 1 mm: TOSLINK optical audio and cars."
+            },
+            "water": {
+                "name": "Water jet",
+                "note": "Colladon’s experiment (1841): light is trapped in a falling jet of water."
+            },
+            "sm": {
+                "name": "Single-mode (SMF-28)",
+                "note": "Δn of only 0.36 %: the acceptance angle is 7°. With an 8 µm core only one mode propagates, so ray optics is no longer enough."
+            }
+        },
+        "atmosphere": {
+            "iono": "The ionosphere reflects it: it does not arrive from space, but on the ground it bounces and goes around the world.",
+            "open": "It crosses the atmosphere: it can be observed from the ground.",
+            "partial": "Partial window: it arrives attenuated, better from high, dry sites.",
+            "almost": "Almost opaque: only a small fraction gets through.",
+            "blocked": "The atmosphere blocks it: observing it takes a satellite."
+        },
+        "facts": {
+            "c": {
+                "name": "A single speed",
+                "text": "In vacuum all radiation travels at c = 299,792,458 m/s. If the frequency goes up, the wavelength goes down in the same proportion."
+            },
+            "e": {
+                "name": "Light comes in packets",
+                "text": "Each photon carries an energy proportional to its frequency (h = 6.626 × 10⁻³⁴ J·s). That is why a single UV photon can break a bond and a million radio photons cannot."
+            },
+            "wien": {
+                "name": "Wien’s law",
+                "text": "A body at temperature T emits with a peak at b / T, with b = 2.898 mm·K. The Sun, in the visible; you, in the infrared; the universe, in microwaves."
+            },
+            "stefan": {
+                "name": "Stefan–Boltzmann",
+                "text": "The total radiated power grows with the fourth power of the temperature: twice as hot, sixteen times brighter."
+            }
+        },
+        "notes": [
+            "Band limits are conventions (ISO 21348, ITU, CIE): the spectrum is continuous. X-rays and gamma rays overlap; the name depends on the origin (electrons or nucleus), not on the energy.",
+            "Outside the visible range the colours are false and only tell bands apart. Inside the visible range they are computed with the CIE 1931 functions; pure spectral colours fit no screen, so they are shown with the least possible desaturation.",
+            "The atmosphere curve is an approximation for a clear sky, looking at the zenith, at sea level. It shows the windows; it is not for computing a link budget.",
+            "All numbers are computed in your browser with the exact SI constants (2019 redefinition)."
+        ],
+        "ui": {
+            "pageEyebrow": "Physics · Waves",
+            "pageTitle": "The electromagnetic spectrum",
+            "pageDescription": "Radio, microwaves, infrared, light, ultraviolet, X-rays and gamma rays are the same thing: electric and magnetic fields that propagate. Only the frequency changes, and with it everything else.",
+            "labsTitle": "Interactive labs",
+            "labsLead": "Walk through the whole spectrum or go straight to a phenomenon: wave propagation, interference, resonance, optical fibre or thermal radiation.",
+            "lawsTitle": "Fundamental relations",
+            "related": "To use these waves: the <radio>amateur radio course</radio>. To measure them: <measure>measurement and instruments</measure>.",
+            "labEyebrow": "Electromagnetic spectrum · {i} of {n}",
+            "labAbout": "What you are looking at",
+            "metaSuffix": "Electromagnetic spectrum",
+            "pagerAria": "Previous and next",
+            "prev": "Previous",
+            "back": "Back",
+            "indexName": "Spectrum index",
+            "next": "Next →",
+            "navAria": "Spectrum sections",
+            "navIndex": "Index",
+            "zoomGroup": "Spectrum zoom",
+            "zoomIn": "Zoom in",
+            "zoomOut": "Zoom out",
+            "showAll": "Whole spectrum",
+            "pause": "Pause",
+            "resume": "Resume",
+            "animate": "Animate",
+            "decades": "{n} decades on screen · logarithmic scale",
+            "jumpBand": "Jump to a band",
+            "realSources": "Real sources",
+            "dragHint": "Drag across the spectrum or use the arrow keys. The dots are real sources: tap them.",
+            "noWebglStatic": " Your browser does not offer WebGL: a static version is shown.",
+            "view3d": "See this wave in 3D →",
+            "selectedFreq": "Selected frequency in the spectrum",
+            "reachesGround": "Reaches the ground from space ↓",
+            "axisFrequency": "Frequency",
+            "axisWavelength": "Wavelength",
+            "axisEnergy": "Photon energy",
+            "ionizing": "Ionizing",
+            "nonIonizing": "Non-ionizing",
+            "period": "Period",
+            "photonsPerSecond": "Photons per second in 1 W",
+            "blackbodyHere": "Black body peaking here",
+            "wienLaw": "Wien’s law",
+            "withMatter": "With matter:",
+            "whereFrom": "Where it comes from:",
+            "atmosphereLabel": "Atmosphere ({pct} % reaches the ground):",
+            "orderOf": "on the order of {name}",
+            "waveAria": "Plane electromagnetic wave in 3D: perpendicular electric and magnetic fields",
+            "legend": "Legend",
+            "legendE": "electric field",
+            "legendB": "magnetic field (×c)",
+            "legendK": "propagation",
+            "polarization": "Polarization",
+            "linear": "Linear",
+            "circular": "Circular",
+            "viewGroup": "View",
+            "oblique": "Perspective",
+            "side": "Side",
+            "front": "Front",
+            "threeWaves": "3 wavelengths are shown: <b>{len}</b>, {order}.",
+            "slowMo": "Slow motion ×{x}: in reality each cycle lasts <b>{dur}</b>. Drag across the wave to rotate the camera.",
+            "loading": "Loading simulator…",
+            "frequencyLabel": "Frequency",
+            "bbXTitle": "wavelength →",
+            "bbAria": "Spectral radiance of a black body at {k}",
+            "bbPeakSub": "max",
+            "bbTemperature": "Temperature",
+            "bbRefTemps": "Reference temperatures",
+            "bbPeakWien": "Peak (Wien)",
+            "bbPower": "Power per m² (σT⁴)",
+            "bbVisible": "Visible fraction",
+            "bbColor": "Colour you would see",
+            "bbCie": "CIE 1931 chromaticity, normalized brightness",
+            "bbDark": "emits no appreciable visible light",
+            "bbGray": "Grey curves: {list}.",
+            "bb": {
+                "cmb": "Cosmic background",
+                "ln2": "Liquid nitrogen",
+                "body": "Human body",
+                "ember": "Ember",
+                "bulb": "Incandescent bulb",
+                "sun": "Sun",
+                "rigel": "Rigel",
+                "ostar": "O-type star"
+            },
+            "chMode": "mode",
+            "chResonant": "Resonance of mode {label} ({hz}): the plate vibrates strongly, the sand jumps away from the moving areas and gathers on the nodal lines, where the plate does not move.",
+            "chOff": "Between resonances the plate barely responds: the sand moves little and the pattern is a mix. The closest mode is {label}, at {hz}. Use “Next resonance”.",
+            "chAria": "Chladni plate vibrating at {hz}: the sand draws the nodal lines of mode {label}",
+            "chDriveFreq": "Driver frequency",
+            "chResonances": "Resonances",
+            "chPrev": "← Previous resonance",
+            "chNext": "Next resonance →",
+            "chExcitation": "Drive point",
+            "chCenter": "Centre",
+            "chOffset": "Off-centre",
+            "chControls": "Plate controls",
+            "chScatter": "Scatter sand",
+            "chShowField": "Show vibration",
+            "chResponse": "Plate response: <b>{pct} %</b> of resonance",
+            "chNoWebgl": "Your browser does not offer WebGL 2: it runs on the CPU with fewer grains.",
+            "fiType": "Fibre type",
+            "fiLaserGroup": "Laser colour",
+            "fiRed": "Red 650 nm",
+            "fiGreen": "Green 532 nm",
+            "fiAriaGuided": "Light ray in a fibre, launched at {deg}°: guided by total reflection",
+            "fiAriaLeak": "Light ray in a fibre, launched at {deg}°: escapes through the cladding",
+            "fiCore": "core n₁ = {v}",
+            "fiAir": "air n₂ = {v}",
+            "fiCladding": "cladding n₂ = {v}",
+            "fiGuided": "Total reflection: the light is trapped",
+            "fiLeak": "Angle outside the cone: the light leaks at every bounce",
+            "fiLaunch": "Entry angle",
+            "fiAccept": "acceptance",
+            "fiInside": "Angle inside the core",
+            "fiSnell": "Snell: sin θ₀ = n₁ sin θ₁",
+            "fiIncCrit": "Incidence vs critical",
+            "fiCritF": "θc = arcsin(n₂/n₁)",
+            "fiNa": "Numerical aperture",
+            "fiDelivered": "Reaches the other end",
+            "fiBounces": "{n} bounces in this stretch",
+            "fiPerMetre": "Bounces per metre",
+            "fiRealCore": "real core of {v} µm",
+            "fiModal": "Modal dispersion",
+            "fiModalHint": "axial ray vs. the steepest one",
+            "fiNotScale": "Drawing not to scale.",
+            "fiNoWebgl": "Your browser does not offer WebGL: a simplified version is shown.",
+            "rtTwo": "Two sources",
+            "rtDouble": "Double slit",
+            "rtSingle": "Single slit",
+            "rtFree": "Free drops",
+            "rtSpTwo": "Source separation",
+            "rtSpDouble": "Slit separation",
+            "rtSpSingle": "Slit width",
+            "rtSpFree": "Separation",
+            "rtFreeText": "Touch the water. Each drop opens a circular front; where two fronts cross, the heights add up and then each continues on its way unchanged: that is superposition.",
+            "rtNarrow": "The slit ({spacing} mm) is narrower than λ ({lambda} mm): the wave leaves as a semicircle. That is diffraction.",
+            "rtFirstMin": "First minimum where a·sin θ = λ: θ = {deg}°. The narrower the slit, the wider the beam spreads.",
+            "rtMaxima": "Maxima where d·sin θ = m·λ: {list}. There are {fringes} bright fringes. The dotted lines mark where theory predicts complete calm.",
+            "rtOnlyCentral": "only the central one",
+            "rtExperiment": "Experiment",
+            "rtAria": "Ripple tank: simulated water surface. Touch to drop a pebble.",
+            "rtWavelength": "Wavelength",
+            "rtViewGroup": "Tank view",
+            "rtSurface": "Surface",
+            "rtIntensity": "Mean intensity",
+            "rtTheory": "Theory",
+            "rtCalm": "Calm the water",
+            "rtNoWebgl": "Your browser does not offer WebGL 2: the simulation runs on the CPU, more slowly."
+        }
     },
     "LabHub": {
         "title": "Interactive Laboratory",

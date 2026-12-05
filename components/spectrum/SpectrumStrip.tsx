@@ -7,6 +7,7 @@ import { si } from '@/lib/spectrum/format';
 import { createStrip } from '@/lib/spectrum/stripScene';
 import { useActive, useFrameLoop, useRenderer } from './useRenderer';
 import type { Range } from './useSpectrumView';
+import { useSpectrumText } from './useSpectrumText';
 import styles from './spectrum.module.css';
 
 interface Props {
@@ -21,31 +22,35 @@ interface Props {
 const pct = (lf: number, r: Range) => ((lf - r[0]) / (r[1] - r[0])) * 100;
 
 function BandLabels({ range, width }: { range: Range; width: number }) {
+  const { t } = useSpectrumText();
   return (
     <div className={styles.bandLabels} aria-hidden="true">
       {BANDS.map((b) => {
         const lo = Math.max(b.from, range[0]), hi = Math.min(b.to, range[1]);
         const px = ((hi - lo) / (range[1] - range[0])) * width;
-        if (px < b.name.length * 7.2 + 12) return null;
-        return <span key={b.id} style={{ left: `${pct((lo + hi) / 2, range)}%` }}>{b.name}</span>;
+        const name = t(`bands.${b.id}.name`);
+        if (px < name.length * 7.2 + 12) return null;
+        return <span key={b.id} style={{ left: `${pct((lo + hi) / 2, range)}%` }}>{name}</span>;
       })}
     </div>
   );
 }
 
 function Pins({ range, selected, onSelect }: { range: Range; selected: number; onSelect: (lf: number) => void }) {
+  const { t } = useSpectrumText();
   return (
     <div className={styles.pins}>
       {LANDMARKS.filter((l) => l.logF > range[0] && l.logF < range[1]).map((l) => (
         <button key={l.id} type="button" className={styles.pin} style={{ left: `${pct(l.logF, range)}%` }}
           data-active={Math.abs(l.logF - selected) < 1e-6} onClick={() => onSelect(l.logF)}
-          aria-label={`${l.label}: ${si(10 ** l.logF, 'Hz')}`} title={l.label} />
+          aria-label={`${t(`landmarks.${l.id}.label`)}: ${si(10 ** l.logF, 'Hz')}`} title={t(`landmarks.${l.id}.label`)} />
       ))}
     </div>
   );
 }
 
 export function SpectrumStrip({ range, selected, width, running, onSelect, onMode }: Props) {
+  const { t } = useSpectrumText();
   const { canvasRef, rendererRef, mode } = useRenderer(createStrip);
   const boxRef = useRef<HTMLDivElement>(null);
   const active = useActive(boxRef);
@@ -75,13 +80,13 @@ export function SpectrumStrip({ range, selected, width, running, onSelect, onMod
     <div ref={boxRef} className={styles.strip} data-testid="spectrum-strip" data-renderer={mode} data-running={animate}>
       <BandLabels range={range} width={width} />
       <canvas ref={canvasRef} className={styles.stripCanvas} role="slider" tabIndex={0}
-        aria-label="Frecuencia seleccionada en el espectro" aria-valuemin={0} aria-valuemax={26}
+        aria-label={t('ui.selectedFreq')} aria-valuemin={0} aria-valuemax={26}
         aria-valuenow={Number(selected.toFixed(3))} aria-valuetext={si(10 ** selected, 'Hz')}
         onKeyDown={onKey}
         onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); pick(e); }}
         onPointerMove={(e) => { if (e.buttons & 1) pick(e); }} />
       <Pins range={range} selected={selected} onSelect={onSelect} />
-      <span className={styles.atmLabel} aria-hidden="true">Llega al suelo desde el espacio ↓</span>
+      <span className={styles.atmLabel} aria-hidden="true">{t('ui.reachesGround')}</span>
     </div>
   );
 }
