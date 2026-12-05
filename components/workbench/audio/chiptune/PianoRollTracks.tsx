@@ -1,6 +1,7 @@
 import { INSTRUMENTS, type ChiptuneSong, type ChiptuneNote } from '@/lib/workbench/chiptune';
 import { PianoRollNote } from './PianoRollNote';
 import { pitchToY, tickToX, durToWidth } from './grid';
+import { useComposerText } from '@/components/tools/composer/useComposerText';
 import styles from './chiptune.module.css';
 interface Props {
   song: ChiptuneSong;
@@ -28,6 +29,7 @@ export function PianoRollTracks({
   onChangeNote,
   onDeleteNote,
 }: Props) {
+  const { t, instrument, defaultName } = useComposerText();
   return (
     <>
       {song.tracks.map((track) => {
@@ -53,8 +55,8 @@ export function PianoRollTracks({
               type="button"
               className={styles.noteGhost}
               onClick={() => onActivateTrack?.(track.id)}
-              title={`${track.name} (${INSTRUMENTS[track.instrument].label}) — clic para cambiar a esta pista`}
-              aria-label={`Nota de pista ${track.name}`}
+              title={t('ui.ghostTitle', { name: defaultName(track.name), instrument: instrument(track.instrument, INSTRUMENTS[track.instrument].label) })}
+              aria-label={t('ui.ghostAria', { name: defaultName(track.name) })}
               style={{
                 left: tickToX(note.start, stepW),
                 top: pitchToY(note.pitch, rowH),

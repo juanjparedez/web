@@ -5,7 +5,8 @@ import { Button, Select, Segmented } from 'antd';
 import { PianoRoll } from '@/components/workbench/audio/chiptune/PianoRoll';
 import { DEFAULT_SCALE, nearestScalePitch } from '@/lib/workbench/chiptuneMusic';
 import type { LaneKind } from '@/components/workbench/audio/chiptune/NoteLane';
-import { NoteInspector, NOTE_LENGTHS } from './NoteInspector';
+import { NoteInspector } from './NoteInspector';
+import { useComposerText } from './useComposerText';
 import type { ComposerState } from './useComposerState';
 import { MusicAssist } from './MusicAssist';
 import { PatternTools } from './PatternTools';
@@ -15,6 +16,7 @@ import { TouchKeyboard } from './TouchKeyboard';
 import styles from './composer.module.css';
 
 export function ComposerEditor({ c }: { c: ComposerState }) {
+  const { t, noteLengths } = useComposerText();
   const [zoom, setZoom] = useState(1);
   const [duration, setDuration] = useState(240);
   const [mode, setMode] = useState<'draw' | 'select'>('draw');
@@ -31,11 +33,11 @@ export function ComposerEditor({ c }: { c: ComposerState }) {
   const pitchForEdit = (pitch: number) => (snap && melodic ? nearestScalePitch(pitch, scale) : pitch);
 
   return (
-    <section className={styles.editor} aria-label="Editor de notas">
+    <section className={styles.editor} aria-label={t('ui.editorRegion')}>
       <div className={styles.editorTopBar}>
         <EditorHeading track={track} drumView={drumView} onDrumView={setDrumView} />
         <Button size="small" aria-pressed={showDeck} onClick={() => setShowDeck((v) => !v)}>
-          {showDeck ? 'Ocultar pads' : 'Teclado / Pads'}
+          {showDeck ? t('ui.hidePads') : t('ui.showPads')}
         </Button>
       </div>
 
@@ -52,44 +54,44 @@ export function ComposerEditor({ c }: { c: ComposerState }) {
         <>
           <div className={styles.actions}>
             <Segmented
-              aria-label="Modo de edición"
+              aria-label={t('ui.editMode')}
               value={mode}
               onChange={setMode}
               options={[
-                { value: 'draw', label: 'Dibujar' },
-                { value: 'select', label: 'Seleccionar' },
+                { value: 'draw', label: t('ui.draw') },
+                { value: 'select', label: t('ui.select') },
               ]}
             />
-            <Select aria-label="Duración al dibujar" value={duration} onChange={setDuration} options={NOTE_LENGTHS} />
-            <Button aria-label="Alejar piano" disabled={zoom <= 0.5} onClick={() => setZoom((z) => Math.max(0.5, z / 1.25))}>
+            <Select aria-label={t('ui.drawLength')} value={duration} onChange={setDuration} options={noteLengths()} />
+            <Button aria-label={t('ui.zoomOutPiano')} disabled={zoom <= 0.5} onClick={() => setZoom((z) => Math.max(0.5, z / 1.25))}>
               −
             </Button>
-            <Button aria-label="Acercar piano" disabled={zoom >= 2.5} onClick={() => setZoom((z) => Math.min(2.5, z * 1.25))}>
+            <Button aria-label={t('ui.zoomInPiano')} disabled={zoom >= 2.5} onClick={() => setZoom((z) => Math.min(2.5, z * 1.25))}>
               +
             </Button>
           </div>
 
           <details className={styles.editorMore}>
-            <summary>Carril, escala y pistas de referencia</summary>
+            <summary>{t('ui.moreSummary')}</summary>
             <div className={styles.editorMoreBody}>
               <div className={styles.actions}>
                 <Button
                   aria-pressed={showGhostNotes}
                   type={showGhostNotes ? 'primary' : 'default'}
                   onClick={() => setShowGhostNotes(!showGhostNotes)}
-                  title="Muestra u oculta las notas de las otras pistas como referencia armónica"
+                  title={t('ui.ghostTip')}
                 >
-                  {showGhostNotes ? 'Ocultar otras pistas' : 'Ver otras pistas'}
+                  {showGhostNotes ? t('ui.hideOthers') : t('ui.showOthers')}
                 </Button>
                 <Select
-                  aria-label="Carril bajo el piano roll"
+                  aria-label={t('ui.laneAria')}
                   value={lane}
                   onChange={setLane}
                   options={[
-                    { value: 'velocity', label: 'Carril: Intensidad' },
-                    { value: 'pan', label: 'Carril: Paneo' },
-                    { value: 'offset', label: 'Carril: Retraso' },
-                    { value: 'none', label: 'Sin carril' },
+                    { value: 'velocity', label: t('ui.laneVelocity') },
+                    { value: 'pan', label: t('ui.lanePan') },
+                    { value: 'offset', label: t('ui.laneOffset') },
+                    { value: 'none', label: t('ui.laneNone') },
                   ]}
                 />
               </div>

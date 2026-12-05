@@ -5,9 +5,11 @@ import { PlayCircleOutlined, StopOutlined, ReloadOutlined, DeleteOutlined } from
 import { useTapTempo } from '../useTapTempo';
 import { TransportExtras } from './TransportExtras';
 import type { ComposerState } from '@/components/tools/composer/useComposerState';
+import { useComposerText } from '@/components/tools/composer/useComposerText';
 import styles from '@/components/tools/composer/composer.module.css';
 
 function Position({ c }: { c: ComposerState }) {
+  const { t } = useComposerText();
   const [position, setPosition] = useState('1.1');
   const [beatIdx, setBeatIdx] = useState(0);
   const {
@@ -28,8 +30,8 @@ function Position({ c }: { c: ComposerState }) {
     return () => window.clearInterval(timer);
   }, [getPlayheadTicks, ppq, beatsPerBar]);
   return (
-    <div className={styles.lcdDisplay} title="Compás y pulso actual">
-      <output aria-label="Posición" className={styles.position}>
+    <div className={styles.lcdDisplay} title={t('ui.positionTip')}>
+      <output aria-label={t('ui.positionAria')} className={styles.position}>
         {position}
       </output>
       <span className={styles.beatLeds} aria-hidden="true">
@@ -44,6 +46,7 @@ function Position({ c }: { c: ComposerState }) {
 const BPM_PRESETS = [90, 120, 140, 160];
 
 export function TransportBar({ c }: { c: ComposerState }) {
+  const { t } = useComposerText();
   const tap = useTapTempo(c.setBpm);
   return (
     <div className={styles.transport}>
@@ -53,29 +56,29 @@ export function TransportBar({ c }: { c: ComposerState }) {
           icon={c.isPlaying ? <StopOutlined aria-hidden="true" /> : <PlayCircleOutlined aria-hidden="true" />}
           onClick={c.isPlaying ? c.stop : c.play}
         >
-          {c.isPlaying ? 'Detener' : 'Reproducir'}
+          {c.isPlaying ? t('ui.stop') : t('ui.play')}
         </Button>
         <Position c={c} />
         <Button aria-pressed={c.loop} type={c.loop ? 'primary' : 'default'} onClick={c.toggleLoop}>
-          Loop
+          {t('ui.loop')}
         </Button>
         <Button aria-pressed={c.metronome} onClick={c.toggleMetronome}>
-          Metrónomo {c.metronome ? '✓' : ''}
+          {t('ui.metronome')} {c.metronome ? '✓' : ''}
         </Button>
         <TransportExtras c={c} />
-        <Button icon={<ReloadOutlined />} onClick={c.loadDemo} title="Carga la canción demo HIOS Adventure">
-          Demo
+        <Button icon={<ReloadOutlined />} onClick={c.loadDemo} title={t('ui.demoTip')}>
+          {t('ui.demo')}
         </Button>
-        <Button danger icon={<DeleteOutlined />} onClick={c.clear} title="Comenzar canción vacía">
-          Limpiar
+        <Button danger icon={<DeleteOutlined />} onClick={c.clear} title={t('ui.clearTip')}>
+          {t('ui.clear')}
         </Button>
       </div>
 
       <div className={styles.actions}>
         <label className={styles.inlineField}>
-          Tempo{' '}
+          {t('ui.tempo')}{' '}
           <InputNumber
-            aria-label="Tempo"
+            aria-label={t('ui.tempo')}
             min={40}
             max={300}
             precision={0}
@@ -96,13 +99,13 @@ export function TransportBar({ c }: { c: ComposerState }) {
             {preset}
           </Button>
         ))}
-        <Button onClick={tap} title="Marcá el pulso con varios toques">
-          Tap
+        <Button onClick={tap} title={t('ui.tapTip')}>
+          {t('ui.tap')}
         </Button>
         <label className={styles.inlineField}>
-          Compases{' '}
+          {t('ui.barsLabel')}{' '}
           <InputNumber
-            aria-label="Compases"
+            aria-label={t('ui.barsLabel')}
             min={1}
             max={16}
             precision={0}
@@ -113,9 +116,9 @@ export function TransportBar({ c }: { c: ComposerState }) {
           />
         </label>
         <label className={styles.volume}>
-          Volumen{' '}
+          {t('ui.volume')}{' '}
           <Slider
-            aria-label="Volumen general"
+            aria-label={t('ui.masterVolume')}
             min={0}
             max={1}
             step={0.05}
@@ -123,8 +126,8 @@ export function TransportBar({ c }: { c: ComposerState }) {
             onChange={c.setMasterVolume}
           />
         </label>
-        <span className={styles.shortcutBadge} title="Atajos de teclado cuando el foco no está en un campo">
-          ⌨ Espacio: Play · L: Loop · M: Metrónomo · Ctrl+Z: Deshacer
+        <span className={styles.shortcutBadge} title={t('ui.shortcutsTip')}>
+          {t('ui.shortcutsBadge')}
         </span>
       </div>
 

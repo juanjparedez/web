@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { useState, type ReactNode } from 'react';
 import styles from './vizSchematic.module.css';
 
@@ -15,19 +16,20 @@ const STEP = 0.15;
 
 /** Interactive schematic container with clean zoom controls and skin-aware framing. */
 export function VizSchematic({ hint, children, footer }: VizSchematicProps) {
+  const t = useTranslations('Composer.viz');
   const [zoom, setZoom] = useState(1);
 
   return (
     <div className={styles.frame} data-testid="viz-schematic">
       <div className={styles.toolbar}>
         {hint ? <p className={styles.hint}>{hint}</p> : <span />}
-        <div className={styles.zoomGroup} role="group" aria-label="Zoom del diagrama">
+        <div className={styles.zoomGroup} role="group" aria-label={t('zoomGroup')}>
           <button
             type="button"
             className={styles.zoomBtn}
             onClick={() => setZoom((z) => Math.max(MIN_ZOOM, Number((z - STEP).toFixed(2))))}
             disabled={zoom <= MIN_ZOOM}
-            aria-label="Alejar diagrama"
+            aria-label={t('zoomOut')}
           >
             −
           </button>
@@ -37,7 +39,7 @@ export function VizSchematic({ hint, children, footer }: VizSchematicProps) {
             className={styles.zoomBtn}
             onClick={() => setZoom((z) => Math.min(MAX_ZOOM, Number((z + STEP).toFixed(2))))}
             disabled={zoom >= MAX_ZOOM}
-            aria-label="Acercar diagrama"
+            aria-label={t('zoomIn')}
           >
             +
           </button>

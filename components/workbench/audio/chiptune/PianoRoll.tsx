@@ -9,6 +9,7 @@ import { PianoRollGutter } from './PianoRollGutter';
 import { PianoRollRuler } from './PianoRollRuler';
 import { NoteLaneStrip } from './NoteLane';
 import { ROW_H, STEP_W, RULER_H, PITCH_COUNT, PITCH_MAX, pitchToY } from './grid';
+import { useComposerText } from '@/components/tools/composer/useComposerText';
 import styles from './chiptune.module.css';
 import { ScaleRows } from './ScaleRows';
 import { RollOverlays } from './RollOverlays';
@@ -20,6 +21,7 @@ export function PianoRoll({
   onActivateTrack, onRange, onSelectNote, onChangeNote, onDeleteNote, onAddNote,
   onSeek, onLoopRegion, onChangeNotes, onPreviewPitch, getPlayheadTicks, scale,
 }: PianoRollProps) {
+  const { t } = useComposerText();
   const stepW = STEP_W * zoom;
   const rowH = ROW_H * zoom;
   const steps = song.lengthBars * song.beatsPerBar * 4;
@@ -62,7 +64,7 @@ export function PianoRoll({
       <div
         className={styles.rollScroll}
         ref={scrollRef}
-        aria-label="Piano roll"
+        aria-label={t('ui.pianoRoll')}
         tabIndex={0}
         onScroll={(event) => {
           if (laneRef.current) laneRef.current.scrollLeft = event.currentTarget.scrollLeft;

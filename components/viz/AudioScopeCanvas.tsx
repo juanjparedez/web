@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { useCallback, useEffect, useRef } from 'react';
 import { drawPhosphorPolyline, drawScopeReticle, VIZ_SCREEN } from '@/lib/viz/plot2d';
 import {
@@ -23,6 +24,7 @@ export function AudioScopeCanvas({
   label = 'MASTER BUS · WAVE',
   height = 88,
 }: AudioScopeCanvasProps) {
+  const t = useTranslations('Composer.viz');
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const bufferRef = useRef<Float32Array<ArrayBuffer> | null>(null);
   const stageActive = useStageActive(canvasRef);
@@ -80,7 +82,7 @@ export function AudioScopeCanvas({
   return (
     <canvas
       ref={canvasRef}
-      aria-label="Osciloscopio de salida maestra"
+      aria-label={t('scopeAria')}
       style={{
         display: 'block',
         width: '100%',

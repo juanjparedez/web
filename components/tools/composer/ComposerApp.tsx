@@ -14,19 +14,21 @@ import { MidiToolbar } from './MidiToolbar';
 import { QuickExport } from './QuickExport';
 import { ComposerEditor } from './ComposerEditor';
 import { ArrangementPanel } from './ArrangementPanel';
+import { useComposerText } from './useComposerText';
 import styles from './composer.module.css';
 
 type StudioTab = 'sequencer' | 'generator' | 'arrangement' | 'export';
 
-const STUDIO_TABS: readonly { id: StudioTab; label: string }[] = [
-  { id: 'sequencer', label: 'Secuenciador' },
-  { id: 'generator', label: 'Generador' },
-  { id: 'arrangement', label: 'Arreglo' },
-  { id: 'export', label: 'Exportar y Biblioteca' },
+const STUDIO_TABS: readonly { id: StudioTab; key: string }[] = [
+  { id: 'sequencer', key: 'tabSequencer' },
+  { id: 'generator', key: 'tabGenerator' },
+  { id: 'arrangement', key: 'tabArrangement' },
+  { id: 'export', key: 'tabExport' },
 ];
 
 export function ComposerApp() {
   const c = useComposerState();
+  const { t } = useComposerText();
   const [tab, setTab] = useState<StudioTab>('sequencer');
 
   return (
@@ -34,32 +36,32 @@ export function ComposerApp() {
       {c.contextHolder}
       <ToolHeader
         eyebrow="Audio Lab"
-        title="Estudio Synth & Secuenciador"
-        description="Estación de síntesis, batería por pasos y piano roll en el navegador. Creá ritmos y melodías, probá el teclado táctil y exportá en MIDI, WAV o MP3."
+        title={t('ui.appTitle')}
+        description={t('ui.appDescription')}
         locality="local"
         guideId="composer"
         actions={
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             <Button size="small" icon={<BarChartOutlined />} href="/workbench/spectrum-analyzer">
-              Analizador FFT
+              {t('ui.fftAnalyzer')}
             </Button>
             <Button size="small" icon={<SoundOutlined />} href="/workbench/guitar-tuner">
-              Afinador
+              {t('ui.tuner')}
             </Button>
           </div>
         }
       />
 
       <div className={styles.studio}>
-        <section className={`${styles.panel} ${styles.transportSticky}`} aria-label="Reproducción y bus maestro">
+        <section className={`${styles.panel} ${styles.transportSticky}`} aria-label={t('ui.transportRegion')}>
           <div className={styles.songRow} style={{ marginBottom: 10 }}>
             <Input
-              aria-label="Nombre de la canción"
+              aria-label={t('ui.songName')}
               value={c.song.name}
               maxLength={80}
               onChange={(e) => c.setName(e.target.value)}
               onBlur={() => {
-                if (!c.song.name.trim()) c.setName('Sin título');
+                if (!c.song.name.trim()) c.setName(t('defaults.untitled'));
               }}
               className={styles.songName}
             />
@@ -71,7 +73,7 @@ export function ComposerApp() {
           {c.playbackError && <Alert type="error" message={c.playbackError} showIcon style={{ marginTop: 10 }} />}
         </section>
 
-        <nav className={styles.consoleTabs} role="tablist" aria-label="Secciones del estudio">
+        <nav className={styles.consoleTabs} role="tablist" aria-label={t('ui.studioSections')}>
           {STUDIO_TABS.map((item) => (
             <button
               key={item.id}
@@ -81,15 +83,15 @@ export function ComposerApp() {
               className={`${styles.consoleTab} ${tab === item.id ? styles.consoleTabActive : ''}`}
               onClick={() => setTab(item.id)}
             >
-              {item.label}
+              {t(`ui.${item.key}`)}
             </button>
           ))}
         </nav>
 
         {tab === 'sequencer' && (
-          <div className={styles.workspace} role="tabpanel" aria-label="Secuenciador">
-            <aside className={styles.panel} aria-label="Pistas">
-              <h2>Pistas</h2>
+          <div className={styles.workspace} role="tabpanel" aria-label={t('ui.tabSequencer')}>
+            <aside className={styles.panel} aria-label={t('ui.tracksTitle')}>
+              <h2>{t('ui.tracksTitle')}</h2>
               <TrackPanel
                 song={c.song}
                 activeTrackId={c.activeTrackId}
@@ -111,32 +113,32 @@ export function ComposerApp() {
         )}
 
         {tab === 'generator' && (
-          <section className={styles.panel} role="tabpanel" aria-label="Generador de ideas musicales">
-            <h2>Generar una idea musical</h2>
+          <section className={styles.panel} role="tabpanel" aria-label={t('ui.generatorRegion')}>
+            <h2>{t('ui.generatorTitle')}</h2>
             <SongGenerator c={c} />
           </section>
         )}
 
         {tab === 'arrangement' && (
-          <section className={styles.panel} role="tabpanel" aria-label="Secciones y arreglo">
-            <h2>Secciones y arreglo</h2>
+          <section className={styles.panel} role="tabpanel" aria-label={t('ui.arrangementTitle')}>
+            <h2>{t('ui.arrangementTitle')}</h2>
             <ArrangementPanel c={c} />
           </section>
         )}
 
         {tab === 'export' && (
-          <div className={styles.studio} role="tabpanel" aria-label="Exportación y biblioteca">
-            <section className={styles.panel} aria-label="Canción, compartir y MIDI">
+          <div className={styles.studio} role="tabpanel" aria-label={t('ui.exportRegion')}>
+            <section className={styles.panel} aria-label={t('ui.songShareMidi')}>
               <SongPanel c={c} />
               <QuickExport c={c} />
               <MidiToolbar c={c} />
             </section>
-            <section className={styles.panel} aria-label="Descargar canción">
-              <h2>Descargar tu música</h2>
+            <section className={styles.panel} aria-label={t('ui.downloadRegion')}>
+              <h2>{t('ui.downloadTitle')}</h2>
               <SongDownloads c={c} />
             </section>
-            <section className={styles.panel} aria-label="Biblioteca, guardar y abrir proyectos">
-              <h2>Biblioteca, guardar y abrir proyectos</h2>
+            <section className={styles.panel} aria-label={t('ui.libraryTitle')}>
+              <h2>{t('ui.libraryTitle')}</h2>
               <SongLibrary c={c} />
             </section>
           </div>

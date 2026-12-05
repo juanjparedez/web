@@ -2,6 +2,7 @@
 
 import { forwardRef, useRef, type PointerEvent as ReactPointerEvent } from 'react';
 import { MAX_NOTE_OFFSET, clamp, type ChiptuneNote } from '@/lib/workbench/chiptune';
+import { useComposerText } from '@/components/tools/composer/useComposerText';
 import { tickToX } from './grid';
 import styles from './chiptune.module.css';
 
@@ -63,6 +64,7 @@ interface Props {
  * puntero; si hay notas seleccionadas, solo esas se editan.
  */
 export function NoteLane({ kind, notes, selectedIds, color, stepW, width, onChangeNotes }: Props) {
+  const { t } = useComposerText();
   const lane = LANES[kind];
   const painting = useRef(false);
   const selected = new Set(selectedIds);
@@ -82,7 +84,7 @@ export function NoteLane({ kind, notes, selectedIds, color, stepW, width, onChan
       className={styles.lane}
       style={{ width, height: LANE_H }}
       role="group"
-      aria-label={`Carril de ${lane.label.toLowerCase()}`}
+      aria-label={t('ui.laneOf', { name: t(`ui.laneName_${kind}`).toLowerCase() })}
       onPointerDown={(event) => {
         if (event.button !== 0) return;
         event.currentTarget.setPointerCapture(event.pointerId);
@@ -128,13 +130,16 @@ export const NoteLaneStrip = forwardRef<HTMLDivElement, Props & { onScrollX: (le
   { onScrollX, ...props },
   ref,
 ) {
+  const { t } = useComposerText();
   const lane = LANES[props.kind];
+  const top = props.kind === 'velocity' ? lane.top : t(`ui.laneTop_${props.kind}`);
+  const bottom = props.kind === 'velocity' ? lane.bottom : t(`ui.laneBottom_${props.kind}`);
   return (
     <div className={styles.laneScroll} ref={ref} onScroll={(event) => onScrollX(event.currentTarget.scrollLeft)}>
       <div className={styles.laneLabel}>
-        <span>{lane.top}</span>
-        <strong>{lane.label}</strong>
-        <span>{lane.bottom}</span>
+        <span>{top}</span>
+        <strong>{t(`ui.laneName_${props.kind}`)}</strong>
+        <span>{bottom}</span>
       </div>
       <NoteLane {...props} />
     </div>

@@ -5,6 +5,7 @@ import { NOTE_NAMES } from '@/lib/workbench/noteFreq';
 import { formatDrumPitch, getDrumInfo } from '@/lib/workbench/drumMap';
 import type { MusicalScale } from '@/lib/workbench/chiptuneMusic';
 import { RULER_H } from './grid';
+import { useComposerText } from '@/components/tools/composer/useComposerText';
 import styles from './chiptune.module.css';
 
 interface PianoRollGutterProps {
@@ -20,6 +21,7 @@ const pitchLabel = (pitch: number): string =>
   `${NOTE_NAMES[((pitch % 12) + 12) % 12]}${Math.floor(pitch / 12) - 1}`;
 
 export function PianoRollGutter({ height, rowH, pitches, isDrumTrack, scale, onPreviewPitch }: PianoRollGutterProps) {
+  const { t, drumName, drumShort } = useComposerText();
   return (
     <div className={styles.rollGutter} style={{ height: height + RULER_H }}>
       <div className={styles.rollCorner} style={{ height: RULER_H }} />
@@ -39,10 +41,10 @@ export function PianoRollGutter({ height, rowH, pitches, isDrumTrack, scale, onP
               cursor: onPreviewPitch ? 'pointer' : undefined,
             }}
             onPointerDown={() => onPreviewPitch?.(pitch)}
-            title={drum ? `Click para escuchar: ${drum.name} (MIDI ${pitch})` : `Click para escuchar: ${pitchLabel(pitch)} (MIDI ${pitch})`}
+            title={t('ui.gutterTip', { name: drum ? drumName(pitch, drum.name) : pitchLabel(pitch), pitch })}
           >
             {isDrumTrack
-              ? formatDrumPitch(pitch)
+              ? (drum ? `${drum.icon} ${drumShort(pitch, drum.shortName)}` : formatDrumPitch(pitch))
               : `${scale && pitch % 12 === scale.root ? '● ' : ''}${pitchLabel(pitch)}`}
           </div>
         );

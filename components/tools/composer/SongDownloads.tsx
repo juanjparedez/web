@@ -5,16 +5,15 @@ import { DownloadOutlined } from '@ant-design/icons';
 import { serializeSong } from '@/lib/workbench/chiptune';
 import { downloadBlob } from '@/lib/workbench/download';
 import type { ComposerState } from './useComposerState';
+import { useComposerText } from './useComposerText';
 import styles from './composer.module.css';
 
 export function SongDownloads({ c }: { c: ComposerState }) {
+  const { t } = useComposerText();
   const hasNotes = c.song.tracks.some((track) => track.notes.length > 0);
   return (
     <div className={styles.generator}>
-      <p>
-        WAV y MP3 incluyen una vuelta completa con el volumen y las pistas que escuchás. MIDI permite
-        continuar en otro editor o DAW.
-      </p>
+      <p>{t('ui.dlIntro')}</p>
       <div className={styles.actions}>
         <Button
           icon={<DownloadOutlined aria-hidden="true" />}
@@ -22,17 +21,17 @@ export function SongDownloads({ c }: { c: ComposerState }) {
           disabled={!hasNotes || c.rendering}
           loading={c.rendering}
         >
-          Audio WAV
+          {t('ui.dlWav')}
         </Button>
         <Button
           icon={<DownloadOutlined aria-hidden="true" />}
           onClick={c.exportMp3}
           disabled={!hasNotes || c.rendering}
         >
-          Audio MP3
+          {t('ui.dlMp3')}
         </Button>
         <Button icon={<DownloadOutlined aria-hidden="true" />} onClick={c.exportMidi} disabled={!hasNotes}>
-          MIDI
+          {t('ui.dlMidi')}
         </Button>
         <Button
           onClick={() =>
@@ -43,18 +42,21 @@ export function SongDownloads({ c }: { c: ComposerState }) {
             )
           }
         >
-          Proyecto editable (.json)
+          {t('ui.dlProject')}
         </Button>
         <Button onClick={c.exportDevice} disabled={!hasNotes}>
-          Para parlante HIOS
+          {t('ui.dlSpeaker')}
         </Button>
       </div>
       <span className={styles.hint}>
-        El proyecto conserva timbres y secciones. El archivo <code>.device.json</code> se carga vía HTTP al{' '}
-        <Link href="/projects/speaker" style={{ color: 'var(--accent-primary)', textDecoration: 'underline' }}>
-          HIOS Speaker (ESP32)
-        </Link>{' '}
-        para reproducir por hardware I2S.
+        {t.rich('ui.dlHint', {
+          code: (chunks) => <code>{chunks}</code>,
+          link: (chunks) => (
+            <Link href="/projects/speaker" style={{ color: 'var(--accent-primary)', textDecoration: 'underline' }}>
+              {chunks}
+            </Link>
+          ),
+        })}
       </span>
     </div>
   );

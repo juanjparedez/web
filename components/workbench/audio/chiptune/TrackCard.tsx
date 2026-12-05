@@ -2,6 +2,7 @@
 import { Tag } from 'antd';
 import { INSTRUMENTS, type ChiptuneTrack } from '@/lib/workbench/chiptune';
 import { SAMPLED_SOUNDS } from '@/lib/workbench/sampledSounds';
+import { useComposerText } from '@/components/tools/composer/useComposerText';
 import styles from './chiptune.module.css';
 
 interface Props {
@@ -13,6 +14,8 @@ interface Props {
 }
 
 export function TrackCard({ track, isActive, onActivate, onMute, onSolo }: Props) {
+  const { t, instrument, sound, defaultName } = useComposerText();
+  const name = defaultName(track.name);
   const meta = INSTRUMENTS[track.instrument];
   return (
     <div
@@ -27,13 +30,13 @@ export function TrackCard({ track, isActive, onActivate, onMute, onSolo }: Props
         }
       }}
       aria-pressed={isActive}
-      aria-label={`Pista ${track.name}`}
+      aria-label={t('ui.trackAria', { name })}
       style={{ borderLeftColor: meta.color }}
     >
       <div className={styles.trackCardInfo}>
         <div className={styles.trackCardHeader}>
           <span className={styles.trackDot} style={{ backgroundColor: meta.color }} />
-          <strong className={styles.trackCardTitle}>{track.name}</strong>
+          <strong className={styles.trackCardTitle}>{name}</strong>
           <Tag
             style={{
               margin: 0,
@@ -45,13 +48,13 @@ export function TrackCard({ track, isActive, onActivate, onMute, onSolo }: Props
               background: `color-mix(in srgb, ${meta.color} 12%, transparent)`,
             }}
           >
-            {track.sound ? SAMPLED_SOUNDS[track.sound].label : meta.label}
+            {track.sound ? sound(track.sound, SAMPLED_SOUNDS[track.sound].label) : instrument(track.instrument, meta.label)}
           </Tag>
         </div>
         <span className={styles.trackCardMeta}>
-          {track.notes.length} {track.notes.length === 1 ? 'nota' : 'notas'}
-          {track.muted ? ' · silenciada' : ''}
-          {track.solo ? ' · solo' : ''}
+          {t('ui.noteCount', { count: track.notes.length })}
+          {track.muted ? t('ui.mutedSuffix') : ''}
+          {track.solo ? t('ui.soloSuffix') : ''}
         </span>
       </div>
       <div className={styles.trackQuickBtns} onClick={(e) => e.stopPropagation()}>
@@ -59,8 +62,8 @@ export function TrackCard({ track, isActive, onActivate, onMute, onSolo }: Props
           type="button"
           className={`${styles.quickBtn} ${track.solo ? styles.quickBtnSoloActive : ''}`}
           onClick={() => onSolo(track.id)}
-          title="Solo"
-          aria-label={`Solo ${track.name}`}
+          title={t('ui.soloTitle')}
+          aria-label={t('ui.soloAria', { name })}
         >
           S
         </button>
@@ -68,8 +71,8 @@ export function TrackCard({ track, isActive, onActivate, onMute, onSolo }: Props
           type="button"
           className={`${styles.quickBtn} ${track.muted ? styles.quickBtnMuteActive : ''}`}
           onClick={() => onMute(track.id)}
-          title={track.muted ? 'Activar sonido' : 'Silenciar'}
-          aria-label={`Silenciar ${track.name}`}
+          title={track.muted ? t('ui.unmute') : t('ui.mute')}
+          aria-label={t('ui.muteAria', { name })}
         >
           M
         </button>
