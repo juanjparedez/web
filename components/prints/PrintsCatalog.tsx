@@ -8,6 +8,7 @@ import { myPrints, recommendedPrints, printRepos, printProjectMeta, type PrintMo
 import { WIRING_GUIDE_SLUGS } from '@/config/pinouts/guides';
 import { PrinterOutlined, LinkOutlined, DownloadOutlined, CloseOutlined } from '@ant-design/icons';
 import { StlViewerLazy } from './StlViewerLazy';
+import { usePrintText } from './usePrintText';
 
 /** Clave interna para las piezas sin proyecto asignado. */
 const LOOSE_GROUP = '__loose__';
@@ -29,6 +30,7 @@ export function PrintsCatalog() {
   const locale = useLocale();
   const t = useTranslations('Header.sections');
   const tp = useTranslations('Prints');
+  const pt = usePrintText();
   const accent = 'var(--hios-accent)';
   const accentText = 'var(--accent-text)';
   const textColor = 'var(--hios-text)';
@@ -87,14 +89,14 @@ export function PrintsCatalog() {
   const ModelCard = ({ m }: { m: PrintModel }) => {
     const head = (
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
-        <span style={{ color: textColor, fontWeight: 600, fontSize: 15 }}>{m.name}</span>
-        {m.category ? <span style={categoryStyle}>{m.category}</span> : <span style={chipStyle}>{m.source}</span>}
+        <span style={{ color: textColor, fontWeight: 600, fontSize: 15 }}>{pt.name(m)}</span>
+        {m.category ? <span style={categoryStyle}>{pt.category(m.category)}</span> : <span style={chipStyle}>{pt.source(m.source)}</span>}
       </div>
     );
     const meta = (
       <>
-        {m.author && <div style={{ color: muted, fontSize: 12, marginTop: 4 }}>por {m.author}</div>}
-        <p style={{ color: secondary, fontSize: 14, lineHeight: 1.6, margin: '10px 0 0' }}>{m.description}</p>
+        {m.author && <div style={{ color: muted, fontSize: 12, marginTop: 4 }}>{pt.author(m.author)}</div>}
+        <p style={{ color: secondary, fontSize: 14, lineHeight: 1.6, margin: '10px 0 0' }}>{pt.description(m)}</p>
       </>
     );
 
@@ -200,7 +202,7 @@ export function PrintsCatalog() {
                     {isLoose ? tp('otherParts') : (meta?.name ?? groupKey.toUpperCase())}
                   </h2>
                   <p style={{ color: secondary, fontSize: 14, lineHeight: 1.6, margin: 0, maxWidth: 620 }}>
-                    {isLoose ? tp('otherPartsBlurb') : (meta?.blurb ?? '')}
+                    {isLoose ? tp('otherPartsBlurb') : pt.blurb(groupKey, meta)}
                   </p>
                   {!isLoose && (
                     <div style={{ display: 'flex', gap: 20, marginTop: 12, flexWrap: 'wrap' }}>
@@ -271,7 +273,7 @@ export function PrintsCatalog() {
               }}
             >
               <span style={{ color: textColor, fontWeight: 600, fontSize: 15 }}>{r.name}</span>
-              <p style={{ color: secondary, fontSize: 14, lineHeight: 1.6, margin: '8px 0 0' }}>{r.description}</p>
+              <p style={{ color: secondary, fontSize: 14, lineHeight: 1.6, margin: '8px 0 0' }}>{pt.repo(r)}</p>
             </a>
           ))}
         </div>
@@ -313,7 +315,7 @@ export function PrintsCatalog() {
                 borderBottom: cardBorder,
               }}
             >
-              <span style={{ color: textColor, fontWeight: 600, fontSize: 15 }}>{active.name}</span>
+              <span style={{ color: textColor, fontWeight: 600, fontSize: 15 }}>{pt.name(active)}</span>
               <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                 <a
                   href={active.file}
@@ -341,7 +343,7 @@ export function PrintsCatalog() {
               </div>
             </div>
             <div style={{ position: 'relative', flex: 1, minHeight: 0 }}>
-              <StlViewerLazy url={active.file} name={active.name} />
+              <StlViewerLazy url={active.file} name={pt.name(active)} />
             </div>
           </div>
         </div>

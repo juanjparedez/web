@@ -5564,7 +5564,86 @@
         "whereToFind": "Dónde buscar modelos",
         "download": "Descargar",
         "close": "Cerrar",
-        "project": "PROYECTO"
+        "project": "PROYECTO",
+        "models": {
+            "box": {
+                "name": "Carcasa — paredes",
+                "description": "Marco perimetral (paredes) de la carcasa, 110×160×30 mm, con ventilación en panal en dos caras. Diseño propio."
+            },
+            "tapa-superior": {
+                "name": "Tapa superior — cara de teclas",
+                "description": "Placa superior con los recortes cuadrados de las teclas, 110×160 mm × 2.5 mm de espesor. Diseño propio."
+            },
+            "front_plate": {
+                "name": "Placa perforada",
+                "description": "Placa fina con una grilla de agujeros redondos, 110×160 mm × 2.5 mm. Diseño propio."
+            },
+            "display-case": {
+                "name": "Marco de la pantalla",
+                "description": "Marco / bisel legado para un módulo ILI9488 de 110×61 mm identificado como 3.5\". Comparar medidas."
+            },
+            "display-case_1": {
+                "name": "Retén de pantalla — marco en U",
+                "description": "Marco abierto en U legado, 110×61 mm × 5 mm. Comparar medidas antes de imprimir."
+            },
+            "Body1": {
+                "name": "Soporte en L — agujero redondo",
+                "description": "Escuadra en L con un agujero redondo y dos tornillos en la base, 30×34×18 mm. Diseño propio."
+            },
+            "Body2": {
+                "name": "Soporte en L — agujero cuadrado",
+                "description": "Escuadra en L con un agujero cuadrado — variante del soporte anterior, 30×34×18 mm. Diseño propio."
+            },
+            "btdac-enclosure-base": {
+                "name": "Gabinete — base",
+                "description": "Caja inferior con postes de montaje y separador para el pack de batería 2S (105×65×26 mm). Diseño propio."
+            },
+            "btdac-enclosure-lid": {
+                "name": "Tapa superior con bisel LED",
+                "description": "Tapa superior con reborde interno a presión y apertura para el LED RGB indicador de estado (105×65×3 mm). Diseño propio."
+            },
+            "btdac-pcm5102-mount": {
+                "name": "Bandeja de montaje PCM5102",
+                "description": "Bandeja soporte para fijar el módulo DAC PCM5102 y aislar los pines soldados (46×32×6 mm). Diseño propio."
+            },
+            "speaker-cabinet-base": {
+                "name": "Gabinete acústico estéreo",
+                "description": "Cuerpo del parlante con tabique divisorio acústico entre canales izquierdo y derecho (135×75×60 mm). Diseño propio."
+            },
+            "speaker-front-baffle": {
+                "name": "Bafle frontal — doble parlante y LCD",
+                "description": "Panel frontal con rejillas circulares para parlantes de 40 mm y marco para display LCD 16×2 (135×75×4 mm). Diseño propio."
+            },
+            "speaker-back-plate": {
+                "name": "Tapa posterior para puertos",
+                "description": "Panel trasero con aberturas para conector de carga USB-C y switch de alimentación general (135×75×3 mm). Diseño propio."
+            },
+            "gridfinity": {
+                "name": "Gridfinity",
+                "description": "Sistema modular de recipientes y bases para organizar herramientas, tornillos y piezas."
+            }
+        },
+        "projects": {
+            "pad": "Carcasa, tapas y soportes del HIOS PAD. Compará las medidas con la revisión de tu montaje antes de imprimir.",
+            "btdac": "Gabinete compacto, bandeja para PCM5102 y tapa con bisel para el LED RGB del receptor Bluetooth.",
+            "speaker": "Gabinete acústico estéreo, bafle frontal para doble parlante y marco para display LCD 16×2."
+        },
+        "repos": {
+            "printables": "Repositorio de Prusa con modelos y perfiles de impresión compartidos por la comunidad.",
+            "thingiverse": "Catálogo de modelos 3D publicados por la comunidad.",
+            "makerworld": "Repositorio de Bambu Lab con modelos y perfiles de impresión.",
+            "thangs": "Buscador de modelos 3D con búsqueda geométrica entre múltiples fuentes.",
+            "cults3d": "Marketplace con modelos gratis y de pago, con foco en diseño."
+        },
+        "categories": {
+            "carcasa": "carcasa",
+            "soporte": "soporte"
+        },
+        "sources": {
+            "Propio": "Propio",
+            "Sitio": "Sitio"
+        },
+        "by": "por {author}"
     },
     "A11y": {
         "prevImage": "Imagen anterior",

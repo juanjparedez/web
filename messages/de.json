@@ -5564,7 +5564,86 @@
         "whereToFind": "Wo du Modelle findest",
         "download": "Herunterladen",
         "close": "Schließen",
-        "project": "PROJEKT"
+        "project": "PROJEKT",
+        "models": {
+            "box": {
+                "name": "Gehäuse — Wände",
+                "description": "Umlaufender Rahmen (Wände) des Gehäuses, 110×160×30 mm, mit Wabenbelüftung auf zwei Seiten. Eigenes Design."
+            },
+            "tapa-superior": {
+                "name": "Obere Abdeckung — Tastenseite",
+                "description": "Obere Platte mit den quadratischen Tastenausschnitten, 110×160 mm, 2,5 mm dick. Eigenes Design."
+            },
+            "front_plate": {
+                "name": "Lochplatte",
+                "description": "Dünne Platte mit einem Raster runder Löcher, 110×160 mm × 2,5 mm. Eigenes Design."
+            },
+            "display-case": {
+                "name": "Displayrahmen",
+                "description": "Älterer Rahmen / Blende für ein ILI9488-Modul mit 110×61 mm, als 3,5\" gekennzeichnet. Maße vergleichen."
+            },
+            "display-case_1": {
+                "name": "Displayhalter — U-Rahmen",
+                "description": "Älterer offener U-Rahmen, 110×61 mm × 5 mm. Maße vor dem Drucken vergleichen."
+            },
+            "Body1": {
+                "name": "L-Winkel — rundes Loch",
+                "description": "L-Winkel mit rundem Loch und zwei Schrauben an der Basis, 30×34×18 mm. Eigenes Design."
+            },
+            "Body2": {
+                "name": "L-Winkel — quadratisches Loch",
+                "description": "L-Winkel mit quadratischem Loch — Variante des vorherigen Winkels, 30×34×18 mm. Eigenes Design."
+            },
+            "btdac-enclosure-base": {
+                "name": "Gehäuse — Unterteil",
+                "description": "Untere Box mit Montagepfosten und Abstandshalter für den 2S-Akkupack (105×65×26 mm). Eigenes Design."
+            },
+            "btdac-enclosure-lid": {
+                "name": "Obere Abdeckung mit LED-Blende",
+                "description": "Obere Abdeckung mit innerem Klemmrand und Öffnung für die RGB-Status-LED (105×65×3 mm). Eigenes Design."
+            },
+            "btdac-pcm5102-mount": {
+                "name": "PCM5102-Montageschale",
+                "description": "Trägerschale zur Befestigung des PCM5102-DAC-Moduls und zur Isolierung der gelöteten Pins (46×32×6 mm). Eigenes Design."
+            },
+            "speaker-cabinet-base": {
+                "name": "Akustisches Stereogehäuse",
+                "description": "Lautsprecherkörper mit akustischer Trennwand zwischen linkem und rechtem Kanal (135×75×60 mm). Eigenes Design."
+            },
+            "speaker-front-baffle": {
+                "name": "Frontbaffle — Doppellautsprecher und LCD",
+                "description": "Frontplatte mit runden Gittern für 40-mm-Lautsprecher und Rahmen für ein 16×2-LCD (135×75×4 mm). Eigenes Design."
+            },
+            "speaker-back-plate": {
+                "name": "Rückplatte für Anschlüsse",
+                "description": "Rückwand mit Öffnungen für den USB-C-Ladeanschluss und den Hauptschalter (135×75×3 mm). Eigenes Design."
+            },
+            "gridfinity": {
+                "name": "Gridfinity",
+                "description": "Modulares System aus Behältern und Grundplatten zum Ordnen von Werkzeugen, Schrauben und Teilen."
+            }
+        },
+        "projects": {
+            "pad": "Gehäuse, Abdeckungen und Halterungen für das HIOS PAD. Vergleiche die Maße vor dem Drucken mit der Revision deines Aufbaus.",
+            "btdac": "Kompaktes Gehäuse, eine Schale für den PCM5102 und eine Abdeckung mit Blende für die RGB-LED des Bluetooth-Empfängers.",
+            "speaker": "Akustisches Stereogehäuse, ein Frontbaffle für zwei Lautsprecher und ein Rahmen für ein 16×2-LCD."
+        },
+        "repos": {
+            "printables": "Prusas Repository mit Community-Modellen und Druckprofilen.",
+            "thingiverse": "Katalog von 3D-Modellen, die von der Community veröffentlicht wurden.",
+            "makerworld": "Bambu Labs Repository mit Modellen und Druckprofilen.",
+            "thangs": "Suchmaschine für 3D-Modelle mit geometrischer Suche über mehrere Quellen.",
+            "cults3d": "Marktplatz mit kostenlosen und kostenpflichtigen Modellen, mit Schwerpunkt auf Design."
+        },
+        "categories": {
+            "carcasa": "Gehäuse",
+            "soporte": "Halterung"
+        },
+        "sources": {
+            "Propio": "Eigene",
+            "Sitio": "Website"
+        },
+        "by": "von {author}"
     },
     "A11y": {
         "prevImage": "Vorheriges Bild",

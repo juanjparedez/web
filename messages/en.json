@@ -5564,7 +5564,86 @@
         "whereToFind": "Where to find models",
         "download": "Download",
         "close": "Close",
-        "project": "PROJECT"
+        "project": "PROJECT",
+        "models": {
+            "box": {
+                "name": "Enclosure — walls",
+                "description": "Perimeter frame (walls) of the enclosure, 110×160×30 mm, with honeycomb ventilation on two sides. Own design."
+            },
+            "tapa-superior": {
+                "name": "Top cover — key face",
+                "description": "Top plate with the square key cutouts, 110×160 mm × 2.5 mm thick. Own design."
+            },
+            "front_plate": {
+                "name": "Perforated plate",
+                "description": "Thin plate with a grid of round holes, 110×160 mm × 2.5 mm. Own design."
+            },
+            "display-case": {
+                "name": "Display frame",
+                "description": "Legacy frame / bezel for an ILI9488 module of 110×61 mm identified as 3.5\". Compare measurements."
+            },
+            "display-case_1": {
+                "name": "Display retainer — U frame",
+                "description": "Legacy open U-shaped frame, 110×61 mm × 5 mm. Compare measurements before printing."
+            },
+            "Body1": {
+                "name": "L bracket — round hole",
+                "description": "L-shaped bracket with a round hole and two screws on the base, 30×34×18 mm. Own design."
+            },
+            "Body2": {
+                "name": "L bracket — square hole",
+                "description": "L-shaped bracket with a square hole — a variant of the previous bracket, 30×34×18 mm. Own design."
+            },
+            "btdac-enclosure-base": {
+                "name": "Enclosure — base",
+                "description": "Lower box with mounting posts and a spacer for the 2S battery pack (105×65×26 mm). Own design."
+            },
+            "btdac-enclosure-lid": {
+                "name": "Top cover with LED bezel",
+                "description": "Top cover with an inner snap-fit lip and an opening for the RGB status LED (105×65×3 mm). Own design."
+            },
+            "btdac-pcm5102-mount": {
+                "name": "PCM5102 mounting tray",
+                "description": "Support tray to fix the PCM5102 DAC module and insulate the soldered pins (46×32×6 mm). Own design."
+            },
+            "speaker-cabinet-base": {
+                "name": "Stereo acoustic cabinet",
+                "description": "Speaker body with an acoustic divider between the left and right channels (135×75×60 mm). Own design."
+            },
+            "speaker-front-baffle": {
+                "name": "Front baffle — dual speaker and LCD",
+                "description": "Front panel with circular grilles for 40 mm speakers and a frame for a 16×2 LCD (135×75×4 mm). Own design."
+            },
+            "speaker-back-plate": {
+                "name": "Rear plate for ports",
+                "description": "Rear panel with openings for the USB-C charging connector and the main power switch (135×75×3 mm). Own design."
+            },
+            "gridfinity": {
+                "name": "Gridfinity",
+                "description": "Modular system of containers and baseplates to organize tools, screws and parts."
+            }
+        },
+        "projects": {
+            "pad": "Enclosure, covers and brackets for the HIOS PAD. Compare the measurements with your build revision before printing.",
+            "btdac": "Compact case, a tray for the PCM5102 and a cover with a bezel for the Bluetooth receiver’s RGB LED.",
+            "speaker": "Stereo acoustic cabinet, a front baffle for dual speakers and a frame for a 16×2 LCD display."
+        },
+        "repos": {
+            "printables": "Prusa’s repository of community-shared models and print profiles.",
+            "thingiverse": "Catalog of 3D models published by the community.",
+            "makerworld": "Bambu Lab’s repository of models and print profiles.",
+            "thangs": "3D model search engine with geometric search across multiple sources.",
+            "cults3d": "Marketplace with free and paid models, focused on design."
+        },
+        "categories": {
+            "carcasa": "enclosure",
+            "soporte": "bracket"
+        },
+        "sources": {
+            "Propio": "Own",
+            "Sitio": "Website"
+        },
+        "by": "by {author}"
     },
     "A11y": {
         "prevImage": "Previous image",

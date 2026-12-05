@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
+import { usePrintText } from '@/components/prints/usePrintText';
 import { DownloadOutlined, ExportOutlined } from '@ant-design/icons';
 import { StlViewerLazy } from '@/components/prints/StlViewerLazy';
 import type { PrintModel } from '@/config/prints';
@@ -18,6 +19,7 @@ interface External3dLink {
  */
 export function ProjectPrintsShowcase({ prints, externalLinks = [] }: { prints: PrintModel[]; externalLinks?: External3dLink[] }) {
   const t = useTranslations('ProjectDetail');
+  const pt = usePrintText();
   const keyOf = (item: PrintModel) => item.file ?? item.name;
   const [selected, setSelected] = useState(prints[0] ? keyOf(prints[0]) : '');
   const active = prints.find((item) => keyOf(item) === selected) ?? prints[0];
@@ -28,7 +30,7 @@ export function ProjectPrintsShowcase({ prints, externalLinks = [] }: { prints: 
     <div className={styles.layout} data-prints>
       {active.file ? (
         <div className={styles.viewer}>
-          <StlViewerLazy key={active.file} url={active.file} name={active.name} />
+          <StlViewerLazy key={active.file} url={active.file} name={pt.name(active)} />
         </div>
       ) : null}
       <ol className={styles.list} aria-label={t('printable_parts')}>
@@ -40,9 +42,9 @@ export function ProjectPrintsShowcase({ prints, externalLinks = [] }: { prints: 
                 aria-pressed={current}>
                 <span className={styles.num}>{i + 1}</span>
                 <span className={styles.body}>
-                  <strong>{item.name}</strong>
+                  <strong>{pt.name(item)}</strong>
                   <span className={styles.meta}>{fileName(item)}{item.fileKB ? ` · ${item.fileKB} KB` : ''}</span>
-                  <span className={styles.desc}>{item.description}</span>
+                  <span className={styles.desc}>{pt.description(item)}</span>
                 </span>
               </button>
               {item.file ? (

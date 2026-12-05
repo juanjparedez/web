@@ -5564,7 +5564,86 @@
         "whereToFind": "Dove trovare modelli",
         "download": "Scarica",
         "close": "Chiudi",
-        "project": "PROGETTO"
+        "project": "PROGETTO",
+        "models": {
+            "box": {
+                "name": "Scocca — pareti",
+                "description": "Telaio perimetrale (pareti) della scocca, 110×160×30 mm, con ventilazione a nido d’ape su due lati. Design originale."
+            },
+            "tapa-superior": {
+                "name": "Coperchio superiore — lato tasti",
+                "description": "Piastra superiore con i ritagli quadrati dei tasti, 110×160 mm, spessore 2,5 mm. Design originale."
+            },
+            "front_plate": {
+                "name": "Piastra forata",
+                "description": "Piastra sottile con una griglia di fori rotondi, 110×160 mm × 2,5 mm. Design originale."
+            },
+            "display-case": {
+                "name": "Cornice del display",
+                "description": "Cornice / mascherina precedente per un modulo ILI9488 da 110×61 mm indicato come 3,5\". Confronta le misure."
+            },
+            "display-case_1": {
+                "name": "Fermo del display — cornice a U",
+                "description": "Cornice aperta a U precedente, 110×61 mm × 5 mm. Confronta le misure prima di stampare."
+            },
+            "Body1": {
+                "name": "Staffa a L — foro tondo",
+                "description": "Staffa a L con un foro tondo e due viti sulla base, 30×34×18 mm. Design originale."
+            },
+            "Body2": {
+                "name": "Staffa a L — foro quadrato",
+                "description": "Staffa a L con un foro quadrato — variante della staffa precedente, 30×34×18 mm. Design originale."
+            },
+            "btdac-enclosure-base": {
+                "name": "Contenitore — base",
+                "description": "Scatola inferiore con perni di montaggio e distanziatore per il pacco batterie 2S (105×65×26 mm). Design originale."
+            },
+            "btdac-enclosure-lid": {
+                "name": "Coperchio superiore con bordo per LED",
+                "description": "Coperchio superiore con bordo interno a pressione e apertura per il LED RGB di stato (105×65×3 mm). Design originale."
+            },
+            "btdac-pcm5102-mount": {
+                "name": "Vassoio di montaggio PCM5102",
+                "description": "Vassoio di supporto per fissare il modulo DAC PCM5102 e isolare i pin saldati (46×32×6 mm). Design originale."
+            },
+            "speaker-cabinet-base": {
+                "name": "Cassa acustica stereo",
+                "description": "Corpo dello speaker con divisorio acustico tra i canali sinistro e destro (135×75×60 mm). Design originale."
+            },
+            "speaker-front-baffle": {
+                "name": "Baffle frontale — doppio altoparlante e LCD",
+                "description": "Pannello frontale con griglie circolari per altoparlanti da 40 mm e cornice per un display LCD 16×2 (135×75×4 mm). Design originale."
+            },
+            "speaker-back-plate": {
+                "name": "Piastra posteriore per le porte",
+                "description": "Pannello posteriore con aperture per il connettore di ricarica USB-C e l’interruttore generale (135×75×3 mm). Design originale."
+            },
+            "gridfinity": {
+                "name": "Gridfinity",
+                "description": "Sistema modulare di contenitori e basi per organizzare utensili, viti e pezzi."
+            }
+        },
+        "projects": {
+            "pad": "Scocca, coperchi e supporti dell’HIOS PAD. Confronta le misure con la revisione del tuo montaggio prima di stampare.",
+            "btdac": "Contenitore compatto, vassoio per il PCM5102 e coperchio con bordo per il LED RGB del ricevitore Bluetooth.",
+            "speaker": "Cassa acustica stereo, baffle frontale per doppio altoparlante e cornice per un display LCD 16×2."
+        },
+        "repos": {
+            "printables": "Repository di Prusa con modelli e profili di stampa condivisi dalla community.",
+            "thingiverse": "Catalogo di modelli 3D pubblicati dalla community.",
+            "makerworld": "Repository di Bambu Lab con modelli e profili di stampa.",
+            "thangs": "Motore di ricerca di modelli 3D con ricerca geometrica su più fonti.",
+            "cults3d": "Marketplace con modelli gratuiti e a pagamento, orientato al design."
+        },
+        "categories": {
+            "carcasa": "scocca",
+            "soporte": "supporto"
+        },
+        "sources": {
+            "Propio": "Originale",
+            "Sitio": "Sito"
+        },
+        "by": "di {author}"
     },
     "A11y": {
         "prevImage": "Immagine precedente",
