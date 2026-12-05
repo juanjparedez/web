@@ -8,11 +8,13 @@ import { lettersUpTo, pickOther, prettyCode } from './treeLevels';
 import { useDrillScore } from './useDrillScore';
 import { useMorsePlayer } from './useMorsePlayer';
 import s from './morse.module.css';
+import { useRadioText } from '../ui/useRadioText';
 
 type Mode = 'explore' | 'challenge';
 
 /** Tree trainer: free exploration, or "find this letter" challenges built with dot and dash. */
 export function TreeExplorer() {
+  const tr = useRadioText();
   const [mode, setMode] = useState<Mode>('explore');
   const [depth, setDepth] = useState(2);
   const [code, setCode] = useState('');
@@ -44,36 +46,36 @@ export function TreeExplorer() {
     play(MORSE[target]);
   };
 
-  const readout = code ? `${prettyCode(code)} = ${morseToText(code) || '?'}` : 'Empezá desde ◆';
+  const readout = code ? `${prettyCode(code)} = ${morseToText(code) || '?'}` : tr('Empezá desde ◆');
   return (
     <div className={s.trainer}>
-      <div className={s.segmented} role="group" aria-label="Modo">
-        <button type="button" aria-pressed={mode === 'explore'} onClick={() => switchMode('explore')}>Explorar</button>
-        <button type="button" aria-pressed={mode === 'challenge'} onClick={() => switchMode('challenge')}>Desafío</button>
+      <div className={s.segmented} role="group" aria-label={tr('Modo')}>
+        <button type="button" aria-pressed={mode === 'explore'} onClick={() => switchMode('explore')}>{tr('Explorar')}</button>
+        <button type="button" aria-pressed={mode === 'challenge'} onClick={() => switchMode('challenge')}>{tr('Desafío')}</button>
       </div>
       {mode === 'challenge' ? <DrillBar depth={depth} setDepth={changeDepth} ok={score.ok} tries={score.tries} streak={score.streak} /> : null}
       <div className={s.stage}>
         <div className={s.prompt}>
-          <span>{mode === 'explore' ? 'Tu recorrido' : 'Llegá a la letra'}</span>
+          <span>{tr(mode === 'explore' ? 'Tu recorrido' : 'Llegá a la letra')}</span>
           <strong>{mode === 'explore' ? morseToText(code) || '—' : target}</strong>
-          <output aria-live="polite">{mode === 'explore' ? readout : solved ? `✓ ${target} = ${prettyCode(MORSE[target])}` : Object.keys(marks).length ? `✗ ${target} es ${prettyCode(MORSE[target])}` : prettyCode(code) || 'Empezá desde ◆'}</output>
+          <output aria-live="polite">{mode === 'explore' ? readout : solved ? `✓ ${target} = ${prettyCode(MORSE[target])}` : Object.keys(marks).length ? tr.msg('dyn.treeWrong', { letter: target, code: prettyCode(MORSE[target]) }) : prettyCode(code) || tr('Empezá desde ◆')}</output>
         </div>
         <div className={s.keys}>
-          <button type="button" disabled={!canGrow('.')} onClick={() => grow('.')}><b>·</b>Punto</button>
-          <button type="button" disabled={!canGrow('-')} onClick={() => grow('-')}><b>−</b>Raya</button>
+          <button type="button" disabled={!canGrow('.')} onClick={() => grow('.')}><b>·</b>{tr('Punto')}</button>
+          <button type="button" disabled={!canGrow('-')} onClick={() => grow('-')}><b>−</b>{tr('Raya')}</button>
         </div>
         <div className={s.actions}>
-          {mode === 'challenge' && !Object.keys(marks).length ? <button type="button" className={s.primary} disabled={!code} onClick={check}>Comprobar</button> : null}
-          {mode === 'challenge' && Object.keys(marks).length ? <button type="button" className={s.primary} onClick={() => newTarget()}>Siguiente letra</button> : null}
-          <button type="button" disabled={!code} onClick={() => play(code)}>Escuchar</button>
-          <button type="button" disabled={!code} onClick={() => { setCode(''); if (!solved) setMarks({}); }}>Volver al inicio</button>
+          {mode === 'challenge' && !Object.keys(marks).length ? <button type="button" className={s.primary} disabled={!code} onClick={check}>{tr('Comprobar')}</button> : null}
+          {mode === 'challenge' && Object.keys(marks).length ? <button type="button" className={s.primary} onClick={() => newTarget()}>{tr('Siguiente letra')}</button> : null}
+          <button type="button" disabled={!code} onClick={() => play(code)}>{tr('Escuchar')}</button>
+          <button type="button" disabled={!code} onClick={() => { setCode(''); if (!solved) setMarks({}); }}>{tr('Volver al inicio')}</button>
         </div>
       </div>
       <MorseTree code={code} choose={mode === 'explore' ? choose : (letter) => { if (!Object.keys(marks).length) { setCode(MORSE[letter]); } }}
         marks={marks} depth={mode === 'explore' ? 4 : depth} hideLetters={mode === 'challenge' && !Object.keys(marks).length} />
-      <p className={s.tip}>{mode === 'explore'
+      <p className={s.tip}>{tr(mode === 'explore'
         ? 'Izquierda es punto, derecha es raya. Tocá una letra del árbol o armá el camino con Punto y Raya: cada paso suena.'
-        : 'Las letras del árbol están ocultas. Armá el camino de memoria (o tocá la rama) y comprobá; al responder se revela el árbol.'}</p>
+        : 'Las letras del árbol están ocultas. Armá el camino de memoria (o tocá la rama) y comprobá; al responder se revela el árbol.')}</p>
     </div>
   );
 }

@@ -87,6 +87,7 @@
     "test:discovery": "node --experimental-strip-types scripts/discovery-selftest.ts",
     "test:radio": "node --experimental-strip-types scripts/radio-selftest.ts",
     "test:spectrum": "node --experimental-strip-types scripts/spectrum-selftest.ts",
+    "test:radio-ui": "node --experimental-strip-types scripts/radio-ui-selftest.ts",
     "radio:pdf": "node scripts/radio-pdf.cjs"
   },
   "dependencies": {

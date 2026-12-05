@@ -7,6 +7,7 @@ import { RangeField } from '../ui/RangeField';
 import { useAnimationTime, toPath } from '../ui/useAnimationTime';
 import { si, meters, fmt } from '../ui/format';
 import styles from '../radio.module.css';
+import { useRadioText } from '../ui/useRadioText';
 
 const W = 600; const H = 240;
 
@@ -23,6 +24,7 @@ function compare(lambda: number): string {
 
 /** Onda senoidal: frecuencia, período, λ y valores pico / pico a pico / RMS. */
 export function WaveLab() {
+  const tr = useRadioText();
   const [f, setF] = useState(7.1e6);
   const [vpk, setVpk] = useState(1);
   const t = useAnimationTime();
@@ -35,7 +37,7 @@ export function WaveLab() {
   return (
     <Instrument badge="λ = c/f" title="Frecuencia, período y longitud de onda" hint="La pantalla muestra siempre 2 ciclos. Cambiá la frecuencia y mirá cuánto mide un ciclo en el espacio.">
       <Screen>
-        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Onda de ${si(f, 'Hz')} con λ de ${meters(lambda)}`}>
+        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={tr.msg('dyn.waveOf', { f: si(f, 'Hz'), l: meters(lambda) })}>
           <ScopeGrid w={W} h={H} />
           <line x1={0} x2={W} y1={rmsY} y2={rmsY} stroke="var(--trace-4)" strokeDasharray="6 6" />
           <text x={6} y={rmsY - 4} className={styles.svgLabel} fill="var(--trace-4)">RMS {fmt(peakToRms(vpk))} V</text>

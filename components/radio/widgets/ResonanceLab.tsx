@@ -7,12 +7,14 @@ import { RangeField } from '../ui/RangeField';
 import { toPath } from '../ui/useAnimationTime';
 import { si, fmt } from '../ui/format';
 import styles from '../radio.module.css';
+import { useRadioText } from '../ui/useRadioText';
 
 const W = 600; const H = 240;
 type Kind = 'parallel' | 'series';
 
 /** Circuito tanque: curva de selectividad, Q y ancho de banda a -3 dB. */
 export function ResonanceLab() {
+  const tr = useRadioText();
   const [f0, setF0] = useState(7.1e6);
   const [q, setQ] = useState(50);
   const [kind, setKind] = useState<Kind>('parallel');
@@ -30,7 +32,7 @@ export function ResonanceLab() {
       : 'LC serie: en f₀ la impedancia es mínima y deja pasar esa frecuencia. Misma curva de selectividad.'}>
       <Chips label="Tipo de circuito" value={kind} onChange={setKind} options={[{ value: 'parallel', label: 'Tanque paralelo' }, { value: 'series', label: 'LC serie' }]} />
       <Screen>
-        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Curva de resonancia, ancho de banda ${si(bw, 'Hz')}`}>
+        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={tr.msg('dyn.resonanceCurve', { bw: si(bw, 'Hz') })}>
           <rect x={xAt(edges.low)} y={10} width={Math.max(1, xAt(edges.high) - xAt(edges.low))} height={H - 30} fill="rgba(34,211,238,0.12)" />
           <line x1={0} x2={W} y1={y3} y2={y3} stroke="var(--trace-4)" strokeDasharray="5 5" />
           <text x={8} y={y3 - 6} className={styles.svgLabel} fill="var(--trace-4)">-3 dB</text>

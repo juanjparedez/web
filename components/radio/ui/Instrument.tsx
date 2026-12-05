@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import styles from '../radio.module.css';
+import { useRadioText } from './useRadioText';
 
 interface InstrumentProps {
   badge: string;
@@ -10,13 +11,14 @@ interface InstrumentProps {
 
 /** Chasis común de todos los widgets interactivos de la guía. */
 export function Instrument({ badge, title, hint, children }: InstrumentProps) {
+  const tr = useRadioText();
   return (
     <figure className={styles.instrument} style={{ margin: 0 }} data-radio-instrument={badge}>
       <figcaption className={styles.instrumentHead}>
         <span className={styles.badge}>{badge}</span>
-        <span className={styles.instrumentTitle}>{title}</span>
+        <span className={styles.instrumentTitle}>{tr(title)}</span>
       </figcaption>
-      {hint ? <p className={styles.instrumentHint}>{hint}</p> : null}
+      {hint ? <p className={styles.instrumentHint}>{typeof hint === 'string' ? tr(hint) : hint}</p> : null}
       {children}
     </figure>
   );
@@ -33,12 +35,13 @@ export function Controls({ children }: { children: ReactNode }) {
 export type Tone = 'good' | 'warn' | 'bad' | undefined;
 
 export function Readouts({ items }: { items: ReadonlyArray<{ label: string; value: string; tone?: Tone }> }) {
+  const tr = useRadioText();
   return (
     <div className={styles.readouts} aria-live="polite">
       {items.map((item) => (
         <div key={item.label} className={styles.readout} data-tone={item.tone}>
-          <span>{item.label}</span>
-          <strong>{item.value}</strong>
+          <span>{tr(item.label)}</span>
+          <strong>{tr(item.value)}</strong>
         </div>
       ))}
     </div>
@@ -51,11 +54,12 @@ export function Chips<T extends string>({ value, options, onChange, label }: {
   onChange: (value: T) => void;
   label: string;
 }) {
+  const tr = useRadioText();
   return (
-    <div className={styles.chips} role="group" aria-label={label}>
+    <div className={styles.chips} role="group" aria-label={tr(label)}>
       {options.map((o) => (
         <button key={o.value} type="button" className={styles.chip} aria-pressed={o.value === value} onClick={() => onChange(o.value)}>
-          {o.label}
+          {tr(o.label)}
         </button>
       ))}
     </div>

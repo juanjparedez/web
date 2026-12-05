@@ -8,6 +8,7 @@ import { RangeField } from '../ui/RangeField';
 import { toPath } from '../ui/useAnimationTime';
 import { si, fmt } from '../ui/format';
 import styles from '../radio.module.css';
+import { useRadioText } from '../ui/useRadioText';
 
 const W = 600; const H = 260; const TOP = 14; const FLOOR = -90;
 /** Nivel típico de armónicas a la salida de un PA clase C sin filtrar (dBc). */
@@ -16,6 +17,7 @@ const yDb = (d: number) => TOP + (Math.min(0, Math.max(FLOOR, d)) / FLOOR) * (H 
 
 /** Espectro de un transmisor: portadora + armónicas, antes y después del LPF. */
 export function HarmonicsLab() {
+  const tr = useRadioText();
   const [fc, setFc] = useState(146e6);
   const [cutRatio, setCutRatio] = useState(1.3);
   const [order, setOrder] = useState(5);
@@ -29,7 +31,7 @@ export function HarmonicsLab() {
   return (
     <Instrument badge="LPF" title="Por qué va un filtro pasa-bajos antes de la antena" hint="Barras grises: armónicas que salen del amplificador. Barras de color: después del filtro. Cada espectro se mide respecto de su propia portadora (dBc). Ajustá el orden y el corte.">
       <Screen>
-        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Peor armónica ${fmt(worst)} dBc`}>
+        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={tr.msg('dyn.worstHarmonic', { value: fmt(worst) })}>
           {[0, -20, -40, -60, -80].map((d) => (
             <g key={d}>
               <line x1={20} x2={W - 20} y1={yDb(d)} y2={yDb(d)} stroke="var(--scope-grid)" />

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { MORSE } from '@/lib/radio/codes';
 import s from './morsePractice.module.css';
+import { useRadioText } from './ui/useRadioText';
 
 type Node = { letter: string; code: string; slot: number };
 const nodes: Node[] = [{ letter: '◆', code: '', slot: 0.5 }];
@@ -53,6 +54,7 @@ interface Props {
 
 export function MorseTree({ code, choose, marks, hideLetters, depth = 4 }: Props) {
   const t = useTranslations('RadioCourse.pages.morse');
+  const tr = useRadioText();
   const box = useRef<HTMLDivElement>(null);
   const { vertical, width } = useVertical(box);
   const view = vertical ? { w: width, h: TALL_ROW * 16 + 12 } : WIDE;
@@ -74,7 +76,7 @@ export function MorseTree({ code, choose, marks, hideLetters, depth = 4 }: Props
           if (!n.code) return <span className={s.root} key="root" aria-hidden="true" style={{ left, top: y }}>◆</span>;
           return (
             <button type="button" key={n.code} style={{ left, top: y }}
-              aria-label={hideLetters ? 'Rama ' + pretty(n.code) : n.letter + ' ' + n.code} aria-pressed={code === n.code}
+              aria-label={hideLetters ? tr.msg('dyn.branch', { code: pretty(n.code) }) : n.letter + ' ' + n.code} aria-pressed={code === n.code}
               data-lit={code.startsWith(n.code)} data-mark={marks?.[n.letter]} disabled={n.code.length > depth}
               onClick={() => choose(n.letter)}>
               <span>{hideLetters && !marks?.[n.letter] ? '?' : n.letter}</span><small>{pretty(n.code)}</small>

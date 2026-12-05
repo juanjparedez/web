@@ -4,13 +4,14 @@ import { useMemo, useState } from 'react';
 import { PHONETIC, Q_CODES, MORSE } from '@/lib/radio/codes';
 import { Instrument, Chips, Readouts } from '../ui/Instrument';
 import styles from '../radio.module.css';
+import { useRadioText } from '../ui/useRadioText';
 
 type Deck = 'phonetic' | 'q' | 'morse';
-interface Card { front: string; back: string }
+interface Card { front: string; back: string; aside?: string }
 
 const DECKS: Record<Deck, Card[]> = {
   phonetic: PHONETIC.map(([l, w]) => ({ front: l, back: w })),
-  q: Q_CODES.map((c) => ({ front: c.code, back: `${c.statement}  ·  Pregunta: ${c.question}` })),
+  q: Q_CODES.map((c) => ({ front: c.code, back: c.statement, aside: c.question })),
   morse: PHONETIC.map(([l]) => ({ front: MORSE[l].replace(/\./g, '·').replace(/-/g, '−'), back: l })),
 };
 
@@ -22,6 +23,7 @@ function shuffled<T>(items: T[]): T[] {
 
 /** Tarjetas para memorizar alfabeto fonético, código Q y Morse visual. */
 export function Flashcards() {
+  const tr = useRadioText();
   const [deck, setDeck] = useState<Deck>('phonetic');
   const [seed, setSeed] = useState(0);
   const [i, setI] = useState(0);
@@ -30,6 +32,7 @@ export function Flashcards() {
   // eslint-disable-next-line react-hooks/exhaustive-deps -- seed fuerza un nuevo orden
   const cards = useMemo(() => shuffled(DECKS[deck]), [deck, seed]);
   const card = cards[i % cards.length];
+  const backText = (c: Card) => tr(c.back) + (c.aside ? `  ·  ${tr('Pregunta:')} ${tr(c.aside)}` : '');
   const go = (gotIt: boolean) => { if (gotIt) setKnown((k) => k + 1); setFlipped(false); setI((n) => n + 1); };
   const reset = (d: Deck) => { setDeck(d); setI(0); setKnown(0); setFlipped(false); setSeed((s) => s + 1); };
   return (
@@ -37,19 +40,19 @@ export function Flashcards() {
       <Chips label="Mazo" value={deck} onChange={reset} options={[{ value: 'phonetic', label: 'Alfabeto fonético' }, { value: 'q', label: 'Código Q' }, { value: 'morse', label: 'Morse → letra' }]} />
       <button type="button" onClick={() => setFlipped((f) => !f)} className={styles.screen}
         style={{ minHeight: 150, display: 'grid', placeItems: 'center', padding: 20, cursor: 'pointer', color: '#e2e8f0', width: '100%' }}
-        aria-label={flipped ? `Respuesta: ${card.back}` : `Tarjeta: ${card.front}. Tocá para ver la respuesta`}>
+        aria-label={flipped ? tr.msg('dyn.flashAnswer', { text: backText(card) }) : tr.msg('dyn.flashCard', { text: tr(card.front) })}>
         {flipped
-          ? <span style={{ fontSize: '1.2rem', color: '#4ade80', textAlign: 'center' }}>{card.back}</span>
+          ? <span style={{ fontSize: '1.2rem', color: '#4ade80', textAlign: 'center' }}>{backText(card)}</span>
           : <span style={{ fontSize: '2.4rem', fontFamily: 'var(--font-stack-mono)', color: '#22d3ee' }}>{card.front}</span>}
       </button>
       <div className={styles.chips}>
-        <button type="button" className={styles.chip} onClick={() => go(false)} disabled={!flipped}>✗ No la sabía</button>
-        <button type="button" className={styles.chip} onClick={() => go(true)} disabled={!flipped}>✓ La sabía</button>
-        <button type="button" className={styles.chip} onClick={() => reset(deck)}>↻ Mezclar</button>
+        <button type="button" className={styles.chip} onClick={() => go(false)} disabled={!flipped}>{tr("✗ No la sabía")}</button>
+        <button type="button" className={styles.chip} onClick={() => go(true)} disabled={!flipped}>{tr("✓ La sabía")}</button>
+        <button type="button" className={styles.chip} onClick={() => reset(deck)}>{tr('↻ Mezclar')}</button>
       </div>
       <Readouts items={[
         { label: 'Tarjeta', value: `${(i % cards.length) + 1} / ${cards.length}` },
-        { label: 'Sabías', value: `${known} de ${i}`, tone: i && known / i > 0.8 ? 'good' : undefined },
+        { label: 'Sabías', value: tr.msg('dyn.knownOf', { known, total: i }), tone: i && known / i > 0.8 ? 'good' : undefined },
       ]} />
     </Instrument>
   );

@@ -6,6 +6,7 @@ import { Instrument, Screen, Controls, Readouts, Chips } from '../ui/Instrument'
 import { RangeField } from '../ui/RangeField';
 import { si } from '../ui/format';
 import styles from '../radio.module.css';
+import { useRadioText } from '../ui/useRadioText';
 
 type Pair = 'vr' | 'vi' | 'pr' | 'pi';
 const PAIRS: Record<Pair, [OhmKey, OhmKey]> = { vr: ['v', 'r'], vi: ['v', 'i'], pr: ['p', 'r'], pi: ['p', 'i'] };
@@ -18,6 +19,7 @@ const META: Record<OhmKey, { label: string; unit: string; min: number; max: numb
 
 /** Ley de Ohm y de Watt: elegís dos magnitudes, el circuito muestra las otras. */
 export function OhmLab() {
+  const tr = useRadioText();
   const [pair, setPair] = useState<Pair>('vr');
   const [vals, setVals] = useState<Record<OhmKey, number>>({ v: 13.8, i: 1, r: 50, p: 100 });
   const [a, b] = PAIRS[pair];
@@ -34,7 +36,7 @@ export function OhmLab() {
         { value: 'vr', label: 'V y R' }, { value: 'vi', label: 'V e I' }, { value: 'pr', label: 'P y R' }, { value: 'pi', label: 'P e I' },
       ]} />
       <Screen>
-        <svg viewBox="0 0 520 200" role="img" aria-label="Circuito con fuente y resistencia">
+        <svg viewBox="0 0 520 200" role="img" aria-label={tr("Circuito con fuente y resistencia")}>
           <rect x={60} y={40} width={400} height={120} rx={8} fill="none" stroke="#334155" strokeWidth={3} />
           <rect x={60} y={40} width={400} height={120} rx={8} fill="none" stroke="var(--trace-1)" strokeWidth={3}
             strokeDasharray="4 18" style={{ animation: res ? `radioFlow ${3 / flow}s linear infinite` : 'none' }} />

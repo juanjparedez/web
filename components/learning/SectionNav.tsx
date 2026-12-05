@@ -5,7 +5,8 @@ import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
 import { usePathname } from 'next/navigation';
 import { RadioOfflineButton } from '@/components/radio/RadioOfflineButton';
-import { KIND_META, LEARN_SECTIONS, findItem, type LearnSectionId } from './learningNav';
+import { LEARN_SECTIONS, findItem, type LearnSectionId } from './learningNav';
+import { useLearnText } from './useLearnText';
 import { SectionNavBody } from './SectionNavBody';
 import s from './sectionNav.module.css';
 
@@ -32,15 +33,17 @@ function useSheet() {
 export function SectionNav({ section, page = 'home' }: { section: LearnSectionId; page?: string }) {
   const locale = useLocale();
   const tA = useTranslations('A11y');
+  const text = useLearnText();
   const [open, setOpen] = useSheet();
   const closeRef = useRef<HTMLButtonElement>(null);
   useEffect(() => { if (open) closeRef.current?.focus(); }, [open]);
 
   const current = LEARN_SECTIONS[section];
+  const title = text.section(section);
   const kind = findItem(section, page)?.group.kind;
   const parent = section === 'medicion'
-    ? { href: `/${locale}/laboratorio`, label: 'Laboratorio' }
-    : { href: `/${locale}/guias`, label: 'Guías' };
+    ? { href: `/${locale}/laboratorio`, label: text.ui('lab') }
+    : { href: `/${locale}/guias`, label: text.ui('guides') };
 
   return (
     <div className={s.ribbon} data-testid="section-nav" data-section={section}>
@@ -50,9 +53,9 @@ export function SectionNav({ section, page = 'home' }: { section: LearnSectionId
           <span className={s.sep} aria-hidden="true">/</span>
           <Link href={`/${locale}${current.path}`} prefetch={false} className={s.crumbCurrent}
             aria-current={page === 'home' ? 'page' : 'true'}>
-            {current.title}
+            {title}
           </Link>
-          {kind ? <span className={s.chip} data-kind={kind}>{KIND_META[kind].short}</span> : null}
+          {kind ? <span className={s.chip} data-kind={kind}>{text.kindShort(kind)}</span> : null}
         </div>
 
         <div className={s.topActions}>
@@ -60,11 +63,11 @@ export function SectionNav({ section, page = 'home' }: { section: LearnSectionId
             {Object.values(LEARN_SECTIONS).map((entry) => (
               <Link key={entry.id} href={`/${locale}${entry.path}`} prefetch={false}
                 aria-current={entry.id === section ? (page === 'home' ? 'page' : 'true') : undefined}>
-                {entry.title}
+                {text.section(entry.id)}
               </Link>
             ))}
             <Link href={`/${locale}/laboratorio`} prefetch={false} className={s.labLink}>
-              Laboratorio ↗
+              {text.ui('lab')} ↗
             </Link>
           </nav>
           {section === 'radio' ? <div className={s.desktopOffline}><RadioOfflineButton /></div> : null}
@@ -73,10 +76,10 @@ export function SectionNav({ section, page = 'home' }: { section: LearnSectionId
             className={s.menuButton}
             aria-expanded={open}
             aria-controls="section-sheet"
-            aria-label={tA('sectionMenu', { title: current.title })}
+            aria-label={tA('sectionMenu', { title })}
             onClick={() => setOpen(!open)}
           >
-            Índice ▾
+            {text.ui('index')}
           </button>
         </div>
       </div>
@@ -87,11 +90,11 @@ export function SectionNav({ section, page = 'home' }: { section: LearnSectionId
 
       {open ? (
         <div className={s.backdrop} onClick={() => setOpen(false)}>
-          <div id="section-sheet" className={s.sheet} role="dialog" aria-modal="true" aria-label={tA('sectionMenu', { title: current.title })}
+          <div id="section-sheet" className={s.sheet} role="dialog" aria-modal="true" aria-label={tA('sectionMenu', { title })}
             onClick={(event) => event.stopPropagation()}>
             <div className={s.sheetHead}>
-              <span>{current.title}</span>
-              <button ref={closeRef} type="button" onClick={() => setOpen(false)}>Cerrar ✕</button>
+              <span>{title}</span>
+              <button ref={closeRef} type="button" onClick={() => setOpen(false)}>{text.ui('close')}</button>
             </div>
             <SectionNavBody section={section} page={page} idPrefix="sheet" mode="sheet" />
             {section === 'radio' ? <RadioOfflineButton /> : null}

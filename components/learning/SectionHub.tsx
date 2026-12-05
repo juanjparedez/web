@@ -29,7 +29,7 @@ export function SectionHub({ section, banner, testIds = {}, children }: Props) {
         {groups.map((group) => (
           <a key={group.kind} href={`#hub-${group.kind}`} className={s.stripChip} data-kind={group.kind}>
             <span className={s.stripCode}>{KIND_META[group.kind].code}</span>
-            <span>{KIND_META[group.kind].short}</span>
+            <span>{text.kindShort(group.kind)}</span>
           </a>
         ))}
         <Link href={`/${locale}/laboratorio`} prefetch={false} className={s.stripLabLink}>
@@ -42,9 +42,9 @@ export function SectionHub({ section, banner, testIds = {}, children }: Props) {
           <section key={group.kind} id={`hub-${group.kind}`} className={s.block} data-kind={group.kind} aria-labelledby={`hub-${group.kind}-title`}>
             <header className={s.blockHead}>
               <div className={s.blockTitleRow}>
-                <span className={s.kicker}>{meta.code} / {meta.short.toUpperCase()}</span>
-                <h2 id={`hub-${group.kind}-title`}>{meta.title}</h2>
-                <p>{group.hint}</p>
+                <span className={s.kicker}>{meta.code} / {text.kindShort(group.kind).toUpperCase()}</span>
+                <h2 id={`hub-${group.kind}-title`}>{text.kindTitle(group.kind)}</h2>
+                <p>{text.hint(section, group.kind)}</p>
               </div>
               {group.kind === 'practice' ? (
                 <Link href={`/${locale}/laboratorio`} prefetch={false} className={s.blockLabCta}>

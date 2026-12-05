@@ -7,6 +7,7 @@ import { RangeField } from '../ui/RangeField';
 import { useAnimationTime, toPath } from '../ui/useAnimationTime';
 import { fmt } from '../ui/format';
 import styles from '../radio.module.css';
+import { useRadioText } from '../ui/useRadioText';
 
 const W = 600; const H = 230; const MID = 110; const A = 42;
 const PRESETS = [
@@ -20,6 +21,7 @@ const PRESETS = [
 
 /** Onda directa, reflejada y estacionaria en un coaxil de 50 Ω. */
 export function StandingWaveLab() {
+  const tr = useRadioText();
   const [r, setR] = useState(100);
   const [x, setX] = useState(0);
   const [open, setOpen] = useState(false);
@@ -47,7 +49,7 @@ export function StandingWaveLab() {
     <Instrument badge="ROE" title="Ondas estacionarias en el coaxil" hint="Celeste: onda que va a la antena. Rosa: la que vuelve. Amarillo: lo que medís en la línea (la suma). Con 50 Ω no vuelve nada.">
       <Chips label="Carga" value={preset} onChange={(v) => { const p = PRESETS.find((q) => q.value === v); if (p) { setR(p.r); setX(p.x); setOpen(p.value === 'open'); } }} options={PRESETS.map((p) => ({ value: p.value, label: p.label }))} />
       <Screen>
-        <svg viewBox={`0 0 ${W + 40} ${H}`} role="img" aria-label={`ROE ${fmt(s)}:1`}>
+        <svg viewBox={`0 0 ${W + 40} ${H}`} role="img" aria-label={`${tr('ROE')} ${fmt(s)}:1`}>
           <rect x={0} y={MID - 58} width={W} height={116} fill="#0b1016" />
           <path d={toPath(envHi)} fill="none" stroke="var(--trace-2)" strokeOpacity={0.35} strokeDasharray="4 4" />
           <path d={toPath(envLo)} fill="none" stroke="var(--trace-2)" strokeOpacity={0.35} strokeDasharray="4 4" />
@@ -56,8 +58,8 @@ export function StandingWaveLab() {
           <path d={toPath(sum)} fill="none" stroke="var(--trace-2)" strokeWidth={2.5} />
           <rect x={W} y={MID - 30} width={34} height={60} rx={4} fill={mag < 0.2 ? '#166534' : '#7f1d1d'} stroke="#94a3b8" />
           <text x={W + 17} y={MID + 4} textAnchor="middle" className={styles.svgStrong}>Z</text>
-          <text x={4} y={H - 30} className={styles.svgLabel}>← transmisor</text>
-          <text x={W - 4} y={H - 30} textAnchor="end" className={styles.svgLabel}>antena →</text>
+          <text x={4} y={H - 30} className={styles.svgLabel}>{tr('← transmisor')}</text>
+          <text x={W - 4} y={H - 30} textAnchor="end" className={styles.svgLabel}>{tr('antena →')}</text>
           <rect x={4} y={H - 20} width={(W - 8) * Math.min(1, (s - 1) / 9)} height={10} rx={3} fill={s < 1.5 ? '#4ade80' : s < 3 ? '#facc15' : '#f87171'} />
         </svg>
       </Screen>

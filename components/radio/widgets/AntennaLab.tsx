@@ -6,6 +6,7 @@ import { Instrument, Screen, Controls, Readouts, Chips } from '../ui/Instrument'
 import { RangeField } from '../ui/RangeField';
 import { si, meters, fmt } from '../ui/format';
 import styles from '../radio.module.css';
+import { useRadioText } from '../ui/useRadioText';
 
 type Kind = 'dipole' | 'vertical';
 const PRESETS = [
@@ -16,6 +17,7 @@ const W = 600; const H = 220; const PERSON = 1.75;
 
 /** Calculadora de dipolo λ/2 y vertical λ/4 dibujada a escala contra una persona. */
 export function AntennaLab() {
+  const tr = useRadioText();
   const [f, setF] = useState(7.1e6);
   const [kind, setKind] = useState<Kind>('dipole');
   const [k, setK] = useState(0.95);
@@ -39,14 +41,14 @@ export function AntennaLab() {
       <Chips label="Tipo de antena" value={kind} onChange={setKind} options={[{ value: 'dipole', label: 'Dipolo λ/2' }, { value: 'vertical', label: 'Vertical λ/4 + radiales' }]} />
       <Chips label="Bandas" value={String(f)} onChange={(v) => setF(Number(v))} options={PRESETS.map((p) => ({ value: String(p.f), label: p.label }))} />
       <Screen>
-        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${kind === 'dipole' ? 'Dipolo' : 'Vertical'} de ${meters(total)}`}>
+        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={tr.msg('dyn.antennaOf', { kind: tr(kind === 'dipole' ? 'Dipolo' : 'Vertical'), len: meters(total) })}>
           <line x1={0} x2={W} y1={H - 30} y2={H - 30} stroke="#334155" />
           {kind === 'dipole' ? (
             <>
               <line x1={cx - px(arm)} x2={cx - 3} y1={y} y2={y} stroke="var(--trace-1)" strokeWidth={4} />
               <line x1={cx + 3} x2={cx + px(arm)} y1={y} y2={y} stroke="var(--trace-1)" strokeWidth={4} />
               <line x1={cx} x2={cx} y1={y} y2={H - 30} stroke="#64748b" strokeDasharray="3 3" />
-              <text x={cx + 8} y={y + 22} className={styles.svgLabel}>coaxil + balun 1:1</text>
+              <text x={cx + 8} y={y + 22} className={styles.svgLabel}>{tr('coaxil + balun 1:1')}</text>
             </>
           ) : (
             <>
@@ -61,7 +63,7 @@ export function AntennaLab() {
             <rect x={-personH * 0.07} y={personH * 0.17} width={personH * 0.14} height={personH * 0.83} rx={3} />
           </g>
           <text x={W - 40} y={H - 12} textAnchor="middle" className={styles.svgLabel}>1,75 m</text>
-          <text x={10} y={18} className={styles.svgStrong} fill="var(--trace-2)">— corriente: máxima en el centro / la base</text>
+          <text x={10} y={18} className={styles.svgStrong} fill="var(--trace-2)">{tr("— corriente: máxima en el centro / la base")}</text>
         </svg>
       </Screen>
       <Controls>

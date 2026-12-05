@@ -25,7 +25,10 @@ export function BankList({ pool }: { pool: Exclude<ExamPool, 'repaso'> }) {
           : t.rich('ui.bankTecnica', { ...link(src), name: src.name })}
         {' '}{t('ui.bankSpanish')}
       </p>
-      <BankPractice items={qs.map((q) => ({ key: q.key, source: q.source, q: q.q, answer: answerText(q), warn: q.warn }))} />
+      {/* The exam banks are reproduced verbatim in Spanish. */}
+      <div lang="es" style={{ display: 'contents' }}>
+        <BankPractice items={qs.map((q) => ({ key: q.key, source: q.source, q: q.q, answer: answerText(q), warn: q.warn }))} />
+      </div>
     </details>
   );
 }

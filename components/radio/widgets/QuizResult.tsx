@@ -1,5 +1,6 @@
 import { answerText, type ExamQuestion } from '@/lib/radio/exam';
 import styles from '../radio.module.css';
+import { useRadioText } from '../ui/useRadioText';
 
 const GOAL = 0.9;
 
@@ -7,6 +8,7 @@ const GOAL = 0.9;
 export function QuizResult({ score, total, misses, onRestart }: {
   score: number; total: number; misses: ExamQuestion[]; onRestart: () => void;
 }) {
+  const tr = useRadioText();
   const pct = total ? score / total : 0;
   return (
     <div className={styles.screen} style={{ padding: 20, display: 'grid', gap: 12 }} aria-live="polite">
@@ -14,11 +16,11 @@ export function QuizResult({ score, total, misses, onRestart }: {
         {score} / {total} · {Math.round(pct * 100)} %
       </p>
       <p style={{ color: '#94a3b8', margin: 0, textAlign: 'center' }}>
-        {pct >= GOAL ? 'Muy bien. Seguí hasta que salga así siempre.' : 'Apuntá a 90 % o más de forma constante antes de rendir.'}
+        {tr(pct >= GOAL ? 'Muy bien. Seguí hasta que salga así siempre.' : 'Apuntá a 90 % o más de forma constante antes de rendir.')}
       </p>
       {misses.length ? (
         <details>
-          <summary style={{ cursor: 'pointer', color: '#e2e8f0' }}>Repasar las {misses.length} que fallaste</summary>
+          <summary style={{ cursor: 'pointer', color: '#e2e8f0' }}>{tr.msg('dyn.reviewMissed', { n: misses.length })}</summary>
           <ol style={{ color: '#cbd5e1', paddingLeft: 20, display: 'grid', gap: 8, marginTop: 10 }}>
             {misses.map((m) => (
               <li key={m.key}>
@@ -30,7 +32,7 @@ export function QuizResult({ score, total, misses, onRestart }: {
           </ol>
         </details>
       ) : null}
-      <div style={{ textAlign: 'center' }}><button type="button" className={styles.chip} onClick={onRestart}>↻ Otra tanda</button></div>
+      <div style={{ textAlign: 'center' }}><button type="button" className={styles.chip} onClick={onRestart}>{tr('↻ Otra tanda')}</button></div>
     </div>
   );
 }

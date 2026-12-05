@@ -1,30 +1,26 @@
 'use client';
 
-import { useLocale } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { useRadioOffline } from './useRadioOffline';
 import styles from '@/components/radio-basics/radioCourse.module.css';
 
-const LABELS = {
-  idle: '⬇ Guardar sección offline',
-  saving: '⏳ Guardando…',
-  saved: '✓ Disponible offline',
-  error: '⚠ No se pudo guardar',
-} as const;
+const LABELS = { idle: 'offlineIdle', saving: 'offlineSaving', saved: 'offlineSaved', error: 'offlineError' } as const;
 
 /** Explicit opt-in to keep the radio pages and PDF available without connection. */
 export function RadioOfflineButton() {
   const locale = useLocale();
+  const t = useTranslations('LearnNav.ui');
   const { state, savedCount, save, clear } = useRadioOffline(locale);
   return (
     <div className={styles.offline} data-testid="radio-offline">
       <button type="button" onClick={() => void save()} disabled={state === 'saving'} data-state={state}>
-        {LABELS[state]}
+        {t(LABELS[state])}
       </button>
       {state === 'saved' ? (
         <p>
-          {savedCount > 0 ? `${savedCount} páginas en caché · ` : null}
+          {savedCount > 0 ? t('offlinePages', { count: savedCount }) : null}
           <button type="button" className={styles.offlineClear} onClick={() => void clear()}>
-            Borrar copia
+            {t('offlineClear')}
           </button>
         </p>
       ) : null}

@@ -45,7 +45,7 @@ export function SectionNavBody({ section, page, idPrefix, mode = 'ribbon' }: Pro
     <nav
       ref={navRef}
       className={mode === 'ribbon' ? s.ribbonGroups : s.sheetGroups}
-      aria-label={`Contenido de ${current.title}`}
+      aria-label={text.ui('contentsOf', { title: text.section(section) })}
     >
       {current.groups.map((group) => {
         const meta = KIND_META[group.kind];
@@ -65,7 +65,7 @@ export function SectionNavBody({ section, page, idPrefix, mode = 'ribbon' }: Pro
           >
             <summary id={`${idPrefix}-${group.kind}`}>
               <span className={s.code}>{meta.code}</span>
-              <span className={s.groupTitle}>{meta.title}</span>
+              <span className={s.groupTitle}>{text.kindTitle(group.kind)}</span>
               <span className={s.count}>{group.items.length}</span>
             </summary>
             <div className={mode === 'ribbon' ? s.popover : s.items}>

@@ -7,6 +7,7 @@ import { RangeField } from '../ui/RangeField';
 import { toPath } from '../ui/useAnimationTime';
 import { si } from '../ui/format';
 import styles from '../radio.module.css';
+import { useRadioText } from '../ui/useRadioText';
 
 const W = 600; const H = 260; const PAD = 36;
 const FMIN = 1e5; const FMAX = 1e9; const XMIN = 0.1; const XMAX = 1e5;
@@ -15,6 +16,7 @@ const xy = (x: number) => H - 24 - ((Math.log10(Math.min(XMAX, Math.max(XMIN, x)
 
 /** XL sube con f, XC baja con f; donde se cruzan está la resonancia. */
 export function ReactanceLab() {
+  const tr = useRadioText();
   const [l, setL] = useState(1e-6);
   const [c, setC] = useState(100e-12);
   const [f, setF] = useState(7e6);
@@ -30,7 +32,7 @@ export function ReactanceLab() {
   return (
     <Instrument badge="XL · XC" title="Reactancia de bobinas y capacitores" hint="Escala logarítmica. Mové L y C: el cruce de las curvas es la frecuencia de resonancia f₀.">
       <Screen>
-        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Resonancia en ${si(f0, 'Hz')}`}>
+        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={tr.msg('dyn.resonanceAt', { f: si(f0, 'Hz') })}>
           {decades.map((d) => (
             <g key={d}>
               <line x1={fx(d)} x2={fx(d)} y1={10} y2={H - 24} stroke="var(--scope-grid)" />

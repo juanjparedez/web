@@ -6,6 +6,7 @@ import { wavelength } from '@/lib/radio/physics';
 import { Instrument, Screen, Readouts, Chips } from '../ui/Instrument';
 import { si, meters } from '../ui/format';
 import styles from '../radio.module.css';
+import { useRadioText } from '../ui/useRadioText';
 
 const W = 640; const ROWS = 5; const H = 52 + ROWS * 26 + 24; const LMIN = Math.log10(0.1); const LMAX = Math.log10(2000);
 const x = (mhz: number) => 20 + ((Math.log10(mhz) - LMIN) / (LMAX - LMIN)) * (W - 40);
@@ -14,6 +15,7 @@ const ACCESS = { si: 'Sí', parcial: 'Parcial', no: 'No' } as const;
 
 /** Mapa del espectro en escala logarítmica con las bandas de radioaficionado. */
 export function BandChart() {
+  const tr = useRadioText();
   const [picked, setPicked] = useState<Band>(BANDS[5]);
   const [filter, setFilter] = useState<Filter>('all');
   const visible = (b: Band) => filter === 'all' || b.novicio !== 'no';
@@ -21,7 +23,7 @@ export function BandChart() {
     <Instrument badge="BANDAS" title="Mapa de bandas de radioaficionado" hint="Escala logarítmica de 100 kHz a 2 GHz. Tocá una banda. Límites y acceso de Novicio: Plan de Bandas oficial de ENACOM (Anexo A, Res. 508/2018).">
       <Chips label="Filtro" value={filter} onChange={setFilter} options={[{ value: 'all', label: 'Todas' }, { value: 'novicio', label: 'Novicio' }]} />
       <Screen>
-        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Espectro con bandas de radioaficionado">
+        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={tr("Espectro con bandas de radioaficionado")}>
           {(['LF', 'MF', 'HF', 'VHF', 'UHF'] as const).map((r, i) => {
             const edges = [0.1, 0.3, 3, 30, 300, 2000];
             return (
@@ -56,7 +58,7 @@ export function BandChart() {
         { label: 'λ al centro', value: meters(wavelength(((picked.startMHz + picked.endMHz) / 2) * 1e6)) },
         { label: 'Propagación', value: picked.propagation },
         { label: 'Usos típicos', value: picked.uses },
-        { label: 'Novicio (Anexo A)', value: `${ACCESS[picked.novicio]}${picked.note ? ` · ${picked.note}` : ''}`, tone: picked.novicio === 'si' ? 'good' : picked.novicio === 'parcial' ? 'warn' : 'bad' },
+        { label: 'Novicio (Anexo A)', value: `${tr(ACCESS[picked.novicio])}${picked.note ? ` · ${tr(picked.note)}` : ''}`, tone: picked.novicio === 'si' ? 'good' : picked.novicio === 'parcial' ? 'warn' : 'bad' },
       ]} />
     </Instrument>
   );

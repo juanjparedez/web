@@ -1,5 +1,6 @@
 import { MORSE, PHONETIC } from '@/lib/radio/codes';
 import styles from './teach.module.css';
+import { useRadioText } from './ui/useRadioText';
 
 const WORD = new Map(PHONETIC);
 const LETTERS = Object.keys(MORSE).filter((k) => /^[A-Z]$/.test(k));
@@ -12,8 +13,9 @@ const PROSIGNS: ReadonlyArray<readonly [string, string, string]> = [
 
 /** Dibuja puntos y rayas; cada letra queda junta y separada de la siguiente. */
 function Code({ code }: { code: string }) {
+  const tr = useRadioText();
   return (
-    <span className={styles.mcode} aria-label={code.replace(/\./g, 'punto ').replace(/-/g, 'raya ')}>
+    <span className={styles.mcode} aria-label={code.replace(/\./g, `${tr('punto')} `).replace(/-/g, `${tr('raya')} `)}>
       {code.split(' ').map((g, j) => (
         <span key={j} className={styles.mgroup}>
           {[...g].map((c, i) => <span key={i} className={c === '.' ? styles.dit : styles.dah} />)}
@@ -32,7 +34,9 @@ export interface MorseTableProps {
 
 interface CellProps { ch: string; code: string; note?: string; wide?: boolean; pick?: MorseTableProps['onPick']; active?: string }
 
-function Cell({ ch, code, note, wide, pick, active }: CellProps) {
+function Cell({ ch, code, note: rawNote, wide, pick, active }: CellProps) {
+  const tr = useRadioText();
+  const note = rawNote ? tr(rawNote) : rawNote;
   const body = (
     <>
       <strong>{ch}</strong>
@@ -42,22 +46,23 @@ function Cell({ ch, code, note, wide, pick, active }: CellProps) {
   );
   const common = { className: styles.mcell, 'data-wide': wide ? '' : undefined, 'data-active': active === ch ? '' : undefined };
   return pick
-    ? <button type="button" {...common} onClick={() => pick(ch, code)} aria-label={`Agregar ${ch}${note ? ` (${note})` : ''}`}>{body}</button>
+    ? <button type="button" {...common} onClick={() => pick(ch, code)} aria-label={tr.msg('dyn.addChar', { ch: note ? `${ch} (${note})` : ch })}>{body}</button>
     : <div {...common}>{body}</div>;
 }
 
 /** Tabla de referencia del código Morse internacional (ITU-R M.1677) con el alfabeto fonético. */
 export function MorseTable({ onPick, active }: MorseTableProps) {
+  const tr = useRadioText();
   const cell = { pick: onPick, active };
   return (
     <div className={styles.morse}>
-      <h3>Letras</h3>
+      <h3>{tr('Letras')}</h3>
       <div className={styles.mgrid}>{LETTERS.map((l) => <Cell key={l} ch={l} code={MORSE[l]} note={WORD.get(l)} {...cell} />)}</div>
-      <h3>Números</h3>
+      <h3>{tr('Números')}</h3>
       <div className={styles.mgrid}>{DIGITS.map((d) => <Cell key={d} ch={d} code={MORSE[d]} {...cell} />)}</div>
-      <h3>Signos</h3>
+      <h3>{tr('Signos')}</h3>
       <div className={styles.mgrid}>{SIGNS.map(([x, n]) => <Cell key={x} ch={x} code={MORSE[x]} note={n} {...cell} />)}</div>
-      <h3>Abreviaturas de uso diario</h3>
+      <h3>{tr('Abreviaturas de uso diario')}</h3>
       <div className={styles.mgrid}>{PROSIGNS.map(([x, c, n]) => <Cell key={x} ch={x} code={c} note={n} wide={c.includes(' ')} {...cell} />)}</div>
     </div>
   );

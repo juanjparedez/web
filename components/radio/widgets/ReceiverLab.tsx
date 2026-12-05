@@ -7,6 +7,7 @@ import { Instrument, Screen, Controls, Readouts, Chips } from '../ui/Instrument'
 import { RangeField } from '../ui/RangeField';
 import { si, fmt } from '../ui/format';
 import styles from '../radio.module.css';
+import { useRadioText } from '../ui/useRadioText';
 
 type Arch = 'superhet' | 'sdr';
 interface Block { id: string; label: string; info: string }
@@ -32,6 +33,7 @@ const CHAINS: Record<Arch, Block[]> = {
 
 /** Diagrama en bloques del superheterodino vs SDR, con cálculo de FI e imagen. */
 export function ReceiverLab() {
+  const tr = useRadioText();
   const [arch, setArch] = useState<Arch>('superhet');
   const [rf, setRf] = useState(146e6);
   const [fi, setFi] = useState(10.7e6);
@@ -50,15 +52,15 @@ export function ReceiverLab() {
     <Instrument badge="RX" title="Cómo funciona un receptor" hint="Tocá cada bloque. En el superheterodino, mové la frecuencia y mirá dónde queda el oscilador local y la imagen.">
       <Chips label="Arquitectura" value={arch} onChange={(a) => { setArch(a); setPicked(a === 'sdr' ? 'dsp' : 'mix'); }} options={[{ value: 'superhet', label: 'Superheterodino' }, { value: 'sdr', label: 'SDR' }]} />
       <Screen>
-        <svg viewBox="0 0 600 150" role="img" aria-label={`Cadena ${arch}`}>
+        <svg viewBox="0 0 600 150" role="img" aria-label={tr.msg('dyn.chain', { arch: arch === 'sdr' ? 'SDR' : tr('Superheterodino') })}>
           {chain.map((b, i) => {
             const x = 20 + i * bw;
             const active = b.id === picked;
             return (
-              <g key={b.id} onClick={() => setPicked(b.id)} style={{ cursor: 'pointer' }} role="button" tabIndex={0} aria-label={b.label}
+              <g key={b.id} onClick={() => setPicked(b.id)} style={{ cursor: 'pointer' }} role="button" tabIndex={0} aria-label={tr(b.label)}
                 onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') setPicked(b.id); }}>
                 <rect x={x} y={40} width={bw - 18} height={50} rx={8} fill={active ? '#0e7490' : '#0b1016'} stroke={active ? '#22d3ee' : '#334155'} strokeWidth={2} />
-                <text x={x + (bw - 18) / 2} y={70} textAnchor="middle" className={styles.svgStrong}>{b.label}</text>
+                <text x={x + (bw - 18) / 2} y={70} textAnchor="middle" className={styles.svgStrong}>{tr(b.label)}</text>
                 {i < chain.length - 1 ? <path d={`M${x + bw - 16},65 L${x + bw - 2},65`} stroke="var(--trace-1)" strokeWidth={2} /> : null}
               </g>
             );
@@ -66,13 +68,13 @@ export function ReceiverLab() {
           {arch === 'superhet' ? (
             <g>
               <rect x={20 + 2 * bw} y={110} width={bw - 18} height={30} rx={6} fill="#0b1016" stroke="var(--trace-2)" />
-              <text x={20 + 2 * bw + (bw - 18) / 2} y={130} textAnchor="middle" className={styles.svgLabel} fill="var(--trace-2)">OL {si(lo, 'Hz')}</text>
+              <text x={20 + 2 * bw + (bw - 18) / 2} y={130} textAnchor="middle" className={styles.svgLabel} fill="var(--trace-2)">{tr('OL')} {si(lo, 'Hz')}</text>
               <path d={`M${20 + 2.5 * bw - 9},110 L${20 + 2.5 * bw - 9},90`} stroke="var(--trace-2)" strokeWidth={2} />
             </g>
           ) : null}
         </svg>
       </Screen>
-      <p className={styles.instrumentHint}><strong style={{ color: '#e2e8f0' }}>{info.label}:</strong> {info.info}</p>
+      <p className={styles.instrumentHint}><strong style={{ color: '#e2e8f0' }}>{tr(info.label)}:</strong> {tr(info.info)}</p>
       {arch === 'superhet' ? (
         <>
           <Controls>

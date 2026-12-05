@@ -1,4 +1,4 @@
-import { setRequestLocale } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { createPageMetadata } from '@/lib/seo';
 import { MeasurementShell } from '@/components/measurement/MeasurementShell';
 import { SectionHub } from '@/components/learning/SectionHub';
@@ -12,20 +12,16 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  return createPageMetadata(
-    locale,
-    '/medicion',
-    'Medición: multímetro, osciloscopio, ROE y NanoVNA · HIOS',
-    'Cómo medir con multímetro, osciloscopio, medidor de ROE y NanoVNA, con simuladores interactivos de banco.',
-  );
+  const t = await getTranslations({ locale, namespace: 'LearnNav.medicionHome' });
+  return createPageMetadata(locale, '/medicion', t('metaTitle'), t('metaDescription'));
 }
 
 export default async function MeasurementHubPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const t = await getTranslations('LearnNav.medicionHome');
   return (
-    <MeasurementShell page="home" eyebrow="Radio y medición" title="Medición"
-      description="Dónde se conecta cada instrumento, cómo leer lo que marca y qué pasa si te equivocás al medir.">
+    <MeasurementShell page="home" eyebrow={t('eyebrow')} title={t('title')} description={t('description')}>
       <SectionHub section="medicion" />
     </MeasurementShell>
   );
