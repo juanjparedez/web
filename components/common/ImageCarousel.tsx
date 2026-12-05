@@ -4,6 +4,7 @@ import React, { useState, useRef } from 'react';
 import { Carousel } from 'antd';
 import { LeftOutlined, RightOutlined } from '@ant-design/icons';
 import { motion } from 'framer-motion';
+import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { useTheme } from '@/lib/ThemeContext';
 import type { CarouselRef } from 'antd/es/carousel';
@@ -15,6 +16,7 @@ interface ImageCarouselProps {
 
 export function ImageCarousel({ images, alt }: ImageCarouselProps) {
     const { mode } = useTheme();
+    const t = useTranslations('A11y');
     const [currentSlide, setCurrentSlide] = useState(0);
     const carouselRef = useRef<CarouselRef>(null);
 
@@ -86,7 +88,7 @@ export function ImageCarousel({ images, alt }: ImageCarouselProps) {
                                 transition: 'all 0.2s',
                                 zIndex: 10,
                             }}
-                            aria-label="Previous image"
+                            aria-label={t('prevImage')}
                         >
                             <LeftOutlined style={{ color: mode === 'dark' ? '#fff' : '#333', fontSize: '16px' }} />
                         </button>
@@ -110,7 +112,7 @@ export function ImageCarousel({ images, alt }: ImageCarouselProps) {
                                 transition: 'all 0.2s',
                                 zIndex: 10,
                             }}
-                            aria-label="Next image"
+                            aria-label={t('nextImage')}
                         >
                             <RightOutlined style={{ color: mode === 'dark' ? '#fff' : '#333', fontSize: '16px' }} />
                         </button>
@@ -164,7 +166,7 @@ export function ImageCarousel({ images, alt }: ImageCarouselProps) {
                                 transition: 'all 0.2s',
                                 flexShrink: 0,
                             }}
-                            aria-label={`View image ${idx + 1}`}
+                            aria-label={t('viewImage', { n: idx + 1 })}
                         >
                             <Image
                                 src={img}

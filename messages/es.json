@@ -488,7 +488,7 @@
                 ]
             },
             "pad": {
-                "description": "Control programable con teclas, encoder, joystick y pantalla. Permite organizar atajos en capas, usar teclado y mouse por USB o Bluetooth y editar la configuración desde una interfaz web.",
+                "description": "Control programable con teclas, encoder, joystick y pantalla. Organizá atajos en capas, usá teclado y mouse por USB o Bluetooth y editá la configuración en la web.",
                 "technologies": [
                     "ESP32-S3",
                     "USB y Bluetooth HID",
@@ -506,7 +506,7 @@
                 ]
             },
             "hios-node-ai": {
-                "description": "Prototipo con ESP32-S3 que envía una consulta de texto a Ollama al pulsar un botón y muestra la respuesta en una pantalla OLED. Requiere un servidor en la red local.",
+                "description": "Prototipo con ESP32-S3 que envía una consulta de texto a Ollama al pulsar un botón y muestra la respuesta en una pantalla OLED. Requiere un servidor local.",
                 "technologies": [
                     "ESP32-S3",
                     "Ollama por HTTP",
@@ -3341,7 +3341,7 @@
         "vram": {
             "eyebrow": "IA local y memoria",
             "title": "Escenarios de memoria para modelos locales",
-            "description": "Compará tamaños y formatos con una fórmula simplificada. Los perfiles son escenarios ilustrativos; no describen la arquitectura exacta de un modelo ni garantizan que pueda cargarse.",
+            "description": "Compará tamaños y formatos con una fórmula simplificada. Los perfiles son escenarios ilustrativos: no describen un modelo exacto ni garantizan que se pueda cargar.",
             "hardwareTitle": "1. Memoria disponible",
             "vram": "VRAM indicada",
             "ram": "RAM del sistema",
@@ -3664,7 +3664,7 @@
                 }
             },
             "title": "Software del PAD: controles, editor y companion",
-            "description": "Configurá las acciones del PAD y organizalas por contexto. El firmware ofrece controles USB y Bluetooth; el companion agrega edición web y comunicación con Windows o Linux.",
+            "description": "Configurá las acciones del PAD y organizalas por contexto. El firmware ofrece controles USB y Bluetooth; el companion suma edición web y enlace con Windows o Linux.",
             "controls": {
                 "title": "Controles, Themes RGB565 y Modo Gaming Keypad",
                 "body": "La matriz 2 × 5 con diodos 1N4148 ofrece N-Key Rollover real sin ghosting junto a 2 teclas ALT momentáneas (Launcher y Macros), click acústico I2S a 2200 Hz, encoder rotativo con aceleración dinámica (doble-tap para alternar entre Capa, Volumen, Scroll, Zoom y Pestañas) y stick analógico a 3.3 V con curva cuadrática de puntero. La interfaz incluye motor de Themes RGB565 (Modo Oscuro/Claro + 7 acentos globales + color por capa reflejado en las 2 zonas NeoPixel). El mismo hardware admite además la variante de firmware Gaming Keypad / Gamepad HID para juegos (stick 360° o WASD, perfiles FPS/MOBA/Simulación y HUD en pantalla)."
@@ -3688,7 +3688,7 @@
         },
         "btdac": {
             "title": "BTDAC: audio Bluetooth y herramientas de prueba",
-            "description": "El firmware del BTDAC recibe audio Bluetooth y lo entrega al DAC PCM5102 por I2S. Una aplicación Android independiente permite conectar por BLE y solicitar tonos de prueba.",
+            "description": "El firmware del BTDAC recibe audio Bluetooth y lo entrega al DAC PCM5102 por I2S. Una app Android independiente se conecta por BLE y pide tonos de prueba.",
             "audio": {
                 "title": "De Bluetooth a tu DAC",
                 "body": "El ESP32 funciona como receptor A2DP para reproducir audio desde un teléfono o computadora. Los LEDs RGB indican espera, conexión, reproducción y errores. El canal BLE de control es independiente de la conexión Bluetooth usada para escuchar música."
@@ -3708,7 +3708,7 @@
         },
         "speaker": {
             "title": "Speaker: radio WiFi, streaming y audio estéreo I2S",
-            "description": "El firmware del Speaker reproduce radios WiFi, audio de YouTube y Bluetooth A2DP por I2S hacia dos amplificadores MAX98357A en estéreo, con control web y soporte para chiptunes.",
+            "description": "El firmware del Speaker reproduce radios WiFi, audio de YouTube y Bluetooth A2DP por I2S a dos amplificadores MAX98357A en estéreo, con control web y chiptunes.",
             "modes": {
                 "title": "Radio WiFi, Bluetooth A2DP y Chiptune Player",
                 "body": "El ESP32 conmuta en caliente entre emisoras de radio por streaming HTTP, audio Bluetooth Classic A2DP y reproducción directa de canciones en formato .device.json exportadas desde el Chiptune Composer de HIOS."
@@ -5549,5 +5549,29 @@
         "linkLab": "Laboratorio interactivo",
         "linkProjects": "Proyectos de hardware",
         "linkWorkbench": "Workbench"
+    },
+    "Prints": {
+        "description": "Carcasas y soportes de HIOS con vista 3D y archivos STL para descargar. También podés consultar modelos de la comunidad y otros repositorios.",
+        "viewIn3d": "Ver en 3D",
+        "downloadStl": "Descargar STL",
+        "viewModel": "Ver modelo",
+        "otherParts": "Otras piezas",
+        "otherPartsBlurb": "Piezas que no pertenecen a ningún proyecto en particular.",
+        "viewProject": "Ver proyecto",
+        "wiringGuide": "Guía de cableado",
+        "empty": "Todavía no hay modelos de HIOS publicados. Podés consultar los repositorios de abajo.",
+        "community": "Modelos de la comunidad",
+        "whereToFind": "Dónde buscar modelos",
+        "download": "Descargar",
+        "close": "Cerrar",
+        "project": "PROYECTO"
+    },
+    "A11y": {
+        "prevImage": "Imagen anterior",
+        "nextImage": "Imagen siguiente",
+        "viewImage": "Ver imagen {n}",
+        "hubJump": "Ir a un tipo de contenido",
+        "switchSection": "Cambiar de sección",
+        "sectionMenu": "Menú de {title}"
     }
 }
