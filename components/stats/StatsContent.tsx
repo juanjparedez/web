@@ -8,7 +8,7 @@ export function StatsTiles({ data }: { data: PublicTraffic }) {
   const locale = useLocale();
   const t = useTranslations('PublicStats');
   const tiles = [
-    { key: 'visitors', value: data.totals.visitors, hint: t('visitorSum', { days: data.range.days }) },
+    { key: 'visitors', value: data.perDay.at(-1)?.visitors ?? 0, hint: t('visitorDay', { date: data.range.to }) },
     { key: 'views', value: data.totals.views, hint: t('lastDays', { days: data.range.days }) },
     { key: 'guestbook', value: data.guestbook, hint: t('allTime') },
   ];

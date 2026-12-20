@@ -39,7 +39,7 @@ function Content({ days }: { days: number }) {
   if (!data) return <p>…</p>;
   const totals = requestTotals(data.requests);
   return <>
-    <Tiles items={[['Requests humanos', totals.humans], ['Requests bots', totals.bots], ['Errores 4xx/5xx', totals.errors], ['API', totals.api]]} />
+    <Tiles items={[['Sin indicios de bot', totals.unflagged], ['Requests bots', totals.bots], ['Errores 4xx/5xx', totals.errors], ['API', totals.api]]} />
     <section className={styles.section}><h2 className={styles.sectionTitle}>Clientes (máx. 14 días)</h2>
       <p className={styles.note}>La IP nunca se guarda: cliente = hash. Para bloquear: Cloudflare → Security → WAF → Custom rule con
         {' '}<code>ip.src in {'{prefijo}'}</code>, <code>ip.geoip.asnum eq N</code> o el user agent.</p>

@@ -76,13 +76,13 @@ test('public stats show traction: visitors, pages, referrers and countries', asy
   const range = trafficRange(30, now);
   const perDay = Array.from({ length: 30 }, (_, i) => ({ day: new Date(Date.parse(`${range.from}T00:00:00Z`) + i * 86_400_000).toISOString().slice(0, 10), views: 0, visitors: 0 }));
   perDay[29] = { day: '2026-10-24', views: 12, visitors: 5 };
-  const data = publicTraffic({ range, generatedAt: now.toISOString(), totals: { views: 12, visitors: 5 }, perDay,
+  const data = publicTraffic({ range, generatedAt: now.toISOString(), totals: { views: 12 }, perDay,
     pages: [{ name: '/projects/pad', count: 8 }, { name: '/secret-single', count: 1 }],
     referrers: [{ name: 'news.ycombinator.com', count: 4 }], countries: [{ name: 'AR', count: 9 }], locales: [{ name: 'es', count: 12 }] }, 0);
   await page.route('**/api/stats/public', route => route.fulfill({ json: data }));
   await page.goto('/es/stats');
   await expect(page.getByText(es.PublicStats.visitors, { exact: true })).toBeVisible();
-  await expect(page.getByText('Suma de los últimos 30 días')).toBeVisible();
+  await expect(page.getByText('2026-10-24 UTC', { exact: true })).toBeVisible();
   await expect(page.getByText(/Primer día del período con vistas registradas: 24.*parte del día UTC/)).toBeVisible();
   await expect(page.getByText('/projects/pad', { exact: true })).toBeVisible();
   await expect(page.getByText('/secret-single')).toHaveCount(0);

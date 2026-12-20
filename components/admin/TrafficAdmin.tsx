@@ -21,7 +21,7 @@ function List({ title, rows }: { title: string; rows: Ranked[] }) {
 
 export function requestTotals(rows: RequestBreakdown[]) {
   const sum = (filter: (row: RequestBreakdown) => boolean) => rows.filter(filter).reduce((total, row) => total + row.requests, 0);
-  return { humans: sum(row => !row.bot), bots: sum(row => !!row.bot), errors: sum(row => row.status >= 400), api: sum(row => row.kind === 'api') };
+  return { unflagged: sum(row => !row.bot), bots: sum(row => !!row.bot), errors: sum(row => row.status >= 400), api: sum(row => row.kind === 'api') };
 }
 
 /** Traction overview for /admin. Sensitive data (clients, networks) lives in /admin/traffic. */
@@ -32,9 +32,9 @@ export function TrafficAdmin({ days }: { days: number }) {
   if (!data) return <p>…</p>;
   const { summary } = data;
   return <>
-    <section className={styles.section}><h2 className={styles.sectionTitle}>Tráfico real</h2>
-      <Tiles items={[['Visitantes (únicos/día)', summary.totals.visitors], ['Vistas', summary.totals.views]]} />
-      <p className={styles.note}>Contado por el Worker, sin opt-in ni cookies. Bots, clientes pesados y redes:{' '}
+    <section className={styles.section}><h2 className={styles.sectionTitle}>Navegaciones filtradas</h2>
+      <Tiles items={[[`Visitantes estimados · ${summary.range.to} UTC`, summary.perDay.at(-1)?.visitors ?? 0], ['Vistas del período', summary.totals.views]]} />
+      <p className={styles.note}>Se excluyen el dueño, navegadores marcados, bots detectados y recargas en 30 s. Solicitudes sin filtrar en{' '}
         <Link href={`/${locale}/admin/traffic`}>tráfico sensible →</Link></p>
     </section>
     <List title="Páginas" rows={summary.pages} />

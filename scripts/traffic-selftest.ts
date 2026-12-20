@@ -11,7 +11,7 @@ import { ADMIN_SCHEMA } from '../lib/admin/schema.ts';
 
 // Migration and runtime schema must not drift.
 const squash = (sql: string) => sql.replace(/--.*$/gm, '').replace(/\s+/g, ' ').replace(/;\s*/g, ';').trim();
-assert.equal(squash(readFileSync('migrations/0009_traffic.sql', 'utf8')), squash(TRAFFIC_SCHEMA.map(sql => `${sql};`).join('\n')));
+assert.equal(squash(readFileSync('migrations/0009_traffic.sql', 'utf8') + readFileSync('migrations/0011_filtered_traffic.sql', 'utf8')), squash(TRAFFIC_SCHEMA.map(sql => `${sql};`).join('\n')));
 
 assert.equal(squash(readFileSync('migrations/0010_admin_passkeys.sql', 'utf8')), squash(ADMIN_SCHEMA.map(sql => `${sql};`).join('\n')));
 
@@ -21,6 +21,7 @@ function prepare(sql: string) {
   let values: (string | number | null)[] = [];
   const stmt = {
     bind(...args: (string | number | null)[]) { values = args; return stmt; },
+    async first() { return sqlite.prepare(sql).get(...values); },
     run() { return sqlite.prepare(sql).run(...values); },
     async all() { return { results: sqlite.prepare(sql).all(...values).map(row => ({ ...row })) }; },
   };
@@ -44,10 +45,20 @@ assert.equal(referrerOf(new URL('https://openhios.dev/es?ref=<script>'), 'not a 
 // Classification.
 const chrome = 'Mozilla/5.0 (Windows NT 10.0) AppleWebKit/537.36 Chrome/130 Safari/537.36';
 const req = (path: string, headers: Record<string, string> = {}, method = 'GET') =>
-  new Request(`https://openhios.dev${path}`, { method, headers: { 'user-agent': chrome, 'cf-connecting-ip': '203.0.113.7', ...headers } });
+  new Request(`https://openhios.dev${path}`, { method, headers: {
+    'sec-fetch-mode': 'navigate', 'sec-fetch-dest': 'document', 'sec-fetch-user': '?1', accept: 'text/html',
+    'user-agent': chrome, 'cf-connecting-ip': '203.0.113.7', ...headers } });
 assert.equal(classify(req('/es'), 200, 'text/html').pageView, true);
 assert.equal(classify(req('/es/tools', { rsc: '1' }), 200, 'text/x-component').kind, 'nav');
-assert.equal(classify(req('/es/tools', { rsc: '1' }), 200, 'text/x-component').pageView, true);
+const nav = { rsc: '1', 'sec-fetch-dest': 'empty', 'sec-fetch-site': 'same-origin',
+  'next-router-state-tree': '[]', referer: 'https://openhios.dev/es' };
+assert.equal(classify(req('/es/tools', nav), 200, 'text/x-component').pageView, true);
+assert.equal(classify(req('/es', nav), 200, 'text/x-component').pageView, false);
+assert.equal(classify(req('/es/tools', { rsc: '1' }), 200, 'text/x-component').pageView, false);
+assert.equal(classify(req('/es/tools', { ...nav, 'next-router-segment-prefetch': '/x' }), 200, 'text/x-component').pageView, false);
+for (const key of ['sec-fetch-user', 'sec-fetch-mode', 'sec-fetch-dest', 'accept']) {
+  assert.equal(classify(req('/es', { [key]: '' }), 200, 'text/html').pageView, false);
+}
 assert.equal(classify(req('/es/tools', { rsc: '1', 'next-router-prefetch': '1' }), 200, 'text/x-component').pageView, false);
 assert.equal(classify(req('/es/nope'), 404, 'text/html').pageView, false);
 assert.equal(classify(req('/es/admin/traffic'), 200, 'text/html').pageView, false);
@@ -82,7 +93,7 @@ await recordTraffic(env, req('/es', {}, 'HEAD'), html(), cf, now);
 const range = trafficRange(7, now);
 const summary = await readTrafficSummary(db, range, 20, now);
 assert.equal(summary.totals.views, 3);
-assert.equal(summary.totals.visitors, 1); // Same IP+UA on one day is one visitor.
+assert.equal(summary.perDay.at(-1)?.visitors, 1); // Same IP+UA on one day is one visitor.
 assert.equal(summary.perDay.length, 7);
 assert.deepEqual(summary.referrers, [{ name: 'news.ycombinator.com', count: 1 }]);
 assert.deepEqual(summary.countries, [{ name: 'AR', count: 2 }, { name: 'DE', count: 1 }]);
@@ -106,6 +117,23 @@ const limited = { ...env, RATE_LIMIT_120: { async limit() { calls += 1; return {
 await recordTraffic(limited, req('/es'), html(), cf, now);
 assert.equal(calls, 1);
 assert.equal((await readTrafficSummary(db, range, 20, now)).totals.views, 3);
+
+// Exclusions and deduplication must affect all rankings and never mix legacy history.
+sqlite.exec(`CREATE TABLE users (id TEXT, github_id INTEGER);
+  CREATE TABLE sessions (id TEXT, user_id TEXT, expires_at INTEGER);
+  INSERT INTO users VALUES ('owner',37183343), ('reader',99);
+  INSERT INTO sessions VALUES ('o','owner',4102444800), ('r','reader',4102444800);
+  INSERT INTO traffic_pages VALUES ('2026-10-31','/legacy','es','AR','',500);
+  INSERT INTO traffic_visitors VALUES ('2026-10-31','legacy');`);
+for (const headers of [{ cookie: 'hios_session=o' }, { cookie: 'a=b; hios_exclude_traffic=1' },
+  { 'sec-gpc': '1' }, { dnt: '1' }, { 'cf-connecting-ip': '' }]) {
+  await recordTraffic(env, req('/es/ignored', headers), html(), cf, now);
+}
+await recordTraffic(env, req('/es/ignored'), html(), { botManagement: { score: 7 } }, now);
+await recordTraffic(env, req('/es?ref=retry'), html(), cf, new Date(+now + 29999));
+assert.deepEqual(await readTrafficSummary(db, range, 20, now), summary);
+await recordTraffic(env, req('/es', { cookie: 'hios_session=r' }), html(), cf, new Date(+now + 30000));
+assert.equal((await readTrafficSummary(db, range)).totals.views, 4);
 
 // Retention.
 sqlite.exec("INSERT INTO traffic_clients VALUES ('2000-01-01','x','ua','p',0,'','XX',0,1,0,0,'/',200,'t')");
