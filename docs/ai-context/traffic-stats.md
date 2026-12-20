@@ -1,4 +1,4 @@
-# Server-side traffic stats (2026-10-31)
+# Server-side traffic stats
 
 Replaces the manual Cloudflare snapshot. Nothing to run by hand.
 
@@ -11,25 +11,39 @@ and files with an extension that do reach it are skipped unless they fail.
 
 | Table | What | Retention |
 |---|---|---|
-| `traffic_pages` | page views per day × path × locale × country × referrer | 400 days |
-| `traffic_visitors` | daily-rotating HMAC(day, ip, ua) → unique visitors per day | 400 days |
+| `filtered_pages` | page views per day × path × locale × country × referrer | 400 days |
+| `filtered_visitors` | daily-rotating HMAC(day, ip, ua) → unique visitors per day | 400 days |
+| `traffic_recent` | daily keyed digest of visitor, locale and path for repeat suppression | through next UTC day |
 | `traffic_requests` | requests per day × kind (page/nav/api/asset/other) × status class × bot | 400 days |
 | `traffic_clients` | per client: HMAC(ip), /24 or /48 prefix, ASN, provider, country, UA, requests, errors, 404s, last path | 14 days |
 
-A page view is a human, successful GET of an HTML page or a Next client
-navigation (`RSC: 1`), never a prefetch. Bots are detected by UA plus
-Cloudflare verified-bot fields when present.
+Public and admin audience figures use only the filtered tables, starting at rollout.
+Legacy `traffic_pages` and `traffic_visitors` expire on their original schedule.
+Visitors are estimates per UTC day. The tile shows the latest day, including partial days.
+
+Count only successful localized production GETs with browser fetch metadata.
+HTML requires a user-activated document navigation. RSC requires a same-origin
+route change, router state and a component response. Ignore prefetch, admin,
+DNT/GPC, known bot UAs, verified bots and Cloudflare bot scores 1–29.
+A repeated page in the same locale counts once per visitor for 30 seconds.
+Cached navigations and browsers missing these headers can be missed.
+Automated clients that mimic browser behaviour can still pass.
+
+The Worker checks the owner session before counting. The owner profile response
+also marks the browser with `hios_exclude_traffic=1` for one year, including after
+logout. Other team browsers can opt out in `/es/workbench/settings`. This marker
+suppresses optional analytics too. Keep request diagnostics separate for abuse triage.
 
 Raw IPs are never stored. The HMAC key is the `ANALYTICS_SALT` Worker secret,
 falling back to `GITHUB_CLIENT_SECRET`. Changing the secret resets client ids.
 
-The schema lives in `lib/traffic/schema.ts` and `migrations/0009_traffic.sql`
+The schema lives in `lib/traffic/schema.ts` and migrations 0009 and 0011
 (the self-test keeps them equal). The Worker also runs `CREATE TABLE IF NOT
 EXISTS` once per isolate, so a deploy without `npm run db:migrate` still works.
 
 Flood protection: a client over 120 requests/minute (per Cloudflare location)
 stops being written until it slows down, so it cannot burn the D1 write quota.
-D1 free tier is 100k rows written/day; a page view writes 4 rows, an API call 2.
+A new visitor’s first page can write five rows including diagnostics.
 
 ## Where to read it
 

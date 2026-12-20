@@ -1,3 +1,4 @@
+import { excludedBrowser } from '../traffic/exclusion.ts';
 import { isTelemetryEnabled } from '../telemetry.ts';
 import { browserPage } from './paths.ts';
 import type { EventName } from './model.ts';
@@ -8,6 +9,7 @@ export function sendUsage(eventName: EventName, pathname: string, toolId?: strin
   const page = browserPage(pathname);
   if (!page) return;
   try {
+    if (excludedBrowser(document.cookie)) return;
     const event = parseUsageEvent({ version: 2, eventId: crypto.randomUUID(), eventName, ...page, toolId: toolId ?? page.toolId });
     if (!event) return;
     const body = JSON.stringify(event);

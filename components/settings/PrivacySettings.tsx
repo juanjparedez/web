@@ -5,6 +5,8 @@ import { Modal, Switch, message } from 'antd';
 import { useTranslations } from 'next-intl';
 import { useCurrentUser } from '@/lib/hooks/useCurrentUser';
 import { isTelemetryEnabled, setTelemetryEnabled } from '@/lib/telemetry';
+import { excludedBrowser } from '@/lib/traffic/exclusion';
+import { BrowserExclusion } from './BrowserExclusion';
 import styles from './privacySettings.module.css';
 
 async function clearLocalStorages(): Promise<boolean> {
@@ -37,11 +39,14 @@ async function clearCachesAndSw(): Promise<void> {
 export function PrivacySettings() {
     const t = useTranslations('PrivacySettings');
     const { user } = useCurrentUser();
+    const [excluded, setExcluded] = useState(false);
+    const blocked = excluded || !!user?.isOwner;
     const [telemetry, setTelemetry] = useState(false);
     const [modal, modalContextHolder] = Modal.useModal();
     const [messageApi, messageContextHolder] = message.useMessage();
 
     useEffect(() => {
+        setExcluded(excludedBrowser(document.cookie));
         setTelemetry(isTelemetryEnabled());
     }, []);
 
@@ -69,16 +74,17 @@ export function PrivacySettings() {
                 <h2 className={styles.title}>{t('title')}</h2>
                 <p className={styles.intro}>{t('intro')}</p>
             </header>
+            <BrowserExclusion owner={!!user?.isOwner} excluded={excluded} onChange={setExcluded} />
 
             <div className={styles.block}>
                 <div className={styles.blockHeader}>
                     <h3 className={styles.blockTitle}>{t('telemetryTitle')}</h3>
-                    <Switch checked={telemetry} onChange={toggleTelemetry} aria-label={t('telemetryTitle')} />
+                    <Switch disabled={blocked} checked={!blocked && telemetry} onChange={toggleTelemetry} aria-label={t('telemetryTitle')} />
                 </div>
                 <p className={styles.hint}>{t('telemetryHint')}</p>
                 <p className={styles.hint}>{t('infrastructureHint')}</p>
-                <p className={styles.state} data-on={telemetry}>
-                    {telemetry ? t('telemetryOn') : t('telemetryOff')}
+                <p className={styles.state} data-on={!blocked && telemetry}>
+                    {!blocked && telemetry ? t('telemetryOn') : t('telemetryOff')}
                 </p>
             </div>
 

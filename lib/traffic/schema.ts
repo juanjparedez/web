@@ -1,6 +1,6 @@
 /**
  * Server-side traffic tables. The same statements live in
- * migrations/0009_traffic.sql; the Worker also applies them once per isolate
+ * migrations/0009_traffic.sql and 0011_filtered_traffic.sql; the Worker also applies them once per isolate
  * so a deploy without `db:migrate` still records data.
  */
 export const TRAFFIC_SCHEMA = [
@@ -17,6 +17,13 @@ export const TRAFFIC_SCHEMA = [
   as_org TEXT NOT NULL, country TEXT NOT NULL, bot INTEGER NOT NULL, requests INTEGER NOT NULL,
   errors INTEGER NOT NULL, not_found INTEGER NOT NULL, last_path TEXT NOT NULL, last_status INTEGER NOT NULL,
   last_seen TEXT NOT NULL, PRIMARY KEY (day, client, ua)) WITHOUT ROWID`,
+  `CREATE TABLE IF NOT EXISTS filtered_pages (
+  day TEXT NOT NULL, path TEXT NOT NULL, locale TEXT NOT NULL, country TEXT NOT NULL, referrer TEXT NOT NULL,
+  views INTEGER NOT NULL, PRIMARY KEY (day, path, locale, country, referrer)) WITHOUT ROWID`,
+  `CREATE TABLE IF NOT EXISTS filtered_visitors (
+  day TEXT NOT NULL, visitor TEXT NOT NULL, PRIMARY KEY (day, visitor)) WITHOUT ROWID`,
+  `CREATE TABLE IF NOT EXISTS traffic_recent (
+  day TEXT NOT NULL, receipt TEXT NOT NULL, seen INTEGER NOT NULL, PRIMARY KEY (day, receipt)) WITHOUT ROWID`,
 ] as const;
 
 /** Days kept per table. Visitors/pages are tiny; client rows are for abuse triage only. */

@@ -5,7 +5,7 @@ export interface Ranked { name: string; count: number }
 export interface TrafficSummary {
   range: { days: number; from: string; to: string; timezone: 'UTC' };
   generatedAt: string;
-  totals: { views: number; visitors: number };
+  totals: { views: number };
   perDay: { day: string; views: number; visitors: number }[];
   pages: Ranked[];
   referrers: Ranked[];
@@ -31,7 +31,7 @@ function rangeDays(range: TrafficSummary['range']) {
 }
 
 async function ranked(db: D1Database, column: string, range: TrafficSummary['range'], limit: number) {
-  const rows = await db.prepare(`SELECT ${column} AS name, SUM(views) AS count FROM traffic_pages
+  const rows = await db.prepare(`SELECT ${column} AS name, SUM(views) AS count FROM filtered_pages
     WHERE day BETWEEN ? AND ? AND ${column} != '' GROUP BY ${column} ORDER BY count DESC, name LIMIT ?`)
     .bind(range.from, range.to, limit).all<Ranked>();
   return rows.results;
@@ -40,8 +40,8 @@ async function ranked(db: D1Database, column: string, range: TrafficSummary['ran
 export async function readTrafficSummary(db: D1Database, range: TrafficSummary['range'], limit = 20, now = new Date()): Promise<TrafficSummary> {
   await ensureTrafficSchema(db);
   const [views, visitors, pages, referrers, countries, locales] = await Promise.all([
-    db.prepare('SELECT day, SUM(views) AS count FROM traffic_pages WHERE day BETWEEN ? AND ? GROUP BY day').bind(range.from, range.to).all<{ day: string; count: number }>(),
-    db.prepare('SELECT day, COUNT(*) AS count FROM traffic_visitors WHERE day BETWEEN ? AND ? GROUP BY day').bind(range.from, range.to).all<{ day: string; count: number }>(),
+    db.prepare('SELECT day, SUM(views) AS count FROM filtered_pages WHERE day BETWEEN ? AND ? GROUP BY day').bind(range.from, range.to).all<{ day: string; count: number }>(),
+    db.prepare('SELECT day, COUNT(*) AS count FROM filtered_visitors WHERE day BETWEEN ? AND ? GROUP BY day').bind(range.from, range.to).all<{ day: string; count: number }>(),
     ranked(db, 'path', range, limit), ranked(db, 'referrer', range, limit),
     ranked(db, 'country', range, limit), ranked(db, 'locale', range, 8),
   ]);
@@ -50,7 +50,7 @@ export async function readTrafficSummary(db: D1Database, range: TrafficSummary['
   const perDay = rangeDays(range).map(day => ({ day, views: viewsBy.get(day) ?? 0, visitors: visitorsBy.get(day) ?? 0 }));
   return {
     range, generatedAt: now.toISOString(),
-    totals: perDay.reduce((sum, day) => ({ views: sum.views + day.views, visitors: sum.visitors + day.visitors }), { views: 0, visitors: 0 }),
+    totals: { views: perDay.reduce((sum, day) => sum + day.views, 0) },
     perDay, pages, referrers, countries, locales,
   };
 }

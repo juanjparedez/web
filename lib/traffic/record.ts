@@ -1,10 +1,13 @@
 import type { D1Database } from '@cloudflare/workers-types';
 import { classify, isPrefetch } from './classify.ts';
-import { clientId, ipPrefix, visitorId } from './identity.ts';
+import { clientId, ipPrefix } from './identity.ts';
 import { TRAFFIC_RETENTION, TRAFFIC_SCHEMA } from './schema.ts';
+import { internalVisit, viewStatements } from './views.ts';
+import type { OwnerEnv } from '../auth/owner.ts';
 
 interface Limiter { limit(options: { key: string }): Promise<{ success: boolean }> }
-export interface TrafficEnv {
+export interface TrafficEnv extends OwnerEnv {
+  AUTH_BASE_URL?: string;
   DB?: D1Database;
   RATE_LIMIT_120?: Limiter;
   ANALYTICS_SALT?: string;
@@ -16,7 +19,7 @@ export interface TrafficCf {
   asn?: number;
   asOrganization?: string;
   verifiedBotCategory?: string;
-  botManagement?: { verifiedBot?: boolean };
+  botManagement?: { verifiedBot?: boolean; score?: number };
 }
 
 let schemaReady: Promise<unknown> | null = null;
@@ -45,7 +48,8 @@ export async function recordTraffic(env: TrafficEnv, request: Request, response:
   const client = ip ? await clientId(secret, ip) : 'unknown';
   if (env.RATE_LIMIT_120 && !(await env.RATE_LIMIT_120.limit({ key: `traffic:${client}` })).success) return;
 
-  const verified = cf.botManagement?.verifiedBot === true || Boolean(cf.verifiedBotCategory);
+  const score = cf.botManagement?.score ?? 0;
+  const verified = (score >= 1 && score < 30) || cf.botManagement?.verifiedBot === true || Boolean(cf.verifiedBotCategory);
   const facts = classify(request, response.status, response.headers.get('content-type') ?? '', verified);
   if (facts.kind === 'asset' && response.status < 400) return; // Static files say nothing about traction or abuse.
   if (facts.kind === 'api' && facts.path === '/api/auth/me' && response.status < 400) return;
@@ -64,13 +68,9 @@ export async function recordTraffic(env: TrafficEnv, request: Request, response:
         facts.bot ? 1 : 0, error, response.status === 404 ? 1 : 0, `${request.method} ${fullPath(facts.locale, facts.path)}`.slice(0, 200),
         response.status, now.toISOString()),
   ];
-  if (facts.pageView) {
-    statements.push(
-      db.prepare(`INSERT INTO traffic_pages (day, path, locale, country, referrer, views) VALUES (?, ?, ?, ?, ?, 1)
-        ON CONFLICT(day, path, locale, country, referrer) DO UPDATE SET views = views + 1`)
-        .bind(day, facts.path, facts.locale, country, facts.referrer),
-      db.prepare('INSERT OR IGNORE INTO traffic_visitors (day, visitor) VALUES (?, ?)').bind(day, await visitorId(secret, day, ip, ua)),
-    );
+  if (facts.pageView && ip && new URL(request.url).origin === (env.AUTH_BASE_URL || 'https://openhios.dev')
+    && !(await internalVisit(db, request, env))) {
+    statements.push(...await viewStatements(db, facts, { secret, day, ip, ua, country, timestamp: now.getTime() }));
   }
   await ensureTrafficSchema(db);
   await db.batch(statements);
@@ -80,6 +80,8 @@ export async function pruneTraffic(db: D1Database) {
   await ensureTrafficSchema(db);
   const cut = (table: string, days: number) => db.prepare(`DELETE FROM ${table} WHERE day < date('now', ?)`).bind(`-${days} days`);
   await db.batch([
+    cut('filtered_pages', TRAFFIC_RETENTION.pages), cut('filtered_visitors', TRAFFIC_RETENTION.visitors),
+    cut('traffic_recent', 1),
     cut('traffic_pages', TRAFFIC_RETENTION.pages), cut('traffic_visitors', TRAFFIC_RETENTION.visitors),
     cut('traffic_requests', TRAFFIC_RETENTION.requests), cut('traffic_clients', TRAFFIC_RETENTION.clients),
   ]);
