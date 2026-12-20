@@ -1,5 +1,6 @@
 'use client';
 
+import { useSimulationChange } from '@/lib/hooks/useSimulationChange';
 import { useState } from 'react';
 import { Instrument, Screen, Controls, Readouts, Chips } from '../ui/Instrument';
 import { RangeField } from '../ui/RangeField';
@@ -29,6 +30,7 @@ export function IonosphereLab() {
   const [time, setTime] = useState<Time>('day');
   const [f, setF] = useState(7.1);
   const [angle, setAngle] = useState(25);
+  useSimulationChange('radio-ionosphere', time, f, angle);
   const reflectKm = 300;
   const rad = (angle * Math.PI) / 180;
   const incidence = Math.PI / 2 - rad;

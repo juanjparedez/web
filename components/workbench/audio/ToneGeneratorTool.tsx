@@ -1,4 +1,5 @@
 'use client';
+import { markActivity } from '@/lib/analytics/activity';
 import { ToolPresetBinding, textField, numberField } from '@/components/workbench/ToolPresetBinding';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -112,6 +113,7 @@ export function ToneGeneratorTool() {
       sourceRef.current = oscillator;
     }
     setPlaying(true);
+    markActivity();
   };
 
   const updateMode = (next: SignalMode) => {

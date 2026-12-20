@@ -2181,6 +2181,8 @@
                 "preset_open": "Geöffnete Presets",
                 "workspace_open": "Geöffnete Arbeitsbereiche",
                 "handoff_complete": "Empfangene Übertragungen",
+                "tool_use": "Werkzeuginteraktionen",
+                "simulation_run": "Aktivierte Simulationen",
                 "export_generated": "Vorbereitete Exporte"
             },
             "totalsExports": "Vorbereitete Exporte"

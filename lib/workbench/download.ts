@@ -4,6 +4,7 @@
  * hand-roll it (was duplicated in MermaidTool / ExcalidrawTool). Client-only,
  * no login. An optional aggregate event contains no filename or file content.
  */
+import { markActivity } from '../analytics/activity';
 import { trackWorkbench } from './events';
 
 export function downloadBlob(data: BlobPart, filename: string, mime: string): void {
@@ -15,6 +16,7 @@ export function downloadBlob(data: BlobPart, filename: string, mime: string): vo
   document.body.appendChild(anchor);
   anchor.click();
   anchor.remove();
+  markActivity();
   trackWorkbench('export_generated');
   // Give mobile browsers time to consume the URL before releasing it.
   setTimeout(() => URL.revokeObjectURL(url), 60_000);

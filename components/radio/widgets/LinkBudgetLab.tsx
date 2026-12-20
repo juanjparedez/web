@@ -1,5 +1,6 @@
 'use client';
 
+import { useSimulationChange } from '@/lib/hooks/useSimulationChange';
 import { useState } from 'react';
 import { pathLossDb, radioHorizonKm, wattsToDbm } from '@/lib/radio/physics';
 import { Instrument, Controls, Readouts, Chips } from '../ui/Instrument';
@@ -29,6 +30,7 @@ export function LinkBudgetLab() {
   const [h1, setH1] = useState(1.5);
   const [h2, setH2] = useState(1.5);
   const [antGain, setAntGain] = useState(0);
+  useSimulationChange('radio-link', radio, env, km, h1, h2, antGain);
   const r = RADIOS.find((x) => x.value === radio) ?? RADIOS[0];
   const e = ENV.find((x) => x.value === env) ?? ENV[0];
   const gains = 2 * r.gain + antGain;

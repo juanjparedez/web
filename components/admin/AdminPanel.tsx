@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useLocale } from 'next-intl';
 import { useUsageSummary } from '@/lib/hooks/useUsageSummary';
 import { UsageAnalyticsResults } from '@/components/workbench/UsageAnalyticsResults';
+import { ActivityAdmin } from './ActivityAdmin';
 import { TrafficAdmin } from './TrafficAdmin';
 import { InventoryAdmin } from './InventoryAdmin';
 import { AdminGate, RangePicker } from './AdminGate';
@@ -17,13 +18,14 @@ function Panel() {
     <header className={styles.head}><span className={'tech-label ' + styles.kicker}>HIOS / ADMIN</span><h1 className={styles.title}>Panel</h1>
       <RangePicker days={days} onChange={setDays} />
     </header>
-    <InventoryAdmin />
+    {status === 'loading' && <p role="status">Cargando actividad…</p>}
+    {status === 'ready' && data && <ActivityAdmin key={days} activity={data.activity} />}
+    {(status === 'auth' || status === 'error') && <p className={styles.note}>No se pudo cargar la actividad.</p>}
     <TrafficAdmin days={days} />
     <details className={styles.section}><summary>Eventos voluntarios (opt-in, muestra parcial)</summary>
-      {status === 'loading' ? <p>…</p> : null}
-      {status === 'error' ? <p className={styles.note}>No se pudo cargar el resumen.</p> : null}
       {data ? <UsageAnalyticsResults data={data} /> : null}
     </details>
+    <InventoryAdmin />
     <AdminLinks locale={locale} />
   </main>;
 }

@@ -1,5 +1,6 @@
 'use client';
 
+import { useSimulationChange } from '@/lib/hooks/useSimulationChange';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
@@ -33,6 +34,7 @@ export function SpectrumExplorer() {
   const { ref, width } = useWidth();
   const [mode, setMode] = useState<'webgl' | 'canvas' | null>(null);
   const [running, setRunning] = useState(false);
+  useSimulationChange('espectro-explorador', running, view.range[0], view.range[1]);
   const hydrated = useRef(false);
   useEffect(() => {
     const saved = readSharedSpectrumFreq(0, 26);

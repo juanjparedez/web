@@ -1,5 +1,6 @@
 'use client';
 
+import { useSimulationChange } from '@/lib/hooks/useSimulationChange';
 import { useEffect, useMemo, useState } from 'react';
 import { laserColor } from '@/lib/spectrum/color';
 import { sci, sig } from '@/lib/spectrum/format';
@@ -19,6 +20,7 @@ export function FiberLab() {
   const [fiberId, setFiberId] = useState('water');
   const [launch, setLaunch] = useState(30);
   const [laser, setLaser] = useState(650);
+  useSimulationChange('espectro-fibra', fiberId, launch, laser);
   const fiber = FIBERS.find((f) => f.id === fiberId)!;
   const result = useMemo(() => traceFiber(fiber.core, fiber.cladding, launch), [fiber, launch]);
   const color = useMemo(() => laserColor(laser), [laser]);

@@ -1,4 +1,5 @@
 'use client';
+import { markActivity } from '@/lib/analytics/activity';
 import { ToolPresetBinding, numberField } from '@/components/workbench/ToolPresetBinding';
 
 import { useEffect, useRef, useState } from 'react';
@@ -67,6 +68,7 @@ export function MetronomeTool() {
     await context.resume();
     click(context, true);
     setPlaying(true);
+    markActivity();
   };
 
   const activeBeat = Math.floor(step / subdivision);

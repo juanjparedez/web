@@ -1,5 +1,6 @@
 'use client';
 
+import { useSimulationChange } from '@/lib/hooks/useSimulationChange';
 import { Button, Segmented, Slider, Switch } from 'antd';
 import { useTranslations } from 'next-intl';
 import { CircuitDiagram } from './CircuitDiagram';
@@ -54,6 +55,7 @@ function CircuitReadings({ circuit }: { circuit: ReturnType<typeof useDcCircuit>
 export function CircuitLab() {
   const t = useTranslations('RadioBasics.lab');
   const circuit = useDcCircuit();
+  useSimulationChange('radio-dc', ...Object.values(circuit.settings));
   return <div className={styles.lab} data-testid="dc-circuit-lab">
     <div className={styles.heading}><h3>{t('title')}</h3><p>{t('intro')}</p></div>
     <Segmented block options={MODES.map(value => ({ value, label: t(value) }))} value={circuit.settings.mode} onChange={value => circuit.update('mode', value)} />

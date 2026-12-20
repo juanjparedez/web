@@ -5,7 +5,7 @@ import type { D1Database } from '@cloudflare/workers-types';
 import { classify, referrerOf, splitPath } from '../lib/traffic/classify.ts';
 import { ipPrefix, visitorId, clientId } from '../lib/traffic/identity.ts';
 import { recordTraffic, pruneTraffic } from '../lib/traffic/record.ts';
-import { readTrafficSummary, readRequestBreakdown, readTopClients, trafficRange } from '../lib/traffic/read.ts';
+import { readProjectInterest, readTrafficSummary, readRequestBreakdown, readTopClients, trafficRange } from '../lib/traffic/read.ts';
 import { TRAFFIC_SCHEMA } from '../lib/traffic/schema.ts';
 import { ADMIN_SCHEMA } from '../lib/admin/schema.ts';
 
@@ -134,6 +134,14 @@ await recordTraffic(env, req('/es?ref=retry'), html(), cf, new Date(+now + 29999
 assert.deepEqual(await readTrafficSummary(db, range, 20, now), summary);
 await recordTraffic(env, req('/es', { cookie: 'hios_session=r' }), html(), cf, new Date(+now + 30000));
 assert.equal((await readTrafficSummary(db, range)).totals.views, 4);
+
+await recordTraffic(env, req('/en/projects/pad/software'), html(), cf, now);
+await recordTraffic(env, req('/es/pinouts/pad'), html(), cf, now);
+await recordTraffic(env, req('/es/projects/speaker'), html(), cf, now);
+assert.deepEqual(await readProjectInterest(db, range), [
+  { slug: 'pad', views: 3, detail: 1, software: 1, pinouts: 1 },
+  { slug: 'speaker', views: 1, detail: 1, software: 0, pinouts: 0 },
+]);
 
 // Retention.
 sqlite.exec("INSERT INTO traffic_clients VALUES ('2000-01-01','x','ua','p',0,'','XX',0,1,0,0,'/',200,'t')");

@@ -1,5 +1,6 @@
 'use client';
 
+import { useSimulationChange } from '@/lib/hooks/useSimulationChange';
 import { useState } from 'react';
 import { MathLine } from '@/components/common/MathLine';
 import { simulateNanoVna } from '@/lib/radio/benchInstrumentsSim';
@@ -10,6 +11,7 @@ import styles from './multimeter.module.css';
 export function NanoVnaLab() {
   const [calibratedSolt, setCalibratedSolt] = useState<boolean>(true);
   const [elementLengthCm, setElementLengthCm] = useState<number>(51.5);
+  useSimulationChange('medicion-nanovna', calibratedSolt, elementLengthCm);
 
   const result = simulateNanoVna({ calibratedSolt, elementLengthCm });
   const lcdTone = result.status === 'warning' ? styles.lcdWarning : '';

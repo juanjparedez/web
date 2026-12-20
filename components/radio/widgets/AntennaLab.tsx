@@ -1,5 +1,6 @@
 'use client';
 
+import { useSimulationChange } from '@/lib/hooks/useSimulationChange';
 import { useState } from 'react';
 import { antennaLength, wavelength } from '@/lib/radio/physics';
 import { Instrument, Screen, Controls, Readouts, Chips } from '../ui/Instrument';
@@ -19,6 +20,7 @@ export function AntennaLab() {
   const [f, setF] = useState(7.1e6);
   const [kind, setKind] = useState<Kind>('dipole');
   const [k, setK] = useState(0.95);
+  useSimulationChange('radio-antenna', f, kind, k);
   const total = antennaLength(f, kind === 'dipole' ? 0.5 : 0.25, k);
   const arm = kind === 'dipole' ? total / 2 : total;
   const horizontalSpan = Math.max(total * 1.25, PERSON * 2.2);

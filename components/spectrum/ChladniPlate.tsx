@@ -1,5 +1,6 @@
 'use client';
 
+import { useSimulationChange } from '@/lib/hooks/useSimulationChange';
 import { useMemo, useState } from 'react';
 import { DRIVES, MODES, dominantMode, excitable, modeLabel, strength, type Drive } from '@/lib/spectrum/chladni/plate';
 import { useChladni } from './useChladni';
@@ -30,6 +31,7 @@ export function ChladniPlate() {
   const [logF, setLogF] = useState(START);
   const [driveId, setDriveId] = useState<'center' | 'offset'>('center');
   const [showField, setShowField] = useState(false);
+  useSimulationChange('espectro-chladni', logF, driveId);
   const drive = DRIVES[driveId], f = 10 ** logF;
   const res = useMemo(() => resonances(drive), [drive]);
   const s = useMemo(() => strength(f, drive), [f, drive]);

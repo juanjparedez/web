@@ -1,5 +1,6 @@
 'use client';
 
+import { useSimulationChange } from '@/lib/hooks/useSimulationChange';
 import { useState } from 'react';
 import { resonatorResponse, bandwidth, resonanceHalfPowerEdges } from '@/lib/radio/physics';
 import { Instrument, Screen, Controls, Readouts, Chips } from '../ui/Instrument';
@@ -16,6 +17,7 @@ export function ResonanceLab() {
   const [f0, setF0] = useState(7.1e6);
   const [q, setQ] = useState(50);
   const [kind, setKind] = useState<Kind>('parallel');
+  useSimulationChange('radio-resonance', f0, q, kind);
   const span = 0.3; // ±30 % alrededor de f0
   const fAt = (x: number) => f0 * (1 - span + (2 * span * x) / W);
   const xAt = (f: number) => ((f / f0 - (1 - span)) / (2 * span)) * W;

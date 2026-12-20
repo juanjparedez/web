@@ -1,5 +1,6 @@
 'use client';
 
+import { useSimulationChange } from '@/lib/hooks/useSimulationChange';
 import { useState } from 'react';
 import { inductiveReactance, capacitiveReactance, resonantFrequency } from '@/lib/radio/physics';
 import { Instrument, Screen, Controls, Readouts } from '../ui/Instrument';
@@ -18,6 +19,7 @@ export function ReactanceLab() {
   const [l, setL] = useState(1e-6);
   const [c, setC] = useState(100e-12);
   const [f, setF] = useState(7e6);
+  useSimulationChange('radio-reactance', l, c, f);
   const f0 = resonantFrequency(l, c);
   const xl: [number, number][] = []; const xc: [number, number][] = [];
   for (let e = 5; e <= 9.001; e += 0.05) {

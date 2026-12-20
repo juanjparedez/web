@@ -1,5 +1,6 @@
 'use client';
 
+import { useSimulationChange } from '@/lib/hooks/useSimulationChange';
 import { useState } from 'react';
 import { MathLine } from '@/components/common/MathLine';
 import {
@@ -27,6 +28,7 @@ export function OscilloscopeLab() {
   const [compensation, setCompensation] = useState<ScopeCompensation>('calibrated');
   const [groundClip, setGroundClip] = useState<ScopeGroundClip>('circuit-gnd');
   const [triggerLocked, setTriggerLocked] = useState<boolean>(true);
+  useSimulationChange('medicion-osciloscopio', signalId, coupling, probeRatio, compensation, groundClip, triggerLocked);
 
   const result = simulateOscilloscope({
     signalId,

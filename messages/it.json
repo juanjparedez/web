@@ -2181,6 +2181,8 @@
                 "preset_open": "Preset aperti",
                 "workspace_open": "Spazi aperti",
                 "handoff_complete": "Trasferimenti ricevuti",
+                "tool_use": "Interazioni con strumenti",
+                "simulation_run": "Simulazioni attivate",
                 "export_generated": "Esportazioni preparate"
             },
             "totalsExports": "Esportazioni preparate"

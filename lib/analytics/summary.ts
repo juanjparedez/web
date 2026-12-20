@@ -20,6 +20,21 @@ function ranked(rows: DailyUsage[], key: 'path' | 'tool_id' | 'locale', event?: 
   return [...counts].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
 }
 
+function activity(rows: DailyUsage[]): UsageSummary['activity'] {
+  const grouped = new Map<string, UsageSummary['activity'][number]>();
+  for (const { version, tool_id: id, event_name: event, count } of rows) {
+    if (version !== 2 || !id) continue;
+    const item = grouped.get(id) ?? { id, opens: 0, uses: 0, exports: 0, runs: 0 };
+    if (event === 'tool_open') item.opens += count;
+    else if (event === 'tool_use') item.uses += count;
+    else if (event === 'export_generated') item.exports += count;
+    else if (event === 'simulation_run') item.runs += count;
+    else continue;
+    grouped.set(id, item);
+  }
+  return [...grouped.values()];
+}
+
 export function summarizeUsage(rows: DailyUsage[], range: UsageSummary['range']): UsageSummary {
   const totals: UsageTotals = { events: 0, pageViews: 0, toolOpens: 0, handoffsReceived: 0, exportsGenerated: 0, legacyEvents: 0 };
   const timelineCounts = new Map<string, number>();
@@ -34,7 +49,7 @@ export function summarizeUsage(rows: DailyUsage[], range: UsageSummary['range'])
     timelineCounts.set(key, (timelineCounts.get(key) ?? 0) + row.count);
   }
   return {
-    range, totals,
+    range, totals, activity: activity(rows),
     timeline: daysInRange(range).flatMap(day => EVENT_NAMES.map(event_name => ({ day, event_name, count: timelineCounts.get(`${day}:${event_name}`) ?? 0 }))),
     topPages: ranked(rows, 'path', 'page_view').slice(0, 20).map(row => ({ path: row.name, count: row.count })),
     topTools: ranked(rows, 'tool_id', 'tool_open').slice(0, 20).map(row => ({ toolId: row.name, count: row.count })),

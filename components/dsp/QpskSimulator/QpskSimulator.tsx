@@ -1,5 +1,6 @@
 'use client';
 
+import { markActivity } from '@/lib/analytics/activity';
 import React, { useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import type { Dibit, QpskSimConfig, ScreenViewMode } from './types';
@@ -29,10 +30,13 @@ export function QpskSimulator({ initialDibits = INITIAL_DIBITS, className }: Qps
   const timeCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const constCanvasRef = useRef<HTMLCanvasElement | null>(null);
   useQpskAnimation({ timeCanvasRef, constCanvasRef, config });
-  const onChange = (patch: Partial<QpskSimConfig>) => setConfig((prev) => ({ ...prev, ...patch }));
-  const onSymbolTap = (index: number) => setConfig((prev) => ({
-    ...prev, dibits: prev.dibits.map((dibit, i) => i === index ? getNextDibit(dibit) : dibit),
-  }));
+  const onChange = (patch: Partial<QpskSimConfig>) => {
+    if (patch.running ?? config.running) markActivity('qpsk-modulator');
+    setConfig(prev => ({ ...prev, ...patch }));
+  };
+  const onSymbolTap = (index: number) => onChange({
+    dibits: config.dibits.map((dibit, i) => i === index ? getNextDibit(dibit) : dibit),
+  });
   return (
     <section className={[styles.instrumentChassis, className].filter(Boolean).join(' ')}
       aria-label={t('ariaLabel')}>

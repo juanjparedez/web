@@ -11,6 +11,8 @@ La participación continúa siendo voluntaria. La nueva clave `hios-telemetry-v2
 | Evento | Significado y límite |
 |---|---|
 | `page_view` | Navegación a una página admitida. Volver a una página o recargar puede sumar otra vista. |
+| `tool_use` | Primera edición de entrada o acción instrumentada (reproducción, exportación) de una herramienta por navegación. No mide éxito. |
+| `simulation_run` | Primera activación de cada modelo por navegación. Cambiar parámetros de un simulador continuo cuenta una vez, cargar el estado inicial no cuenta. Solo se envía el identificador de catálogo. |
 | `tool_open` | Apertura de una herramienta del catálogo; no acredita uso exitoso. |
 | `search_select` | Selección de un resultado con consulta activa. Nunca contiene la consulta. |
 | `preset_open` | Inicio de apertura de un preset; no acredita aplicación. |
@@ -18,7 +20,7 @@ La participación continúa siendo voluntaria. La nueva clave `hios-telemetry-v2
 | `handoff_complete` | Transferencia leída y entregada al receptor de la herramienta. No certifica que todos los parámetros fueran válidos ni una tarea completada. |
 | `export_generated` | Archivo preparado y descarga iniciada mediante `downloadBlob`. No confirma guardado en disco, ni cubre herramientas que exportan por otro mecanismo. |
 
-No existe una métrica de personas o usuarios únicos. Las métricas anteriores basadas en `COUNT(DISTINCT user_id)` se eliminaron. El tráfico del dueño sigue siendo parte de la muestra si activa voluntariamente la medición en su navegador; puede dejarla desactivada. No se consulta la sesión para clasificarlo.
+No existe una métrica de personas o usuarios únicos. Las métricas anteriores basadas en `COUNT(DISTINCT user_id)` se eliminaron. La cookie de exclusión del navegador, automática al consultar el perfil del dueño, impide enviar eventos. El endpoint de eventos no recibe la sesión. Aplicar la migración 0012 antes de habilitar los nuevos tipos de eventos.
 
 ## Datos y retención
 

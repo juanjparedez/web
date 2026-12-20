@@ -1,5 +1,6 @@
 'use client';
 
+import { useSimulationChange } from '@/lib/hooks/useSimulationChange';
 import { useState } from 'react';
 import { resonatorResponse } from '@/lib/radio/physics';
 import { sdrAdcDynamicRangeDb, sdrEffectiveDynamicRangeDb } from '@/lib/radio/sdrSnr';
@@ -38,6 +39,7 @@ export function ReceiverLab() {
   const [picked, setPicked] = useState('mix');
   const [sdrRate, setSdrRate] = useState(2.4e6);
   const [sdrBits, setSdrBits] = useState('12');
+  useSimulationChange('radio-receiver', arch, rf, fi, picked, sdrRate, sdrBits);
   const chain = CHAINS[arch];
   const lo = rf + fi;
   const image = rf + 2 * fi;

@@ -1,5 +1,6 @@
 'use client';
 
+import { useSimulationChange } from '@/lib/hooks/useSimulationChange';
 import { useState } from 'react';
 import { solveOhm, type OhmKey } from '@/lib/radio/physics';
 import { Instrument, Screen, Controls, Readouts, Chips } from '../ui/Instrument';
@@ -20,6 +21,7 @@ const META: Record<OhmKey, { label: string; unit: string; min: number; max: numb
 export function OhmLab() {
   const [pair, setPair] = useState<Pair>('vr');
   const [vals, setVals] = useState<Record<OhmKey, number>>({ v: 13.8, i: 1, r: 50, p: 100 });
+  useSimulationChange('radio-ohm', pair, vals);
   const [a, b] = PAIRS[pair];
   const res = solveOhm(a, vals[a], b, vals[b]);
   const flow = res ? Math.min(6, Math.max(0.3, Math.log10(res.i * 1000 + 1) * 1.6)) : 0;

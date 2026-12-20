@@ -1,5 +1,6 @@
 'use client';
 
+import { useSimulationChange } from '@/lib/hooks/useSimulationChange';
 import { useState } from 'react';
 import { Instrument, Screen, Controls, Readouts, Chips, ScopeGrid } from '../ui/Instrument';
 import { RangeField } from '../ui/RangeField';
@@ -22,6 +23,7 @@ export function ModulationScope() {
   const [mode, setMode] = useState<Mode>('AM');
   const [level, setLevel] = useState(0.8);
   const [beta, setBeta] = useState(1.5);
+  useSimulationChange('radio-modulation', mode, level, beta);
   const t = useAnimationTime();
   const rf: [number, number][] = []; const msg: [number, number][] = [];
   for (let x = 0; x <= W; x += 1.5) {

@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import { ProjectRanking } from './ProjectRanking';
 import { Table } from 'antd';
 import { useLocale } from 'next-intl';
 import { useAdminTraffic } from '@/lib/hooks/useAdminTraffic';
@@ -32,13 +33,16 @@ export function TrafficAdmin({ days }: { days: number }) {
   if (!data) return <p>…</p>;
   const { summary } = data;
   return <>
+    <ProjectRanking projects={data.projects} />
     <section className={styles.section}><h2 className={styles.sectionTitle}>Navegaciones filtradas</h2>
       <Tiles items={[[`Visitantes estimados · ${summary.range.to} UTC`, summary.perDay.at(-1)?.visitors ?? 0], ['Vistas del período', summary.totals.views]]} />
       <p className={styles.note}>Se excluyen el dueño, navegadores marcados, bots detectados y recargas en 30 s. Solicitudes sin filtrar en{' '}
         <Link href={`/${locale}/admin/traffic`}>tráfico sensible →</Link></p>
     </section>
+    <details className={styles.section}><summary>Detalle del tráfico por página, origen y país</summary>
     <List title="Páginas" rows={summary.pages} />
     <List title="Referrers" rows={summary.referrers} />
     <List title="Países" rows={summary.countries} />
+    </details>
   </>;
 }

@@ -1,5 +1,6 @@
 'use client';
 
+import { useSimulationChange } from '@/lib/hooks/useSimulationChange';
 import { useEffect, useState } from 'react';
 import { bandAt } from '@/lib/spectrum/bands';
 import { blackbodyColor, cssColor } from '@/lib/spectrum/color';
@@ -23,6 +24,7 @@ function kelvinText(k: number) {
 /** Planck's law on log–log axes: drag the temperature and watch Wien and Stefan–Boltzmann happen. */
 export function BlackbodyLab() {
   const [logT, setLogT] = useState(Math.log10(5772));
+  useSimulationChange('espectro-cuerpo-negro', logT);
   const kelvin = 10 ** logT;
   const { canvasRef, rendererRef, mode } = useRenderer(createPlanck);
   useEffect(() => { rendererRef.current?.render(kelvin); }, [kelvin, mode, rendererRef]);

@@ -1,5 +1,6 @@
 'use client';
 
+import { useSimulationChange } from '@/lib/hooks/useSimulationChange';
 import { useState } from 'react';
 import { MathLine } from '@/components/common/MathLine';
 import {
@@ -23,6 +24,7 @@ export function SwrMeterLab() {
   const [termination, setTermination] = useState<SwrTerminationId>('tuned-dipole');
   const [txMode, setTxMode] = useState<SwrTxMode>('fm-cw');
   const [txPowerW, setTxPowerW] = useState<1 | 5 | 50>(5);
+  useSimulationChange('medicion-roe', termination, txMode, txPowerW);
 
   const result = simulateSwrMeter({ termination, txMode, txPowerW });
 

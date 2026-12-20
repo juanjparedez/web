@@ -1,6 +1,6 @@
 import type { NextRequest } from 'next/server';
 import { requireAdmin } from '@/lib/admin/context';
-import { readRequestBreakdown, readTopClients, readTrafficSummary, trafficRange } from '@/lib/traffic/read';
+import { readProjectInterest, readRequestBreakdown, readTopClients, readTrafficSummary, trafficRange } from '@/lib/traffic/read';
 
 const headers = { 'Cache-Control': 'private, no-store' };
 const error = (message: string, status: number) => Response.json({ error: message }, { status, headers });
@@ -14,10 +14,11 @@ export async function GET(request: NextRequest) {
   const range = trafficRange(days);
   try {
     const { db } = ctx;
-    const [summary, requests, clients] = await Promise.all([
+    const [summary, requests, clients, projects] = await Promise.all([
       readTrafficSummary(db, range, 30), readRequestBreakdown(db, range), readTopClients(db, trafficRange(Math.min(days, 14)), 50),
+      readProjectInterest(db, range),
     ]);
-    return Response.json({ summary, requests, clients }, { headers });
+    return Response.json({ summary, requests, clients, projects }, { headers });
   } catch {
     return error('Failed to load traffic', 503);
   }

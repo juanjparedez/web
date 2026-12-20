@@ -1,5 +1,6 @@
 'use client';
 
+import { markActivity } from '@/lib/analytics/activity';
 import { useEffect, useState } from 'react';
 import { BANDS, bandAt } from '@/lib/spectrum/bands';
 import { LANDMARKS } from '@/lib/spectrum/landmarks';
@@ -25,6 +26,7 @@ export function WaveLab() {
     if (saved !== null) setLogF(saved);
   }, []);
   const pickFreq = (next: number) => {
+    if (next !== logF) markActivity('espectro-onda');
     setLogF(next);
     writeSharedSpectrumFreq(next);
   };

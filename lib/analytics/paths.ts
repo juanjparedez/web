@@ -1,13 +1,10 @@
-import { LABS } from '../spectrum/labs.ts';
+import { simulationPaths } from './simulations.ts';
 import { workbenchTools } from '../../config/workbench.ts';
 import { ANALYTICS_LOCALES, type AnalyticsLocale } from './model.ts';
 
 const toolsByPath = new Map<string, string>(workbenchTools.filter(tool => !tool.external && tool.id !== 'usage-analytics').map(tool => [tool.href, tool.id]));
-for (const instrument of ['multimetro', 'osciloscopio', 'roe', 'nanovna']) {
-  toolsByPath.set(`/medicion/instrumentos/${instrument}`, `medicion-${instrument}`);
-}
-for (const { slug } of LABS) {
-  toolsByPath.set(`/espectro/${slug}`, `espectro-${slug}`);
+for (const [id, path] of simulationPaths) {
+  if (!id.startsWith('radio-')) toolsByPath.set(path, id);
 }
 // Older open tabs can still report inline lab opens against the index.
 const SPECTRUM_LABS = ['onda', 'cubeta', 'chladni', 'fibra', 'cuerpo-negro'] as const;
@@ -15,6 +12,7 @@ export const SPECTRUM_TOOL_IDS = new Set(SPECTRUM_LABS.map(id => `espectro-${id}
 export const ANALYTICS_TOOL_IDS = new Set([...toolsByPath.values(), ...SPECTRUM_TOOL_IDS]);
 const pages = new Set(['/espectro', '/medicion', '/medicion/multimetro', '/medicion/instrumentos', '/', '/workbench', '/workbench/spaces', '/workbench/sections', '/projects', '/blog', '/tools',
   '/pinouts', '/pinouts/pad', '/pinouts/btdac', '/pinouts/speaker', '/stats', '/guestbook', '/explore', '/calculators', '/prints', '/colophon']);
+for (const path of simulationPaths.values()) pages.add(path);
 const families = ['/projects/:project', '/blog/:article', '/print/:document'];
 
 /** Only catalog paths or fixed families ever leave the browser. */

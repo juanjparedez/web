@@ -260,3 +260,31 @@
   gap: 6px;
   margin-top: 6px;
 }
+
+.caption { font-size: 13px; line-height: 1.55; color: var(--hios-text-secondary); margin: 10px 0 14px; }
+.metrics { max-width: 100%; overflow-x: auto; padding-bottom: 3px; }
+.metrics strong { margin-left: 4px; font-variant-numeric: tabular-nums; }
+.ranking {
+  list-style: none;
+  padding: 0 16px;
+  margin: 0 0 12px;
+  border: 1px solid var(--hios-border);
+  border-radius: 12px;
+  background: var(--hios-bg-secondary);
+}
+.ranking li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 4px 16px;
+  padding: 13px 0;
+  color: var(--hios-text);
+}
+.ranking li + li { border-top: 1px solid var(--hios-border); }
+.rankName { font-weight: 600; overflow-wrap: anywhere; }
+.rankName a { color: inherit; }
+.rankName a:hover { text-decoration: underline; }
+.ranking strong { font-family: var(--font-stack-mono); }
+.ranking small { grid-column: 1 / -1; color: var(--hios-text-secondary); }
+.ranking li > div { grid-column: 1 / -1; margin-top: 5px; border-radius: 3px; background: var(--hios-border); }
+.ranking li > div span { display: block; height: 4px; border-radius: inherit; background: var(--accent); }

@@ -1,5 +1,6 @@
 'use client';
 
+import { useSimulationChange } from '@/lib/hooks/useSimulationChange';
 import { useState } from 'react';
 import { COAX_CABLES, cableLossDb, powerAfterLoss } from '@/lib/radio/coax';
 import { Instrument, Screen, Controls, Readouts, Chips } from '../ui/Instrument';
@@ -15,6 +16,7 @@ export function CoaxLab() {
   const [len, setLen] = useState(20);
   const [power, setPower] = useState(5);
   const [sel, setSel] = useState('rg58');
+  useSimulationChange('radio-coax', f, len, power, sel);
   const cable = COAX_CABLES.find((c) => c.id === sel) ?? COAX_CABLES[0];
   const loss = cableLossDb(cable, f / 1e6, len);
   const out = powerAfterLoss(power, loss);

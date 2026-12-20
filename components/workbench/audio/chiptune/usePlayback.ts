@@ -1,3 +1,4 @@
+import { markActivity } from '@/lib/analytics/activity';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { acquireAudioContext, ensureAudioRunning, releaseAudioContext } from '@/lib/audio/runtime';
 import { loopLengthTicks, type ChiptuneSong } from '@/lib/workbench/chiptune';
@@ -51,6 +52,7 @@ export function usePlayback(song: ChiptuneSong) {
       next.start(state.song, startTick.current);
       setError(null);
       setPlaying(true);
+      markActivity();
     } catch {
       if (id !== request.current) return;
       stop();

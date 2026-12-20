@@ -12,6 +12,32 @@ export interface TrafficSummary {
   countries: Ranked[];
   locales: Ranked[];
 }
+export interface ProjectInterest {
+  slug: string;
+  detail: number;
+  software: number;
+  pinouts: number;
+  views: number;
+}
+
+export async function readProjectInterest(db: D1Database, range: TrafficSummary['range']) {
+  await ensureTrafficSchema(db);
+  const rows = await db.prepare(`SELECT path, SUM(views) AS count FROM filtered_pages
+    WHERE day BETWEEN ? AND ? AND (path LIKE '/projects/%' OR path LIKE '/pinouts/%')
+    GROUP BY path`).bind(range.from, range.to).all<{ path: string; count: number }>();
+  const projects = new Map<string, ProjectInterest>();
+  for (const { path, count } of rows.results) {
+    const match = /^\/(projects|pinouts)\/([a-z0-9-]+)(\/software)?$/.exec(path);
+    if (!match || (match[1] === 'pinouts' && match[3])) continue;
+    const slug = match[2];
+    const row = projects.get(slug) ?? { slug, detail: 0, software: 0, pinouts: 0, views: 0 };
+    row[match[1] === 'pinouts' ? 'pinouts' : match[3] ? 'software' : 'detail'] += count;
+    row.views += count;
+    projects.set(slug, row);
+  }
+  return [...projects.values()].sort((a, b) => b.views - a.views || a.slug.localeCompare(b.slug));
+}
+
 export interface RequestBreakdown { kind: string; status: number; bot: number; requests: number }
 export interface TrafficClient {
   client: string; ua: string; ip_prefix: string; asn: number; as_org: string; country: string; bot: number;

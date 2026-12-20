@@ -1,5 +1,6 @@
 'use client';
 
+import { useSimulationChange } from '@/lib/hooks/useSimulationChange';
 import { useState } from 'react';
 import {
   BENCH_SCENARIOS,
@@ -28,6 +29,7 @@ export function MultimeterLab() {
   const [redJack, setRedJack] = useState<DmmJack>('v-ohm');
   const [placement, setPlacement] = useState<ProbePlacement>('parallel');
   const [circuitPowered, setCircuitPowered] = useState<boolean>(true);
+  useSimulationChange('medicion-multimetro', scenarioId, mode, redJack, placement, circuitPowered);
 
   const scenario = BENCH_SCENARIOS.find((s) => s.id === scenarioId) ?? BENCH_SCENARIOS[0];
   const result = simulateMultimeter({ scenarioId, mode, redJack, placement, circuitPowered });

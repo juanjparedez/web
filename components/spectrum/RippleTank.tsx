@@ -1,5 +1,6 @@
 'use client';
 
+import { useSimulationChange } from '@/lib/hooks/useSimulationChange';
 import { useMemo, useState } from 'react';
 import { sig } from '@/lib/spectrum/format';
 import { maximaDeg, singleSlitMinDeg, type RippleMode } from '@/lib/spectrum/ripple/model';
@@ -36,6 +37,7 @@ export function RippleTank() {
   const [spacing, setSpacing] = useState(48);
   const [intensity, setIntensity] = useState(false);
   const [theory, setTheory] = useState(true);
+  useSimulationChange('espectro-cubeta', mode, lambda, spacing);
   const config = useMemo(() => ({ mode, lambda, spacing }), [mode, lambda, spacing]);
   const view = useMemo(() => ({ intensity, theory: theory && (mode === 'two' || mode === 'double') }), [intensity, theory, mode]);
   const tank = useTank(config, view);

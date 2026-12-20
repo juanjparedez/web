@@ -1,5 +1,6 @@
 'use client';
 
+import { useSimulationChange } from '@/lib/hooks/useSimulationChange';
 import { useState } from 'react';
 import {
   bandwidthAdvantageVsSsbDb,
@@ -22,6 +23,7 @@ export function SdrSnrLab() {
   const [signalDbm, setSignalDbm] = useState(-126);
   const [nfDb, setNfDb] = useState(5);
   const [adcBits, setAdcBits] = useState('12');
+  useSimulationChange('radio-sdr', modeId, signalDbm, nfDb, adcBits);
 
   const mode = RADIO_MODES_SNR.find((m) => m.id === modeId) ?? RADIO_MODES_SNR[1];
   const noiseFloor = thermalNoiseFloorDbm(mode.bandwidthHz, nfDb);

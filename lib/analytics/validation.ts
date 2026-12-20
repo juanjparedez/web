@@ -1,3 +1,4 @@
+import { simulationPaths } from './simulations.ts';
 import { analyticsPath, ANALYTICS_TOOL_IDS, SPECTRUM_TOOL_IDS } from './paths.ts';
 import { ANALYTICS_LOCALES, EVENT_NAMES, type UsageEvent } from './model.ts';
 
@@ -11,6 +12,11 @@ export function parseUsageEvent(input: unknown): UsageEvent | null {
     || !ANALYTICS_LOCALES.includes(value.locale as UsageEvent['locale']) || typeof value.path !== 'string') return null;
   const page = analyticsPath(value.path);
   if (!page || typeof value.toolId !== 'string') return null;
+  if (value.eventName === 'simulation_run') {
+    return simulationPaths.get(value.toolId) === value.path ? value as unknown as UsageEvent : null;
+  }
+  if (value.eventName === 'tool_use' && (!page.toolId || value.toolId !== page.toolId
+    || simulationPaths.has(page.toolId))) return null;
   if (value.toolId && !ANALYTICS_TOOL_IDS.has(value.toolId)) return null;
   if (value.eventName === 'tool_open' && page.path === '/espectro') {
     return SPECTRUM_TOOL_IDS.has(value.toolId) ? value as unknown as UsageEvent : null;

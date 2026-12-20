@@ -1,5 +1,6 @@
 'use client';
 
+import { useSimulationChange } from '@/lib/hooks/useSimulationChange';
 import { useState } from 'react';
 import { reflection, magnitude, swr, returnLossDb, reflectedPowerFraction } from '@/lib/radio/physics';
 import { Instrument, Screen, Controls, Readouts, Chips } from '../ui/Instrument';
@@ -24,6 +25,7 @@ export function StandingWaveLab() {
   const [x, setX] = useState(0);
   const [open, setOpen] = useState(false);
   const [power, setPower] = useState(100);
+  useSimulationChange('radio-swr', r, x, open, power);
   const t = useAnimationTime();
   const g = reflection(open ? null : { re: r, im: x });
   const mag = magnitude(g);

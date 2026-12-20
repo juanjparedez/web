@@ -2181,6 +2181,8 @@
                 "preset_open": "Presets opened",
                 "workspace_open": "Workspaces opened",
                 "handoff_complete": "Transfers received",
+                "tool_use": "Tool interactions",
+                "simulation_run": "Simulations activated",
                 "export_generated": "Exports prepared"
             },
             "totalsExports": "Exports prepared"

@@ -1,4 +1,4 @@
-export const EVENT_NAMES = ['page_view', 'tool_open', 'search_select', 'preset_open', 'workspace_open', 'handoff_complete', 'export_generated'] as const;
+export const EVENT_NAMES = ['page_view', 'tool_open', 'search_select', 'preset_open', 'workspace_open', 'handoff_complete', 'export_generated', 'tool_use', 'simulation_run'] as const;
 export type EventName = (typeof EVENT_NAMES)[number];
 export const ANALYTICS_LOCALES = ['en', 'es', 'de', 'it'] as const;
 export type AnalyticsLocale = (typeof ANALYTICS_LOCALES)[number];
@@ -32,5 +32,6 @@ export interface UsageSummary {
   totals: UsageTotals;
   timeline: { day: string; event_name: EventName; count: number }[];
   topPages: { path: string; count: number }[];
+  activity: { id: string; opens: number; uses: number; exports: number; runs: number }[];
   topTools: { toolId: string; count: number }[];
 }

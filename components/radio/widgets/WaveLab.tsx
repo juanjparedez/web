@@ -1,5 +1,6 @@
 'use client';
 
+import { useSimulationChange } from '@/lib/hooks/useSimulationChange';
 import { useState } from 'react';
 import { wavelength, peakToRms } from '@/lib/radio/physics';
 import { Instrument, Screen, Controls, Readouts, ScopeGrid } from '../ui/Instrument';
@@ -25,6 +26,7 @@ function compare(lambda: number): string {
 export function WaveLab() {
   const [f, setF] = useState(7.1e6);
   const [vpk, setVpk] = useState(1);
+  useSimulationChange('radio-wave', f, vpk);
   const t = useAnimationTime();
   const lambda = wavelength(f);
   const amp = (H / 2 - 16) * vpk;

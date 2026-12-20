@@ -1,5 +1,6 @@
 'use client';
 
+import { useSimulationChange } from '@/lib/hooks/useSimulationChange';
 import { useState } from 'react';
 import { butterworthLossDb } from '@/lib/radio/physics';
 import { filteredHarmonicsDbc } from '@/lib/radio/harmonics';
@@ -19,6 +20,7 @@ export function HarmonicsLab() {
   const [fc, setFc] = useState(146e6);
   const [cutRatio, setCutRatio] = useState(1.3);
   const [order, setOrder] = useState(5);
+  useSimulationChange('radio-harmonics', fc, cutRatio, order);
   const cutoff = fc * cutRatio;
   const fMax = fc * 5.5;
   const x = (f: number) => 20 + (f / fMax) * (W - 40);
