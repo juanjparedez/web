@@ -4,6 +4,8 @@ export default defineConfig({
   timeout: 60_000, globalSetup: './tests/security.global-setup.ts',
   use: { baseURL: 'http://localhost:3202' },
   webServer: {
+    // Use Miniflare’s fixed local request metadata, not the CI runner’s live bot score.
+    env: { CLOUDFLARE_CF_FETCH_ENABLED: 'false' },
     command: process.env.SECURITY_WORKER === '1'
       ? 'npx wrangler dev --local --test-scheduled --config tests/fixtures/security.wrangler.jsonc --persist-to .wrangler/workspace-e2e --port 3202 --log-level error'
       : 'npx cross-env HIOS_LOCAL_D1=1 PORT=3202 npm run dev',

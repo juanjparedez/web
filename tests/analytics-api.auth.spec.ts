@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { execFileSync } from 'node:child_process';
+import { EVENT_NAMES } from '../lib/analytics/model';
 import es from '../messages/es.json';
 
 const origin = 'http://localhost:3202';
@@ -20,7 +21,22 @@ test('analytics counts repeated event IDs once without unique users or request d
   expect(after.totals.events).toBe(before.totals.events + 1);
   expect(after.totals.uniqueUsers).toBeUndefined();
   expect(JSON.stringify(after)).not.toMatch(/private-ray|security-owner|secret|user_id|country|referer/);
-  expect(after.timeline).toHaveLength(7 * 7);
+  expect(after.timeline).toHaveLength(7 * EVENT_NAMES.length);
+});
+
+test('dashboard distinguishes tool interactions from simulation activations', async ({ request }) => {
+  const read = async () => (await request.get('/api/usage/summary', { headers: owner })).json();
+  const before = await read();
+  for (const data of [
+    { ...event(), eventName: 'tool_use' },
+    { ...event(), eventName: 'simulation_run', path: '/espectro/onda', toolId: 'espectro-onda' },
+  ]) expect((await request.post('/api/usage/events', { headers, data })).status()).toBe(204);
+  const after = await read();
+  const count = (rows: { id: string; uses: number; runs: number }[], id: string, field: 'uses' | 'runs') =>
+    rows.find(row => row.id === id)?.[field] ?? 0;
+  expect(count(after.activity, 'hash-digest', 'uses')).toBe(count(before.activity, 'hash-digest', 'uses') + 1);
+  expect(count(after.activity, 'espectro-onda', 'runs')).toBe(count(before.activity, 'espectro-onda', 'runs') + 1);
+  expect(after.totals.toolOpens).toBe(before.totals.toolOpens);
 });
 
 test('privacy signals, bots, arbitrary paths and extra fields never increment analytics', async ({ request }) => {
