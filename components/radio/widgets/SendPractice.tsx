@@ -7,6 +7,7 @@ import { PracticeSettings, usePracticeSettings } from './PracticeSettings';
 import { SendControls } from './SendControls';
 import { useSendPractice } from './useSendPractice';
 import s from '../morsePractice.module.css';
+import { useRadioText } from '../ui/useRadioText';
 
 const status = {
   idle: 'Elegí un ejercicio y pulsá Empezar.', listen: 'Escuchá el modelo…',
@@ -17,6 +18,7 @@ const pretty = (code: string) => code.replaceAll('.', '·').replaceAll('-', '−
 const sample = (pool: string[]) => pool[Math.floor(Math.random() * pool.length)];
 
 export function SendPractice() {
+  const tr = useRadioText();
   const round = useSendPractice();
   const pad = useRef<HTMLDivElement>(null);
   const settings = usePracticeSettings();
@@ -36,23 +38,23 @@ export function SendPractice() {
   }
   return (
     <div className={s.practice}>
-      <p className={s.hint}>Escuchá el objetivo y repetilo. Mantené ← para una serie de puntos o → para rayas. Con ↓ o tu tecla manual, la duración de cada pulsación decide el signo. Dejá tres puntos de silencio entre letras.</p>
+      <p className={s.hint}>{tr("Escuchá el objetivo y repetilo. Mantené ← para una serie de puntos o → para rayas. Con ↓ o tu tecla manual, la duración de cada pulsación decide el signo. Dejá tres puntos de silencio entre letras.")}</p>
       <div className={s.display}>
-        <span>Objetivo</span><strong>{round.phase === 'idle' ? '—' : round.target}</strong>
-        <p role="status">{status[round.phase]}</p>
-        <span>Tu transmisión</span><output>{round.received || '—'}　{pretty(round.marks)}</output>
-        {round.phase === 'retry' && <p>Modelo: {pretty(textToMorse(round.target))}</p>}
+        <span>{tr('Objetivo')}</span><strong>{round.phase === 'idle' ? '—' : round.target}</strong>
+        <p role="status">{tr(status[round.phase])}</p>
+        <span>{tr("Tu transmisión")}</span><output>{round.received || '—'}　{pretty(round.marks)}</output>
+        {round.phase === 'retry' && <p>{tr('Modelo:')} {pretty(textToMorse(round.target))}</p>}
       </div>
       <div className={s.actions}>
-        <button type="button" disabled={!pool.length} onClick={next}>{round.phase === 'idle' ? 'Empezar' : 'Siguiente objetivo'}</button>
-        {round.phase !== 'idle' && <button type="button" onClick={() => start(round.target)}>Repetir objetivo</button>}
-        {(round.phase === 'listen' || round.phase === 'send') && <button type="button" onClick={round.reset}>Detener</button>}
+        <button type="button" disabled={!pool.length} onClick={next}>{tr(round.phase === 'idle' ? 'Empezar' : 'Siguiente objetivo')}</button>
+        {round.phase !== 'idle' && <button type="button" onClick={() => start(round.target)}>{tr("Repetir objetivo")}</button>}
+        {(round.phase === 'listen' || round.phase === 'send') && <button type="button" onClick={round.reset}>{tr('Detener')}</button>}
       </div>
       <SendControls input={round.keyer} pad={pad}
         enabled={round.phase === 'send'} manual={manual} />
       <MorseTree code={round.phase === 'listen' ? round.modelPath : round.marks} choose={start} />
-      <p className={s.hint}>Tu recorrido se ilumina en el árbol mientras transmitís. Tocá una letra del árbol para practicarla.</p>
-      <h3>Ajustes del ejercicio</h3>
+      <p className={s.hint}>{tr("Tu recorrido se ilumina en el árbol mientras transmitís. Tocá una letra del árbol para practicarla.")}</p>
+      <h3>{tr("Ajustes del ejercicio")}</h3>
       <PracticeSettings settings={settings} reset={round.reset} />
     </div>
   );

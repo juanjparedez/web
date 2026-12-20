@@ -1,6 +1,7 @@
 'use client';
 import { Segmented } from 'antd';
 import { INSTRUMENTS, type ChiptuneTrack } from '@/lib/workbench/chiptune';
+import { useComposerText } from './useComposerText';
 import styles from './composer.module.css';
 
 interface Props {
@@ -11,10 +12,11 @@ interface Props {
 
 /** Nombre e instrumento de la pista activa; en batería, elegir grilla o piano roll. */
 export function EditorHeading({ track, drumView, onDrumView }: Props) {
+  const { t, instrument, defaultName } = useComposerText();
   return (
     <div className={styles.editorHeading}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-        <h2>{track?.name ?? 'Piano roll'}</h2>
+        <h2>{track ? defaultName(track.name) : t('ui.pianoRoll')}</h2>
         {track && (
           <span
             style={{
@@ -30,26 +32,26 @@ export function EditorHeading({ track, drumView, onDrumView }: Props) {
               color: INSTRUMENTS[track.instrument]?.color ?? 'inherit',
             }}
           >
-            {track.instrument === 'noise-perc' ? '🥁 Batería / Drum Machine' : INSTRUMENTS[track.instrument]?.label}
+            {track.instrument === 'noise-perc' ? t('ui.drumBadge') : instrument(track.instrument, INSTRUMENTS[track.instrument]?.label ?? '')}
           </span>
         )}
         {track?.instrument === 'noise-perc' && (
           <Segmented
-            aria-label="Vista de batería"
+            aria-label={t('ui.drumViewAria')}
             size="small"
             value={drumView ? 'grid' : 'roll'}
             onChange={(v) => onDrumView(v === 'grid')}
             options={[
-              { value: 'grid', label: 'Por instrumento' },
-              { value: 'roll', label: 'Piano roll' },
+              { value: 'grid', label: t('ui.byInstrument') },
+              { value: 'roll', label: t('ui.pianoRoll') },
             ]}
           />
         )}
       </div>
       <span className={styles.hint}>
         {track?.instrument === 'noise-perc'
-          ? `${track.notes.length} golpes · clic prende/apaga · clic derecho: acento o ghost`
-          : `${track?.notes.length ?? 0} notas · grilla de 1/16`}
+          ? t('ui.hitsHint', { n: track.notes.length })
+          : t('ui.notesHint', { n: track?.notes.length ?? 0 })}
       </span>
     </div>
   );

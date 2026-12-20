@@ -2,6 +2,7 @@
 
 import { useId } from 'react';
 import styles from '../radio.module.css';
+import { useRadioText } from './useRadioText';
 
 interface RangeFieldProps {
   label: string;
@@ -20,12 +21,14 @@ const STEPS = 1000;
 
 export function RangeField({ label, value, min, max, onChange, display, step, log = false }: RangeFieldProps) {
   const id = useId();
+  const tr = useRadioText();
+  display = tr(display);
   const toSlider = (v: number) => (log ? (Math.log(v / min) / Math.log(max / min)) * STEPS : v);
   const fromSlider = (s: number) => (log ? min * (max / min) ** (s / STEPS) : s);
   return (
     <div className={styles.range}>
       <label htmlFor={id}>
-        {label}
+        {tr(label)}
         <output htmlFor={id}>{display}</output>
       </label>
       <input

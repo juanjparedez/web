@@ -3,6 +3,7 @@
 import { useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { TICKS_PER_STEP, type LoopRegion } from '@/lib/workbench/chiptune';
 import { RULER_H, tickToX } from './grid';
+import { useComposerText } from '@/components/tools/composer/useComposerText';
 import styles from './chiptune.module.css';
 
 interface Props {
@@ -23,6 +24,7 @@ interface Props {
  * loop (ajusta a pulsos), como el "cycle" de un DAW. Doble clic la quita.
  */
 export function PianoRollRuler({ width, stepW, bars, barWidth, ppq, songTicks, loopRegion, loopActive, onSeek, onLoopRegion }: Props) {
+  const { t } = useComposerText();
   const down = useRef<{ x: number; left: number } | null>(null);
   const [draft, setDraft] = useState<LoopRegion | null>(null);
 
@@ -60,7 +62,7 @@ export function PianoRollRuler({ width, stepW, bars, barWidth, ppq, songTicks, l
     <div
       className={styles.rollRuler}
       style={{ width, height: RULER_H, touchAction: 'none' }}
-      title="Tocá para escuchar desde ahí. Arrastrá para marcar el loop. Doble clic lo quita."
+      title={t('ui.rulerTip')}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}
@@ -74,7 +76,7 @@ export function PianoRollRuler({ width, stepW, bars, barWidth, ppq, songTicks, l
         <div
           className={`${styles.rulerLoop} ${loopActive || draft ? '' : styles.rulerLoopOff}`}
           style={{ left: tickToX(shown.start, stepW), width: tickToX(shown.end - shown.start, stepW) }}
-          aria-label="Región de loop"
+          aria-label={t('ui.loopRegion')}
         />
       )}
       {Array.from({ length: bars }, (_, i) => (

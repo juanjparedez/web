@@ -2,14 +2,16 @@
 import { Button } from 'antd';
 import { DownloadOutlined } from '@ant-design/icons';
 import type { ComposerState } from './useComposerState';
+import { useComposerText } from './useComposerText';
 import styles from './composer.module.css';
 
 /** Descarga rápida (.mid/.wav/.mp3), fuera de la barra fija de reproducción para que quede compacta. */
 export function QuickExport({ c }: { c: ComposerState }) {
+  const { t } = useComposerText();
   const hasNotes = c.song.tracks.some((t) => t.notes.length > 0);
   return (
     <div className={styles.actions}>
-      <span style={{ fontSize: 12, opacity: 0.75, marginRight: 4 }}>Exportación rápida:</span>
+      <span style={{ fontSize: 12, opacity: 0.75, marginRight: 4 }}>{t('ui.quickExport')}</span>
       <Button size="small" icon={<DownloadOutlined />} onClick={c.exportMidi} disabled={!hasNotes}>
         .mid
       </Button>

@@ -1,83 +1,85 @@
+import { useTranslations } from 'next-intl';
 import { Section } from '../ui/Prose';
 import { Def, Defs, Eq, Example, Fig, Key, Sim } from '../ui/Teach';
 import { Reflection, DipolePattern } from '../diagrams/more';
 
 /** Bloque C, primera parte: ondas, líneas de transmisión, ROE, adaptación y antenas. */
 export function ChapterC() {
+  const t = useTranslations('RadioChapters');
   return (
     <>
-      <Section id="ondas" kicker="C.1" title="Campos y ondas electromagnéticas">
+      <Section id="ondas" kicker="C.1" title={t('c.ondas.1')}>
         <Defs>
-          <Def term="Campo eléctrico" symbol="E" unit="V/m">Lo crea una tensión entre conductores.</Def>
-          <Def term="Campo magnético" symbol="H" unit="A/m">Lo crea una corriente que circula.</Def>
-          <Def term="Onda electromagnética">Campos E y H perpendiculares entre sí y a la dirección de avance, que viajan a la velocidad de la luz.</Def>
-          <Def term="Polarización">Orientación del campo eléctrico: horizontal, vertical o circular. Las dos antenas deben coincidir.</Def>
+          <Def term={t('c.ondas.2')} symbol="E" unit="V/m">{t('c.ondas.3')}</Def>
+          <Def term={t('c.ondas.4')} symbol="H" unit="A/m">{t('c.ondas.5')}</Def>
+          <Def term={t('c.ondas.6')}>{t('c.ondas.7')}</Def>
+          <Def term={t('c.ondas.101')}>{t('c.ondas.8')}</Def>
         </Defs>
       </Section>
 
-      <Section id="coaxil" kicker="C.2" title="Líneas de transmisión">
+      <Section id="coaxil" kicker="C.2" title={t('c.coaxil.1')}>
         <Defs>
-          <Def term="Impedancia característica" symbol="Z₀" unit="Ω">Relación tensión/corriente de una línea infinita. Depende de la geometría y el dieléctrico, no del largo.</Def>
-          <Def term="Cable coaxil">Línea desbalanceada: conductor central y malla. En radioaficionados, 50 Ω; en TV, 75 Ω.</Def>
-          <Def term="Línea abierta (paralela)">Dos conductores paralelos: balanceada, de muy baja pérdida (300–600 Ω).</Def>
-          <Def term="Guía de onda">Tubo metálico que conduce microondas.</Def>
-          <Def term="Pérdida" unit="dB">Atenuación de la línea. Sube con la frecuencia y con el largo; baja con cables más gruesos.</Def>
+          <Def term={t('c.coaxil.2')} symbol="Z₀" unit="Ω">{t('c.coaxil.3')}</Def>
+          <Def term={t('c.coaxil.4')}>{t('c.coaxil.5')}</Def>
+          <Def term={t('c.coaxil.6')}>{t('c.coaxil.7')}</Def>
+          <Def term={t('c.coaxil.8')}>{t('c.coaxil.9')}</Def>
+          <Def term={t('c.coaxil.101')} unit="dB">{t('c.coaxil.10')}</Def>
         </Defs>
         <Key>
           <ul>
-            <li>En HF alcanza RG-58; en VHF/UHF conviene RG-213 o LMR-400.</li>
-            <li>Conectores: PL-259/SO-239 en HF; N y SMA en VHF/UHF.</li>
+            <li>{t('c.coaxil.11')}</li>
+            <li>{t('c.coaxil.102')}</li>
           </ul>
         </Key>
-        <Sim name="coax" label="pérdida en cable coaxil" />
+        <Sim name="coax" label={t('c.coaxil.12')} />
       </Section>
 
-      <Section id="roe" kicker="C.3" title="ROE: relación de onda estacionaria">
-        <Fig caption="Si la carga no es igual a Z₀, parte de la potencia se refleja. La suma de ambas ondas forma la onda estacionaria.">
+      <Section id="roe" kicker="C.3" title={t('c.roe.1')}>
+        <Fig caption={t('c.roe.2')}>
           <Reflection />
         </Fig>
         <Defs>
-          <Def term="Coeficiente de reflexión" symbol="Γ">Fracción de la tensión que vuelve. 0 = adaptado; 1 = todo vuelve.</Def>
-          <Def term="ROE (SWR)">Relación entre la tensión máxima y la mínima a lo largo de la línea. 1:1 es la adaptación perfecta.</Def>
+          <Def term={t('c.roe.3')} symbol="Γ">{t('c.roe.4')}</Def>
+          <Def term="ROE (SWR)">{t('c.roe.5')}</Def>
         </Defs>
-        <Eq vars={[['Γ', 'coeficiente de reflexión'], ['Z', 'impedancia de carga [Ω]'], ['Z₀', 'impedancia de la línea [Ω]']]}
+        <Eq vars={[['Γ', t('c.roe.6')], ['Z', t('c.roe.7')], ['Z₀', t('c.roe.8')]]}
           lines={['Γ = (Z − Z₀) / (Z + Z₀)', 'ROE = (1 + |Γ|) / (1 − |Γ|)']} />
         <Example
-          title="Una antena de 100 Ω se conecta a un coaxil de 50 Ω. ¿Qué ROE hay?"
-          steps={['Γ = (100 − 50) / (100 + 50) = 0,333', 'ROE = 1,333 / 0,667 = 2']}
-          result="ROE = 2:1 (vuelve el 11 % de la potencia). Para cargas resistivas: ROE = Z mayor / Z menor."
+          title={t('c.roe.9')}
+          steps={[t('c.roe.10'), t('c.roe.11')]}
+          result={t('c.roe.12')}
         />
-        <Sim name="swr" label="ondas estacionarias" />
+        <Sim name="swr" label={t('c.roe.13')} />
       </Section>
 
-      <Section id="adaptacion" kicker="C.4" title="Adaptación de impedancias: baluns y acopladores">
+      <Section id="adaptacion" kicker="C.4" title={t('c.adaptacion.1')}>
         <Defs>
-          <Def term="Balun">Transformador de balanceado a desbalanceado. El 1:1 une coaxil y dipolo; 4:1 y 9:1 además transforman la impedancia.</Def>
-          <Def term="Acoplador de antena (ATU)">Red de L y C que hace que el transmisor vea 50 Ω. Protege al equipo, pero no mejora la antena.</Def>
+          <Def term="Balun">{t('c.adaptacion.2')}</Def>
+          <Def term={t('c.adaptacion.3')}>{t('c.adaptacion.4')}</Def>
         </Defs>
       </Section>
 
-      <Section id="antenas" kicker="C.5" title="Antenas">
-        <Fig caption="Dipolo de media onda: irradia al máximo perpendicular al hilo y nada en la dirección del hilo.">
+      <Section id="antenas" kicker="C.5" title={t('c.antenas.101')}>
+        <Fig caption={t('c.antenas.1')}>
           <DipolePattern />
         </Fig>
         <Defs>
-          <Def term="Ganancia" unit="dBi / dBd">Cuánto concentra la antena la potencia en una dirección, respecto de una antena isotrópica (dBi) o de un dipolo (dBd).</Def>
-          <Def term="Directividad">Capacidad de concentrar la radiación en una dirección.</Def>
-          <Def term="Diagrama de radiación">Gráfico de la intensidad irradiada según la dirección.</Def>
-          <Def term="Ancho de haz">Ángulo entre los puntos a −3 dB del lóbulo principal.</Def>
-          <Def term="PIRE" unit="W">Potencia isotrópica radiada equivalente: potencia entregada a la antena multiplicada por su ganancia lineal respecto de una isotrópica. Si la ganancia es G en dBi, el factor lineal es 10 elevado a G/10.</Def>
+          <Def term={t('c.antenas.102')} unit="dBi / dBd">{t('c.antenas.2')}</Def>
+          <Def term={t('c.antenas.103')}>{t('c.antenas.3')}</Def>
+          <Def term={t('c.antenas.4')}>{t('c.antenas.5')}</Def>
+          <Def term={t('c.antenas.104')}>{t('c.antenas.6')}</Def>
+          <Def term={t('c.antenas.150')} unit="W">{t('c.antenas.7')}</Def>
         </Defs>
-        <Eq vars={[['L', 'largo total del dipolo [m]'], ['f', 'frecuencia [MHz]'], ['0,95', 'factor de acortamiento típico']]}
-          lines={['L (m) ≈ 150 / f (MHz) · 0,95', 'dBi = dBd + 2,15']} />
-        <Example title="Dipolo para 7,1 MHz." steps={['L = 150 / 7,1 · 0,95 = 20,07 m', 'Cada rama: 10,04 m']} result="≈ 20 m en total; impedancia ≈ 73 Ω en el centro." />
+        <Eq vars={[['L', t('c.antenas.8')], ['f', t('c.antenas.9')], ['0,95', t('c.antenas.10')]]}
+          lines={[t('c.antenas.11'), t('c.antenas.12')]} />
+        <Example title={t('c.antenas.13')} steps={[t('c.antenas.14'), t('c.antenas.15')]} result={t('c.antenas.16')} />
         <Key>
           <ul>
-            <li>Tipos: dipolo, V invertida, monopolo (vertical λ/4 con radiales), lazo, Yagi-Uda, log-periódica, helicoidal, parabólica, panel.</li>
-            <li>Yagi: dipolo + reflector + directores. Más elementos = más ganancia y haz más angosto.</li>
+            <li>{t('c.antenas.17')}</li>
+            <li>{t('c.antenas.18')}</li>
           </ul>
         </Key>
-        <Sim name="antenna" label="largo de antena y diagrama" />
+        <Sim name="antenna" label={t('c.antenas.19')} />
       </Section>
     </>
   );

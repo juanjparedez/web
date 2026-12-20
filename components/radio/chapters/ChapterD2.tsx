@@ -1,93 +1,96 @@
+import { useTranslations } from 'next-intl';
+import { rich } from './rich';
 import { Section, Prose } from '../ui/Prose';
-import { Def, Defs, Key, Table, Cite, Sim } from '../ui/Teach';
+import { Def, Defs, Key, Table, Sim } from '../ui/Teach';
 import { BankList } from '../BankList';
 import { BandPlanTable } from '../BandPlanTable';
 import { OFFICIAL_FILES } from '@/lib/radio/sources';
 
 /** Bloque D, segunda parte: plan de bandas, ética, códigos, infracciones, banco y fuentes. */
 export function ChapterD2() {
+  const t = useTranslations('RadioChapters');
   return (
     <>
-      <Section id="bandas" kicker="D.5" title="Plan de bandas y clases de emisión">
+      <Section id="bandas" kicker="D.5" title={t('d2.bandas.1')}>
         <Defs>
-          <Def term="Atribución primaria">El servicio tiene prioridad en la banda y puede reclamar protección contra interferencias.</Def>
-          <Def term="Atribución secundaria">No puede causar interferencia a servicios primarios ni reclamar protección frente a ellos; sólo frente al mismo servicio u otros secundarios. <Cite>Banco PB.11</Cite></Def>
-          <Def term="Clase de emisión">Código UIT de tres caracteres: tipo de modulación, señal moduladora e información transmitida.</Def>
+          <Def term={t('d2.bandas.2')}>{t('d2.bandas.3')}</Def>
+          <Def term={t('d2.bandas.4')}>{t.rich('d2.bandas.5', rich)}</Def>
+          <Def term={t('d2.bandas.6')}>{t('d2.bandas.7')}</Def>
         </Defs>
         <Table
-          head={['Clase', 'Modo', 'Tipo']}
+          head={[t('d2.bandas.101'), 'Modo', 'Tipo']}
           rows={[
-            ['A1A', 'CW', 'Telegrafía, código Morse'], ['A3E', 'AM', 'Telefonía, AM doble banda lateral'],
-            ['J3E', 'SSB', 'Telefonía, BLU con portadora suprimida'], ['F3E', 'FM', 'Telefonía, modulación de frecuencia'],
-            ['F1B', 'RTTY', 'Teletipo por desplazamiento de frecuencia'], ['F2D / J2D', 'PACKET, APRS', 'Datos digitales (VHF-UHF / HF)'],
-            ['F3F', 'SSTV', 'Televisión de barrido lento, FM'], ['A3F', 'ATV', 'Televisión, doble banda lateral'],
-            ['A3C', 'FAX', 'Facsímil'], ['F1E / G1E', 'DV', 'Voz digital'],
+            ['A1A', 'CW', t('d2.bandas.8')], ['A3E', 'AM', t('d2.bandas.9')],
+            ['J3E', 'SSB', t('d2.bandas.10')], ['F3E', 'FM', t('d2.bandas.11')],
+            ['F1B', 'RTTY', t('d2.bandas.12')], ['F2D / J2D', 'PACKET, APRS', t('d2.bandas.13')],
+            ['F3F', 'SSTV', t('d2.bandas.14')], ['A3F', 'ATV', t('d2.bandas.15')],
+            ['A3C', 'FAX', t('d2.bandas.102')], ['F1E / G1E', 'DV', t('d2.bandas.16')],
           ]}
-          cite="Anexo A, punto 3 · Banco PB.2–PB.10"
+          cite={t('d2.bandas.17')}
         />
         <Key>
           <ul>
-            <li>Novicio opera en todas las bandas excepto 30, 17 y 12 m. En 20 m sólo 14070–14099 kHz; en 15 m sólo 21070–21149 kHz (21200–21310 kHz vía satélite); en 10 m, 28300–28350 kHz sólo DX y 29300–29510 kHz sólo vía satélite. <Cite>Anexo A · Banco PBN.1–PBN.5</Cite></li>
-            <li>En 17 m Novicio sólo puede emitir una radiobaliza. <Cite>Banco PBN.12</Cite></li>
-            <li>PIRE máxima: 1 W en 2200 m, 5 W en 630 m, 25 W en 60 m. <Cite>Banco PBN.6–PBN.8</Cite></li>
-            <li>Ancho máximo de digimodos: 3 kHz en 160, 80 y 40 m; 16 kHz en 10, 6 y 2 m. <Cite>Banco PBN.10, PBN.11</Cite></li>
-            <li>No se transmite en el límite de una banda o tramo: la emisión tiene ancho y quedaría afuera. <Cite>Banco PB.1</Cite></li>
-            <li><strong>Libre vs. Licenciado:</strong> La recepción (RX) es libre, pero transmitir (TX) en estas bandas exige licencia vigente de ENACOM. Los canales de uso libre (PMR/FRS/CB) sólo pueden operarse sin licencia usando equipos canaleros homologados (antena fija y potencia limitada), no con transceptores de radioaficionado de banda corrida. Si ya tenés un handy y estás estudiando, mirá el <a href="tutoriales">Tutorial para programar el Baofeng UV-5R en modo Solo Escucha (RX-Only)</a>.</li>
+            <li>{t.rich('d2.bandas.18', rich)}</li>
+            <li>{t.rich('d2.bandas.19', rich)}</li>
+            <li>{t.rich('d2.bandas.20', rich)}</li>
+            <li>{t.rich('d2.bandas.21', rich)}</li>
+            <li>{t.rich('d2.bandas.22', rich)}</li>
+            <li>{t.rich('d2.bandas.150', { ...rich, link: (c) => <a href="tutoriales">{c}</a> })}</li>
           </ul>
         </Key>
         <BandPlanTable />
-        <Sim name="bands" label="mapa de bandas" />
+        <Sim name="bands" label={t('d2.bandas.24')} />
       </Section>
 
-      <Section id="etica" kicker="D.6" title="Ética y procedimientos operativos">
+      <Section id="etica" kicker="D.6" title={t('d2.etica.1')}>
         <Prose>
-          <p>Referencia: manual de IARU «Ética y Procedimientos Operativos para el Radioaficionado». Sus principios del Código de Conducta son: <strong>sentido social y espíritu fraternal, comprensión, buenos modales y tolerancia</strong>. <Cite>Banco I.45</Cite></p>
+          <p>{t.rich('d2.etica.2', rich)}</p>
         </Prose>
         <Key>
           <ul>
-            <li>Escuchar antes de transmitir y preguntar si la frecuencia está ocupada.</li>
-            <li>Todo se transmite en claro: transmitir textos encriptados es infracción. <Cite>Banco XIII.3</Cite></li>
-            <li>No se tratan temas políticos, religiosos ni raciales, ni se transmite música. <Cite>Banco XIII.1</Cite></li>
-            <li>Libro de guardia: fecha, hora de inicio y fin, clase de emisión y señal de la estación corresponsal. <Cite>Banco XII.23</Cite></li>
-            <li>Las emergencias tienen prioridad; colaborar cuando la autoridad lo pide. <Cite>Arts. 1.5.12 y 1.5.13</Cite></li>
+            <li>{t('d2.etica.3')}</li>
+            <li>{t.rich('d2.etica.4', rich)}</li>
+            <li>{t.rich('d2.etica.5', rich)}</li>
+            <li>{t.rich('d2.etica.6', rich)}</li>
+            <li>{t.rich('d2.etica.7', rich)}</li>
           </ul>
         </Key>
       </Section>
 
-      <Section id="lenguaje" kicker="D.7" title="Alfabeto fonético, código Q y RST">
+      <Section id="lenguaje" kicker="D.7" title={t('d2.lenguaje.1')}>
         <Defs>
-          <Def term="Alfabeto fonético UIT">Una palabra por letra (Alfa, Bravo, Charlie…) para deletrear sin errores.</Def>
-          <Def term="Código Q">Abreviaturas de tres letras que empiezan con Q. Con signo de pregunta son pregunta; sin él, afirmación.</Def>
-          <Def term="RST">Reporte de señal: Legibilidad (1–5), Intensidad (1–9) y Tono (1–9, sólo CW). «59» en fonía, «599» en CW.</Def>
-          <Def term="Señales de socorro">MAYDAY en fonía y SOS en telegrafía (··· ––– ···).</Def>
+          <Def term={t('d2.lenguaje.2')}>{t('d2.lenguaje.3')}</Def>
+          <Def term={t('d2.lenguaje.101')}>{t('d2.lenguaje.4')}</Def>
+          <Def term="RST">{t('d2.lenguaje.5')}</Def>
+          <Def term={t('d2.lenguaje.6')}>{t('d2.lenguaje.7')}</Def>
         </Defs>
-        <Sim name="cards" label="tarjetas de fonético y código Q" />
+        <Sim name="cards" label={t('d2.lenguaje.8')} />
       </Section>
 
-      <Section id="infracciones" kicker="D.8" title="Infracciones y sanciones">
+      <Section id="infracciones" kicker="D.8" title={t('d2.infracciones.1')}>
         <Table
-          head={['Tipo', 'Ejemplos']}
+          head={['Tipo', t('d2.infracciones.101')]}
           rows={[
-            ['Generales', 'Operar sin licencia vigente; comunicar con estaciones no autorizadas; temas políticos, religiosos o raciales; transmitir música'],
-            ['De identificación', 'Usar la señal de otro; móvil sin indicar ubicación; señal especial vencida; omitir «Práctica Operativa»'],
-            ['Operativas', 'Frecuencia o potencia no autorizada para la categoría; textos encriptados; concursos en frecuencias no autorizadas'],
-            ['Repetidoras', 'Sin identificación; frecuencias no autorizadas; enlazar repetidoras sin autorización'],
-            ['Radiobalizas', 'No notificada; más de una en la misma banda y lugar; potencia superior a la autorizada'],
+            [t('d2.infracciones.102'), t('d2.infracciones.2')],
+            [t('d2.infracciones.3'), t('d2.infracciones.4')],
+            [t('d2.infracciones.103'), t('d2.infracciones.5')],
+            [t('d2.infracciones.104'), t('d2.infracciones.6')],
+            [t('d2.infracciones.105'), t('d2.infracciones.7')],
           ]}
-          cite="Banco XIII.1–XIII.5"
+          cite={t('d2.infracciones.106')}
         />
-        <Key><p>Orden de sanciones: llamado de atención → apercibimiento → sanción económica → suspensión → cancelación de la licencia. <Cite>Banco XIII.6</Cite></p></Key>
+        <Key><p>{t.rich('d2.infracciones.8', rich)}</p></Key>
       </Section>
 
-      <Section id="banco" kicker="Examen" title="Preguntas del examen: reglamentación">
+      <Section id="banco" kicker={t('exam')} title={t('d2.banco.1')}>
         <BankList pool="D" />
       </Section>
 
-      <Section id="fuentes" kicker="D.9" title="Documentos oficiales">
+      <Section id="fuentes" kicker="D.9" title={t('d2.fuentes.1')}>
         <Prose>
           <ul>
             {OFFICIAL_FILES.map((f) => <li key={f.url}><a href={f.url} target="_blank" rel="noreferrer">{f.name}</a></li>)}
-            <li><a href="https://www.enacom.gob.ar/radioaficionados_p127" target="_blank" rel="noreferrer">Página de Radioaficionados de ENACOM</a> (reglamento y lista de radio clubes)</li>
+            <li>{t.rich('d2.fuentes.150', { ...rich, link: (c) => <a href="https://www.enacom.gob.ar/radioaficionados_p127" target="_blank" rel="noreferrer">{c}</a> })}</li>
           </ul>
         </Prose>
       </Section>

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { useTranslations } from 'next-intl';
 import { MathLine } from '@/components/common/MathLine';
 import { Widget, type WidgetName } from '../widgets/Widget';
 import styles from '../teach.module.css';
@@ -39,9 +40,10 @@ export function Eq({ children, lines, vars }: { children?: ReactNode; lines?: re
 
 /** Ejemplo resuelto: datos, pasos y resultado. */
 export function Example({ title, steps, result }: { title: string; steps: ReadonlyArray<string>; result: string }) {
+  const t = useTranslations('RadioChapters');
   return (
     <div className={styles.example}>
-      <span className={styles.exampleTag}>Ejemplo</span>
+      <span className={styles.exampleTag}>{t('ui.example')}</span>
       <p>{title}</p>
       <ol>{steps.map((s) => <li key={s}><MathLine>{s}</MathLine></li>)}</ol>
       <p className={styles.result}>{result}</p>
@@ -60,9 +62,10 @@ export function Fig({ caption, children }: { caption: string; children: ReactNod
 
 /** Puntos clave para el examen. */
 export function Key({ children }: { children: ReactNode }) {
+  const t = useTranslations('RadioChapters');
   return (
     <div className={styles.key}>
-      <span className={styles.keyTag}>Para el examen</span>
+      <span className={styles.keyTag}>{t('ui.forExam')}</span>
       {children}
     </div>
   );
@@ -70,9 +73,10 @@ export function Key({ children }: { children: ReactNode }) {
 
 /** El simulador queda como extra plegado, no como explicación principal. */
 export function Sim({ name, label }: { name: WidgetName; label: string }) {
+  const t = useTranslations('RadioChapters');
   return (
     <details className={styles.sim}>
-      <summary>Simulador: {label}</summary>
+      <summary>{t('ui.simulator', { label })}</summary>
       <Widget name={name} />
     </details>
   );

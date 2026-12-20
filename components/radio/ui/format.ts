@@ -4,9 +4,14 @@ const PREFIXES: ReadonlyArray<readonly [number, string]> = [
   [1e9, 'G'], [1e6, 'M'], [1e3, 'k'], [1, ''], [1e-3, 'm'], [1e-6, 'µ'], [1e-9, 'n'], [1e-12, 'p'],
 ];
 
+const NUMBER_TAGS: Record<string, string> = { es: 'es-AR', en: 'en-US', de: 'de-DE', it: 'it-IT' };
+let numberTag = 'es-AR';
+/** Set by useRadioText before the widgets format anything. */
+export function setNumberLocale(locale: string) { numberTag = NUMBER_TAGS[locale] ?? 'es-AR'; }
+
 export function fmt(value: number, digits = 3): string {
   if (!Number.isFinite(value)) return '∞';
-  return Number(value.toPrecision(digits)).toLocaleString('es-AR', { maximumFractionDigits: 6 });
+  return Number(value.toPrecision(digits)).toLocaleString(numberTag, { maximumFractionDigits: 6 });
 }
 
 export function si(value: number, unit: string, digits = 3): string {

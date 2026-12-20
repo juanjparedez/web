@@ -15,10 +15,12 @@ import { Chips, Controls, Instrument, Readouts, Screen } from '../ui/Instrument'
 import { RangeField } from '../ui/RangeField';
 import { fmt, si } from '../ui/format';
 import styles from '../radio.module.css';
+import { useRadioText } from '../ui/useRadioText';
 
 const SAMPLE_RATE_HZ = 2.4e6; // 2,4 MS/s típico de un dongle SDR I/Q
 
 export function SdrSnrLab() {
+  const tr = useRadioText();
   const [modeId, setModeId] = useState<RadioModeSnrId>('CW');
   const [signalDbm, setSignalDbm] = useState(-126);
   const [nfDb, setNfDb] = useState(5);
@@ -51,7 +53,7 @@ export function SdrSnrLab() {
       />
 
       <Screen>
-        <svg viewBox="0 0 620 156" role="img" aria-label="Ventana de filtro DSP y margen SNR por modo">
+        <svg viewBox="0 0 620 156" role="img" aria-label={tr("Ventana de filtro DSP y margen SNR por modo")}>
           <rect x={14} y={14} width={250} height={126} rx={6} fill="#090d14" stroke="#1e293b" />
           <rect
             x={139 - filterWidthPx / 2}
@@ -64,12 +66,12 @@ export function SdrSnrLab() {
           />
           <line x1={18} x2={260} y1={noiseY} y2={noiseY} stroke="#f97316" strokeWidth={2} />
           <text x={24} y={Math.max(28, noiseY - 5)} className={styles.svgLabel} fill="#fb923c">
-            Piso Pn {fmt(noiseFloor, 1)} dBm
+            {tr('Piso Pn')} {fmt(noiseFloor, 1)} dBm
           </text>
           <line x1={139} x2={139} y1={134} y2={sigY} stroke={margin >= 0 ? '#4ade80' : '#f87171'} strokeWidth={4} />
           <circle cx={139} cy={sigY} r={4} fill={margin >= 0 ? '#4ade80' : '#f87171'} />
           <text x={139} y={148} textAnchor="middle" className={styles.svgLabel}>
-            Filtro DSP: {si(mode.bandwidthHz, 'Hz')}
+            {tr('Filtro DSP:')} {si(mode.bandwidthHz, 'Hz')}
           </text>
 
           {RADIO_MODES_SNR.map((item, idx) => {
@@ -95,7 +97,7 @@ export function SdrSnrLab() {
       </Screen>
 
       <p className={styles.instrumentHint}>
-        <strong>{mode.label}:</strong> {mode.summary}
+        <strong>{tr(mode.label)}:</strong> {tr(mode.summary)}
       </p>
 
       <Controls>
@@ -136,7 +138,7 @@ export function SdrSnrLab() {
           { label: 'Piso de ruido térmico (Pn)', value: `${fmt(noiseFloor, 1)} dBm` },
           {
             label: 'SNR en el filtro / Estado',
-            value: `${snr >= 0 ? '+' : ''}${fmt(snr, 1)} dB (${margin >= 0 ? 'Copiable ✓' : 'Bajo umbral ✗'})`,
+            value: `${snr >= 0 ? '+' : ''}${fmt(snr, 1)} dB (${tr(margin >= 0 ? 'Copiable ✓' : 'Bajo umbral ✗')})`,
             tone: margin >= 3 ? 'good' : margin >= 0 ? 'warn' : 'bad',
           },
           {
@@ -145,7 +147,7 @@ export function SdrSnrLab() {
             tone: advantage > 0 ? 'good' : advantage < 0 ? 'warn' : undefined,
           },
           { label: 'Capacidad de Shannon (C)', value: `${si(capacity, 'b/s', 3)}` },
-          { label: `Rango dinámico SDR (${adcBits}b + diezmado)`, value: `${fmt(sdrDr, 1)} dB`, tone: sdrDr >= 85 ? 'good' : 'warn' },
+          { label: tr.msg('dyn.sdrDr', { bits: adcBits }), value: `${fmt(sdrDr, 1)} dB`, tone: sdrDr >= 85 ? 'good' : 'warn' },
         ]}
       />
     </Instrument>

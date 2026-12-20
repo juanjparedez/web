@@ -1,4 +1,5 @@
 'use client';
+import { useRadioText } from '../ui/useRadioText';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ditMs, morseToText, textToMorse } from '@/lib/radio/codes';
@@ -9,6 +10,7 @@ import { MorseKeyer } from './morseKeyer';
 type Phase = 'idle' | 'listen' | 'send' | 'correct' | 'retry' | 'audioError';
 
 export function useSendPractice() {
+  const tr = useRadioText();
   const [phase, setPhase] = useState<Phase>('idle');
   const [target, setTarget] = useState('');
   const [marks, setMarks] = useState('');
@@ -63,7 +65,7 @@ export function useSendPractice() {
         setPhase(decoded === word ? 'correct' : 'retry');
       });
       let stopPrompt: (() => void) | undefined;
-      const unregister = registerActiveMorse(() => reset(), `Transmisión CW (${word})`);
+      const unregister = registerActiveMorse(() => reset(), tr.msg('dyn.cwTransmit', { word }));
       cleanup.current = () => { unregister(); stopPrompt?.(); input.stop(); untune(); void ctx.close(); };
       const failed = () => { if (id === generation.current) { reset(); setPhase('audioError'); } };
       void ctx.resume().then(() => {

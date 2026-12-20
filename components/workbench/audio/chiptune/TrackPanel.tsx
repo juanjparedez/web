@@ -11,6 +11,7 @@ import {
 import { SAMPLED_SOUNDS, soundsFor, type SampledSoundId } from '@/lib/workbench/sampledSounds';
 import { TimbreEditor } from './TimbreEditor';
 import { TrackCard } from './TrackCard';
+import { useComposerText } from '@/components/tools/composer/useComposerText';
 import styles from './chiptune.module.css';
 
 interface Props {
@@ -30,10 +31,11 @@ interface Props {
 }
 
 export function TrackPanel(p: Props) {
+  const { t, instrument, sound, defaultName } = useComposerText();
   const track = p.song.tracks.find((t) => t.id === p.activeTrackId);
   return (
     <div className={styles.tracks}>
-      <div className={styles.trackList} aria-label="Lista de pistas">
+      <div className={styles.trackList} aria-label={t('ui.tracksList')}>
         {p.song.tracks.map((t) => (
           <TrackCard
             key={t.id}
@@ -48,12 +50,12 @@ export function TrackPanel(p: Props) {
 
       <div style={{ position: 'absolute', width: 1, height: 1, opacity: 0, overflow: 'hidden', pointerEvents: 'none' }}>
         <Select
-          aria-label="Pista activa"
+          aria-label={t('ui.activeTrack')}
           value={p.activeTrackId}
           onChange={p.onActivate}
-          options={p.song.tracks.map((t) => ({
-            value: t.id,
-            label: `${t.name}${t.muted ? ' · silenciada' : ''}${t.solo ? ' · solo' : ''}`,
+          options={p.song.tracks.map((item) => ({
+            value: item.id,
+            label: `${defaultName(item.name)}${item.muted ? t('ui.mutedSuffix') : ''}${item.solo ? t('ui.soloSuffix') : ''}`,
           }))}
         />
       </div>
@@ -61,25 +63,25 @@ export function TrackPanel(p: Props) {
       {track && (
         <div className={styles.activeTrackInspector}>
           <Input
-            aria-label="Nombre de pista"
+            aria-label={t('ui.trackNameAria')}
             value={track.name}
             onChange={(e) => p.onRename(track.id, e.target.value)}
           />
           <Select
-            aria-label="Instrumento"
+            aria-label={t('ui.instrument')}
             value={track.instrument}
             onChange={(value) => p.onInstrument(track.id, value)}
-            options={INSTRUMENT_IDS.map((value) => ({ value, label: INSTRUMENTS[value].label }))}
+            options={INSTRUMENT_IDS.map((value) => ({ value, label: instrument(value, INSTRUMENTS[value].label) }))}
           />
           <Select<SampledSoundId | 'synth'>
-            aria-label="Sonido"
+            aria-label={t('ui.soundAria')}
             value={track.sound ?? 'synth'}
             onChange={(value) => p.onSound(track.id, value === 'synth' ? undefined : value)}
             options={[
-              { value: 'synth', label: 'Sonido: synth retro' },
+              { value: 'synth', label: t('ui.soundSynth') },
               ...soundsFor(track.instrument === 'noise-perc').map((value) => ({
                 value,
-                label: `Sonido: ${SAMPLED_SOUNDS[value].label}`,
+                label: t('ui.soundOf', { name: sound(value, SAMPLED_SOUNDS[value].label) }),
               })),
             ]}
           />
@@ -89,23 +91,23 @@ export function TrackPanel(p: Props) {
               type={track.solo ? 'primary' : 'default'}
               onClick={() => p.onSolo(track.id)}
             >
-              Solo
+              {t('ui.solo')}
             </Button>
             <Button aria-pressed={track.muted} onClick={() => p.onMute(track.id)}>
-              {track.muted ? 'Activar sonido' : 'Silenciar'}
+              {track.muted ? t('ui.unmute') : t('ui.mute')}
             </Button>
             <Popover
               trigger="click"
               placement="bottom"
               content={<TimbreEditor track={track} onTimbre={p.onTimbre} onResetTimbre={p.onResetTimbre} />}
             >
-              <Button icon={<SlidersOutlined aria-hidden="true" />}>Timbre</Button>
+              <Button icon={<SlidersOutlined aria-hidden="true" />}>{t('ui.timbre')}</Button>
             </Popover>
           </div>
           <label>
-            Volumen de pista
+            {t('ui.trackVolume')}
             <Slider
-              aria-label="Volumen de pista"
+              aria-label={t('ui.trackVolume')}
               min={0}
               max={1}
               step={0.05}
@@ -119,10 +121,10 @@ export function TrackPanel(p: Props) {
               onClick={p.onAddTrack}
               disabled={p.song.tracks.length >= 6}
             >
-              Agregar pista
+              {t('ui.addTrack')}
             </Button>
             <Button danger onClick={() => p.onRemoveTrack(track.id)} disabled={p.song.tracks.length <= 1}>
-              Borrar pista
+              {t('ui.deleteTrack')}
             </Button>
           </div>
         </div>

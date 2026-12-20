@@ -1,97 +1,101 @@
 import Link from 'next/link';
+import { useTranslations } from 'next-intl';
 import { PageIntro } from '@/components/ui/PageIntro';
 import { RadioCourseNavigation } from '@/components/radio-basics/RadioCourseNavigation';
 import courseStyles from '@/components/radio-basics/radioCourse.module.css';
 import { CHAPTERS } from '@/lib/radio/chapters';
-import { SpanishOnlyNotice } from './SpanishOnlyNotice';
+import { localizeChapter } from '@/lib/radio/chapterText';
 import { LicenseLadder } from './LicenseLadder';
 import { ProgramMap } from './ProgramMap';
-import { LicenseSteps, SOURCES_TEXT } from './LicenseSteps';
+import { LicenseSteps } from './LicenseSteps';
 import { Callout } from './ui/Prose';
 import landing from './landing.module.css';
 import styles from './radio.module.css';
 
 const TOOLS = [
-  { href: 'a-electricidad#alterna', label: 'Longitud de onda', badge: 'λ' },
-  { href: 'a-electricidad#resonancia', label: 'Resonancia LC', badge: 'LC' },
-  { href: 'a-electricidad#filtros', label: 'Filtro y armónicas', badge: 'LPF' },
-  { href: 'b-modulacion-equipos#modulacion', label: 'Osciloscopio de modulación', badge: 'MOD' },
-  { href: 'b-modulacion-equipos#digitales', label: 'Comparador SDR, SNR y Shannon', badge: 'SDR' },
-  { href: 'c-antenas-propagacion#roe', label: 'ROE en el coaxil', badge: 'ROE' },
-  { href: 'c-antenas-propagacion#antenas', label: 'Calculadora de antenas', badge: 'ANT' },
-  { href: 'c-antenas-propagacion#coaxil', label: 'Pérdida de coaxil', badge: 'COAX' },
-  { href: 'c-antenas-propagacion#alcance', label: '¿Llego a 5 km?', badge: 'LINK' },
-  { href: 'd-reglamento#bandas', label: 'Mapa de bandas', badge: 'BANDAS' },
-  { href: 'morse/arbol', label: 'Árbol Morse', badge: '·−' },
-  { href: 'morse/alfabeto', label: 'Tabla Morse', badge: 'A–Z' },
-  { href: 'morse/traductor', label: 'Traductor Morse', badge: 'CW' },
-  { href: 'morse/transmitir', label: 'Transmitir en Morse', badge: 'CW' },
-  { href: 'morse/koch', label: 'Entrenador Koch', badge: 'KOCH' },
-  { href: 'practica#quiz', label: 'Simulacro de examen', badge: 'QUIZ' },
-];
+  { href: 'a-electricidad#alterna', id: 'wavelength', badge: 'λ' },
+  { href: 'a-electricidad#resonancia', id: 'lc', badge: 'LC' },
+  { href: 'a-electricidad#filtros', id: 'filter', badge: 'LPF' },
+  { href: 'b-modulacion-equipos#modulacion', id: 'modulation', badge: 'MOD' },
+  { href: 'b-modulacion-equipos#digitales', id: 'sdr', badge: 'SDR' },
+  { href: 'c-antenas-propagacion#roe', id: 'swr', badge: 'ROE' },
+  { href: 'c-antenas-propagacion#antenas', id: 'antenna', badge: 'ANT' },
+  { href: 'c-antenas-propagacion#coaxil', id: 'coax', badge: 'COAX' },
+  { href: 'c-antenas-propagacion#alcance', id: 'link', badge: 'LINK' },
+  { href: 'd-reglamento#bandas', id: 'bands', badge: 'BANDAS' },
+  { href: 'morse/arbol', id: 'tree', badge: '·−' },
+  { href: 'morse/alfabeto', id: 'table', badge: 'A–Z' },
+  { href: 'morse/traductor', id: 'translator', badge: 'CW' },
+  { href: 'morse/transmitir', id: 'send', badge: 'CW' },
+  { href: 'morse/koch', id: 'koch', badge: 'KOCH' },
+  { href: 'practica#quiz', id: 'quiz', badge: 'QUIZ' },
+] as const;
 
 export function RadioLanding({ locale }: { locale: string }) {
   const base = `/${locale}/radio`;
+  const t = useTranslations('RadioProgram');
+  const tc = useTranslations('RadioChapters');
   return (
-    <main className={courseStyles.page} lang="es">
+    <main className={courseStyles.page}>
       <div className={courseStyles.shell} data-wide="true">
         <RadioCourseNavigation page="programa" />
         <div className={courseStyles.reading}>
           <PageIntro
-            eyebrow={<Link href={base}>← Índice del curso · Guía de Argentina</Link>}
-            title="Radioaficionado, de cero a la licencia"
-            description="Guía de estudio para el examen Novicio de ENACOM, ordenada según el Programa Básico de Estudios oficial: definiciones con unidades, diagramas, fórmulas con ejemplos resueltos y el banco de preguntas oficial de reglamentación."
+            eyebrow={<Link href={base}>{t('intro.eyebrow')}</Link>}
+            title={t('intro.title')}
+            description={t('intro.description')}
             area="knowledge"
             compact
           />
-          {locale !== 'es' ? <SpanishOnlyNotice /> : null}
           <p className={landing.lead}>
-            <a href="/downloads/radio/guia-radioaficionado-novicio.pdf" download className={landing.pdf}>⬇ Descargar la guía completa en PDF</a>
-            {' '}Bloques A a D con diagramas, fórmulas, ejemplos y el banco de preguntas con respuestas.
-            {' '}También podés <Link href={`${base}/imprimir`}>verla en una sola página para imprimir</Link>.
+            {t.rich('pdf', {
+              pdf: (chunks) => <a href="/downloads/radio/guia-radioaficionado-novicio.pdf" download className={landing.pdf}>{chunks}</a>,
+              print: (chunks) => <Link href={`${base}/imprimir`}>{chunks}</Link>,
+            })}
+            {locale !== 'es' ? <> {t('pdfNote')}</> : null}
           </p>
 
           <section className={landing.block}>
-            <h2>El camino: una categoría a la vez</h2>
-            <p className={landing.lead}>Las categorías no son temarios distintos: las materias son las mismas, pero cada escalón pide años de actividad, más Morse y habilita más potencia y bandas. La guía arranca por Novicio, que es la base de todo.</p>
+            <h2>{t('path.title')}</h2>
+            <p className={landing.lead}>{t('path.lead')}</p>
             <LicenseLadder />
           </section>
 
           <section className={landing.block}>
-            <h2>Novicio: el temario</h2>
+            <h2>{t('syllabus.title')}</h2>
             <div className={landing.grid}>
-              {CHAPTERS.map((c) => (
+              {CHAPTERS.map((chapter) => localizeChapter(tc, chapter)).map((c) => (
                 <Link key={c.slug} href={`${base}/${c.slug}`} className={landing.card}>
                   <span className={landing.code}>{c.code}</span>
                   <strong>{c.title}</strong>
                   <span>{c.summary}</span>
-                  <span className={landing.count}>{c.sections.length} temas</span>
+                  <span className={landing.count}>{t('syllabus.topics', { n: c.sections.length })}</span>
                 </Link>
               ))}
             </div>
           </section>
 
           <section className={landing.block}>
-            <h2>Programa oficial de ENACOM, punto por punto</h2>
-            <p className={landing.lead}>Cada tema del Programa Básico de Estudios y la sección de la guía que lo explica.</p>
+            <h2>{t('official.title')}</h2>
+            <p className={landing.lead}>{t('official.lead')}</p>
             <ProgramMap base={base} />
           </section>
 
           <section className={landing.block}>
-            <h2>Herramientas</h2>
+            <h2>{t('tools.title')}</h2>
             <div className={landing.tools}>
-              {TOOLS.map((t) => (
-                <Link key={t.href} href={`${base}/${t.href}`} className={landing.tool}>
-                  <span className={styles.badge}>{t.badge}</span>{t.label}
+              {TOOLS.map((tool) => (
+                <Link key={tool.href} href={`${base}/${tool.href}`} className={landing.tool}>
+                  <span className={styles.badge}>{tool.badge}</span>{t(`tools.items.${tool.id}`)}
                 </Link>
               ))}
             </div>
           </section>
 
           <section className={landing.block}>
-            <h2>Cómo sacar la licencia</h2>
+            <h2>{t('howTo.title')}</h2>
             <LicenseSteps className={landing.steps} />
-            <Callout tone="info"><p>Fuentes: {SOURCES_TEXT}</p></Callout>
+            <Callout tone="info"><p>{t('howTo.sources', { text: t('howTo.sourcesText') })}</p></Callout>
           </section>
         </div>
       </div>

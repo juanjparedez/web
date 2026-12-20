@@ -11,6 +11,7 @@ import { SpectrumReadout } from './SpectrumReadout';
 import { SpectrumStrip } from './SpectrumStrip';
 import { readSharedSpectrumFreq, writeSharedSpectrumFreq } from './useRenderer';
 import { useSpectrumView } from './useSpectrumView';
+import { useSpectrumText } from './useSpectrumText';
 import styles from './spectrum.module.css';
 
 const SUN = LANDMARKS.find((l) => l.id === 'sun')!.logF;
@@ -30,6 +31,7 @@ function useWidth() {
 
 /** The whole spectrum on a log axis: static zero-GPU idle by default; opt-in animation. */
 export function SpectrumExplorer() {
+  const { t } = useSpectrumText();
   const view = useSpectrumView(SUN);
   const { ref, width } = useWidth();
   const [mode, setMode] = useState<'webgl' | 'canvas' | null>(null);
@@ -51,21 +53,21 @@ export function SpectrumExplorer() {
     <div className={styles.explorer} data-testid="spectrum-explorer">
       <div className={styles.panel}>
         <div className={styles.toolbar}>
-          <div className={styles.zoom} role="group" aria-label="Zoom del espectro">
-            <button type="button" onClick={() => view.zoom(0.4)}>Acercar</button>
-            <button type="button" onClick={() => view.zoom(2.5)} disabled={view.isFull}>Alejar</button>
-            <button type="button" onClick={view.showAll} disabled={view.isFull}>Todo el espectro</button>
+          <div className={styles.zoom} role="group" aria-label={t('ui.zoomGroup')}>
+            <button type="button" onClick={() => view.zoom(0.4)}>{t('ui.zoomIn')}</button>
+            <button type="button" onClick={() => view.zoom(2.5)} disabled={view.isFull}>{t('ui.zoomOut')}</button>
+            <button type="button" onClick={view.showAll} disabled={view.isFull}>{t('ui.showAll')}</button>
             {mode === 'webgl' && (
-              <button type="button" aria-pressed={!running} onClick={() => setRunning(!running)}>{running ? 'Pausar' : 'Animar'}</button>
+              <button type="button" aria-pressed={!running} onClick={() => setRunning(!running)}>{running ? t('ui.pause') : t('ui.animate')}</button>
             )}
           </div>
-          <span className={styles.span}>{zoomed} décadas en pantalla · escala logarítmica</span>
+          <span className={styles.span}>{t('ui.decades', { n: zoomed.replace('.', locale === 'en' ? '.' : ',') })}</span>
         </div>
-        <div className={styles.chips} role="group" aria-label="Ir a una banda">
+        <div className={styles.chips} role="group" aria-label={t('ui.jumpBand')}>
           {BANDS.map((b) => (
             <button key={b.id} type="button" className={styles.chip} data-band={b.id}
               aria-pressed={view.selected >= b.from && view.selected < b.to}
-              onClick={() => view.focus(b.from, b.to)}>{b.name}</button>
+              onClick={() => view.focus(b.from, b.to)}>{t(`bands.${b.id}.name`)}</button>
           ))}
         </div>
         <div ref={ref} className={styles.stage}>
@@ -74,20 +76,20 @@ export function SpectrumExplorer() {
           <SpectrumAxes range={view.range} width={width} />
         </div>
         <p className={styles.hint}>
-          Arrastrá sobre el espectro o usá las flechas del teclado. Los puntos son fuentes reales: tocalos.
-          {mode === 'canvas' && ' Tu navegador no ofrece WebGL: se muestra una versión estática.'}
+          {t('ui.dragHint')}
+          {mode === 'canvas' && t('ui.noWebglStatic')}
         </p>
-        <div className={styles.landmarks} role="group" aria-label="Fuentes reales">
+        <div className={styles.landmarks} role="group" aria-label={t('ui.realSources')}>
           {LANDMARKS.map((l) => (
             <button key={l.id} type="button" onClick={() => view.jump(l.logF)}
-              aria-pressed={Math.abs(view.selected - l.logF) < 1e-6}>{l.label}</button>
+              aria-pressed={Math.abs(view.selected - l.logF) < 1e-6}>{t(`landmarks.${l.id}.label`)}</button>
           ))}
         </div>
       </div>
       <div className={styles.readoutCol}>
         <SpectrumReadout logF={view.selected} />
         <Link className={styles.nextLink} href={`/${locale}/espectro/onda?f=${view.selected.toFixed(3)}`} prefetch={false}>
-          Ver esta onda en 3D →
+          {t('ui.view3d')}
         </Link>
       </div>
     </div>

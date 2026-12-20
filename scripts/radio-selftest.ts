@@ -126,15 +126,19 @@ near(reflectedPowerFraction(1 / 3), 0.111, 0.001, 'potencia reflejada ROE 2');
 near(antennaLength(7.1e6, 0.5), 20.05, 0.05, 'dipolo 40 m');
 near(antennaLength(146e6, 0.25), 0.4876, 0.002, 'λ/4 2 m');
 
-// Recalcula el ejemplo impreso: las ramas se redondean desde el valor completo.
-const antennaChapter = readFileSync(new URL('../components/radio/chapters/ChapterC.tsx', import.meta.url), 'utf8');
-const printedDipole = /L = ([\d,]+) \/ ([\d,]+) · ([\d,]+) = ([\d,]+) m/.exec(antennaChapter);
-const printedArm = /Cada rama: ([\d,]+) m/.exec(antennaChapter);
-assert.ok(printedDipole && printedArm, 'ejemplo de dipolo con datos y resultados');
+// Recalcula el ejemplo impreso en cada idioma: las ramas se redondean desde el valor completo.
+// El texto de los capítulos vive en messages/*.json (RadioChapters).
+const ARM_LABEL: Record<string, string> = { es: 'Cada rama', en: 'Each leg', de: 'Jeder Schenkel', it: 'Ogni ramo' };
 const decimal = (text: string) => Number(text.replace(',', '.'));
-const dipoleMeters = decimal(printedDipole[1]) / decimal(printedDipole[2]) * decimal(printedDipole[3]);
-assert.equal(decimal(printedDipole[4]), Number(dipoleMeters.toFixed(2)), 'largo total impreso redondeado');
-assert.equal(decimal(printedArm[1]), Number((dipoleMeters / 2).toFixed(2)), 'rama impresa redondeada desde el valor sin truncar');
+for (const [locale, armLabel] of Object.entries(ARM_LABEL)) {
+  const chapters = JSON.stringify(JSON.parse(readFileSync(new URL(`../messages/${locale}.json`, import.meta.url), 'utf8')).RadioChapters);
+  const printedDipole = /L = ([\d,.]+) \/ ([\d,.]+) · ([\d,.]+) = ([\d,.]+) m/.exec(chapters);
+  const printedArm = new RegExp(`${armLabel}: ([\\d,.]+) m`).exec(chapters);
+  assert.ok(printedDipole && printedArm, `ejemplo de dipolo con datos y resultados (${locale})`);
+  const dipoleMeters = decimal(printedDipole[1]) / decimal(printedDipole[2]) * decimal(printedDipole[3]);
+  assert.equal(decimal(printedDipole[4]), Number(dipoleMeters.toFixed(2)), `largo total impreso redondeado (${locale})`);
+  assert.equal(decimal(printedArm[1]), Number((dipoleMeters / 2).toFixed(2)), `rama impresa redondeada desde el valor sin truncar (${locale})`);
+}
 
 // Decibeles y enlace.
 near(wattsToDbm(1), 30, 1e-9, '1 W = 30 dBm');

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { setRequestLocale } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { getTranslatedMetadata } from '@/lib/seo-metadata';
 import { LABS } from '@/lib/spectrum/labs';
 import { PageIntro } from '@/components/ui/PageIntro';
@@ -23,16 +23,16 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function SpectrumPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const t = await getTranslations({ locale, namespace: 'Spectrum' });
   return (
-    <main className={styles.page} lang="es" data-spectrum-page>
+    <main className={styles.page} lang={locale} data-spectrum-page>
       <SpectrumNav locale={locale} />
-      <PageIntro eyebrow="Física · Ondas" title="El espectro electromagnético" area="knowledge" compact
-        description="Radio, microondas, infrarrojo, luz, ultravioleta, rayos X y gamma son lo mismo: campos eléctricos y magnéticos que se propagan. Sólo cambia la frecuencia, y con ella todo lo demás." />
+      <PageIntro eyebrow={t('ui.pageEyebrow')} title={t('ui.pageTitle')} area="knowledge" compact
+        description={t('ui.pageDescription')} />
       <section className={styles.section} aria-labelledby="spectrum-labs-title">
-        <h2 id="spectrum-labs-title">Laboratorios interactivos</h2>
+        <h2 id="spectrum-labs-title">{t('ui.labsTitle')}</h2>
         <p className={styles.lead}>
-          Recorré el espectro completo o entrá directo a un fenómeno: propagación de ondas, interferencia,
-          resonancia, fibra óptica o radiación térmica.
+          {t('ui.labsLead')}
         </p>
         <div className={styles.labGrid}>
           {LABS.map((lab, i) => (
@@ -40,21 +40,23 @@ export default async function SpectrumPage({ params }: { params: Promise<{ local
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={`/images/spectrum/${lab.preview}.webp`} alt="" loading="lazy" decoding="async" />
               <span className={styles.labCardText}>
-                <em>{i + 1} · {lab.short}</em>
-                <strong>{lab.title}</strong>
-                <span>{lab.summary}</span>
+                <em>{i + 1} · {t(`labs.${lab.slug}.short`)}</em>
+                <strong>{t(`labs.${lab.slug}.title`)}</strong>
+                <span>{t(`labs.${lab.slug}.summary`)}</span>
               </span>
             </Link>
           ))}
         </div>
       </section>
       <section className={styles.section} aria-labelledby="spectrum-laws-title">
-        <h2 id="spectrum-laws-title">Relaciones fundamentales</h2>
+        <h2 id="spectrum-laws-title">{t('ui.lawsTitle')}</h2>
         <SpectrumFacts />
       </section>
       <p className={styles.related}>
-        Para usar estas ondas: el <Link href={`/${locale}/radio`} prefetch={false}>curso de radioaficionado</Link>.
-        Para medirlas: <Link href={`/${locale}/medicion`} prefetch={false}>medición e instrumentos</Link>.
+        {t.rich('ui.related', {
+          radio: (c) => <Link href={`/${locale}/radio`} prefetch={false}>{c}</Link>,
+          measure: (c) => <Link href={`/${locale}/medicion`} prefetch={false}>{c}</Link>,
+        })}
       </p>
     </main>
   );

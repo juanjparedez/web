@@ -7,11 +7,13 @@ import { Instrument, Screen, Controls, Readouts, Chips } from '../ui/Instrument'
 import { RangeField } from '../ui/RangeField';
 import { si, fmt } from '../ui/format';
 import styles from '../radio.module.css';
+import { useRadioText } from '../ui/useRadioText';
 
 const W = 600; const ROW = 46;
 
 /** Pérdida del coaxil: cuánta potencia llega de verdad a la antena. */
 export function CoaxLab() {
+  const tr = useRadioText();
   const [f, setF] = useState(146e6);
   const [len, setLen] = useState(20);
   const [power, setPower] = useState(5);
@@ -25,7 +27,7 @@ export function CoaxLab() {
     <Instrument badge="COAX" title="Pérdida en el cable coaxil" hint="Cada 3 dB perdés la mitad de la potencia. En VHF/UHF el cable fino se come la señal, de ida y de vuelta. Valores típicos: revisá la hoja de datos de tu cable.">
       <Chips label="Cable" value={sel} onChange={setSel} options={COAX_CABLES.map((c) => ({ value: c.id, label: `${c.name} (${fmt(c.diameterMm, 3)} mm)` }))} />
       <Screen>
-        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Potencia que llega a la antena por cable">
+        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={tr("Potencia que llega a la antena por cable")}>
           {COAX_CABLES.map((c, i) => {
             const l = cableLossDb(c, f / 1e6, len);
             const frac = powerAfterLoss(1, l);

@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
-import { setRequestLocale } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { makeRadioText } from '@/lib/radio/uiText';
 import { createPageMetadata } from '@/lib/seo';
 import { MORSE_TRAINERS, getMorseTrainer } from '@/lib/radio/morseTrainers';
 import { MorseTrainerPage } from '@/components/radio/morse/MorseTrainerPage';
@@ -21,7 +22,8 @@ export async function generateMetadata({ params }: PageProps) {
   const { locale, trainer } = await params;
   const info = getMorseTrainer(trainer);
   if (!info) return {};
-  return createPageMetadata(locale, `/radio/morse/${info.slug}`, `${info.title} · Código Morse | HIOS`, info.summary);
+  const tr = makeRadioText(await getTranslations({ locale, namespace: 'RadioUi' }));
+  return createPageMetadata(locale, `/radio/morse/${info.slug}`, `${tr(info.title)} · ${tr('Código Morse')} | HIOS`, tr(info.summary));
 }
 
 export default async function MorseTrainerRoute({ params }: PageProps) {

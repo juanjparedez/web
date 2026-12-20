@@ -5,6 +5,7 @@ import { formatDrumPitch, getDrumInfo } from '@/lib/workbench/drumMap';
 import { cycleAccent, drumRows, indexHits, toggleHit } from '@/lib/workbench/drumGrid';
 import { INSTRUMENTS, type ChiptuneNote, type ChiptuneTrack } from '@/lib/workbench/chiptune';
 import { usePlayhead } from '@/components/workbench/audio/chiptune/usePlayhead';
+import { useComposerText } from './useComposerText';
 import styles from './drumGrid.module.css';
 
 const LABEL_W = 108;
@@ -25,19 +26,21 @@ interface Props {
  * una columna por 16avo. Clic prende/apaga; clic derecho cicla acento/ghost.
  */
 export function DrumStepGrid({ track, steps, stepsPerBar, getPlayheadTicks, onNotes, onPreview }: Props) {
+  const { t, drumShort } = useComposerText();
   const rows = useMemo(() => drumRows(track.notes), [track.notes]);
   const hits = useMemo(() => indexHits(track.notes), [track.notes]);
   const playheadRef = usePlayhead(getPlayheadTicks, CELL_W);
   const color = INSTRUMENTS[track.instrument].color;
 
   return (
-    <div className={styles.wrap} role="group" aria-label="Grilla de batería">
+    <div className={styles.wrap} role="group" aria-label={t('ui.drumGridAria')}>
       <div className={styles.inner} style={{ width: LABEL_W + steps * CELL_W }}>
         {rows.map((pitch) => {
-          const shortName = getDrumInfo(pitch)?.shortName ?? formatDrumPitch(pitch);
+          const info = getDrumInfo(pitch);
+          const shortName = info ? drumShort(pitch, info.shortName) : formatDrumPitch(pitch);
           return (
             <div key={pitch} className={styles.row}>
-              <button type="button" className={styles.label} onClick={() => onPreview(pitch)} title="Escuchar">
+              <button type="button" className={styles.label} onClick={() => onPreview(pitch)} title={t('ui.listen')}>
                 {shortName}
               </button>
               {Array.from({ length: steps }, (_, step) => {
@@ -48,7 +51,7 @@ export function DrumStepGrid({ track, steps, stepsPerBar, getPlayheadTicks, onNo
                     key={step}
                     type="button"
                     aria-pressed={!!notes}
-                    aria-label={`${shortName} paso ${step + 1}`}
+                    aria-label={t('ui.stepAria', { name: shortName, n: step + 1 })}
                     className={`${styles.cell} ${step % stepsPerBar === 0 ? styles.bar : step % 4 === 0 ? styles.beat : ''}`}
                     onClick={() => {
                       onNotes(toggleHit(track.notes, pitch, step));

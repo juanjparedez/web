@@ -6,6 +6,7 @@ import { Instrument, Screen, Controls, Readouts, Chips } from '../ui/Instrument'
 import { RangeField } from '../ui/RangeField';
 import { fmt } from '../ui/format';
 import styles from '../radio.module.css';
+import { useRadioText } from '../ui/useRadioText';
 
 type Time = 'day' | 'night';
 const W = 600; const H = 260; const GROUND = H - 26;
@@ -27,6 +28,7 @@ const yKm = (km: number) => GROUND - (km / 450) * (GROUND - 10);
 
 /** Rebote ionosférico: capas de día y de noche, MUF y absorción de la capa D. */
 export function IonosphereLab() {
+  const tr = useRadioText();
   const [time, setTime] = useState<Time>('day');
   const [f, setF] = useState(7.1);
   const [angle, setAngle] = useState(25);
@@ -45,12 +47,12 @@ export function IonosphereLab() {
     <Instrument badge="IONO" title="Propagación ionosférica en HF" hint="Modelo simplificado. La ionosfera dobla las ondas de vuelta a tierra si la frecuencia es menor que la MUF para ese ángulo. De día la capa D absorbe las bandas bajas.">
       <Chips label="Momento del día" value={time} onChange={setTime} options={[{ value: 'day', label: '☀ Día' }, { value: 'night', label: '☾ Noche' }]} />
       <Screen>
-        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={bounces ? 'La onda vuelve a tierra' : 'La onda escapa al espacio'}>
+        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={tr(bounces ? 'La onda vuelve a tierra' : 'La onda escapa al espacio')}>
           <rect width={W} height={H} fill={time === 'day' ? '#0b1a2b' : '#05070d'} />
           {LAYERS[time].map((l) => (
             <g key={l.name}>
               <rect x={0} y={yKm(l.hi)} width={W} height={yKm(l.lo) - yKm(l.hi)} fill={l.color} />
-              <text x={W - 8} y={yKm(l.hi) + 14} textAnchor="end" className={styles.svgStrong}>{l.name} · {l.lo}–{l.hi} km</text>
+              <text x={W - 8} y={yKm(l.hi) + 14} textAnchor="end" className={styles.svgStrong}>{tr(l.name)} · {l.lo}–{l.hi} km</text>
             </g>
           ))}
           <path d={`M0,${GROUND} Q${W / 2},${GROUND - 14} ${W},${GROUND}`} fill="#14532d" stroke="#22c55e" />

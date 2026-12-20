@@ -1,8 +1,8 @@
-import { setRequestLocale } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { createPageMetadata } from '@/lib/seo';
 import { PrintGuide } from '@/components/radio/print/PrintGuide';
 
-// Versión imprimible de la guía (fuente del PDF). El contenido es en español.
+// Versión imprimible de la guía (fuente del PDF en /es). Los bancos de examen quedan en español.
 export const dynamic = 'force-static';
 export const dynamicParams = false;
 
@@ -17,7 +17,8 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps) {
   const { locale } = await params;
-  return createPageMetadata(locale, '/radio/imprimir', 'Guía de estudio Novicio (imprimible) · Radioaficionado | HIOS', 'Versión imprimible de la guía de estudio para el examen de radioaficionado Novicio de ENACOM.');
+  const t = await getTranslations({ locale, namespace: 'RadioProgram.print' });
+  return createPageMetadata(locale, '/radio/imprimir', t('metaTitle'), t('metaDescription'));
 }
 
 export default async function RadioPrintPage({ params }: PageProps) {

@@ -19,6 +19,7 @@
     "covers": "node scripts/render-covers.mjs",
     "gen:pad-demo": "node scripts/gen-pad-demo.mjs",
     "shots:pad-companion": "node scripts/capture-pad-companion.mjs",
+    "test:tone": "node scripts/editorial-tone-check.mjs",
     "test:jwt": "node --experimental-strip-types scripts/jwt-selftest.ts",
     "test:calc": "node --experimental-strip-types scripts/calc-selftest.ts",
     "test:auth": "node --experimental-strip-types scripts/auth-selftest.ts",
@@ -86,6 +87,7 @@
     "test:discovery": "node --experimental-strip-types scripts/discovery-selftest.ts",
     "test:radio": "node --experimental-strip-types scripts/radio-selftest.ts",
     "test:spectrum": "node --experimental-strip-types scripts/spectrum-selftest.ts",
+    "test:radio-ui": "node --experimental-strip-types scripts/radio-ui-selftest.ts",
     "radio:pdf": "node scripts/radio-pdf.cjs"
   },
   "dependencies": {

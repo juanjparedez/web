@@ -10,17 +10,9 @@ import {
   type GeneratorOptions,
   type SongStyle,
 } from '@/lib/workbench/chiptuneGenerator';
-import { ROOT_NAMES } from '@/lib/workbench/chiptuneMusic';
 import type { ComposerState } from './useComposerState';
+import { useComposerText } from './useComposerText';
 import styles from './composer.module.css';
-
-const TRACK_OPTIONS = [
-  { value: 0, label: 'Auto (4 pistas)' },
-  { value: 3, label: '3 pistas: Melodía, Bajo, Batería' },
-  { value: 4, label: '4 pistas: + Arpegio' },
-  { value: 5, label: '5 pistas: + Pad / Strings' },
-  { value: 6, label: '6 pistas: Ensamble completo (+ Coro)' },
-];
 
 /** Última generación: permite regenerar una sola pista sin tocar la armonía ni las demás. */
 interface LastGeneration {
@@ -28,12 +20,8 @@ interface LastGeneration {
   trackIds: string[];
 }
 
-const SOUND_OPTIONS = [
-  { value: 'real', label: 'Real (samples)' },
-  { value: 'retro', label: 'Retro (synth)' },
-];
-
 export function SongGenerator({ c }: { c: ComposerState }) {
+  const { t } = useComposerText();
   const [style, setStyle] = useState<SongStyle>('adventure');
   const [root, setRoot] = useState(0);
   const [bars, setBars] = useState(8);
@@ -69,14 +57,14 @@ export function SongGenerator({ c }: { c: ComposerState }) {
         bars={bars} setBars={setBars} complexity={complexity} setComplexity={setComplexity}
         sound={sound} setSound={setSound} trackCount={trackCount} setTrackCount={setTrackCount} seed={seed} setSeed={setSeed} />
       <div className={styles.actions}>
-        <Button type="primary" onClick={() => generate(crypto.randomUUID().slice(0, 8))}>Generar otra idea</Button>
-        <Button onClick={() => generate(seed || 'hios')}>Usar esta semilla</Button>
+        <Button type="primary" onClick={() => generate(crypto.randomUUID().slice(0, 8))}>{t('ui.genAnother')}</Button>
+        <Button onClick={() => generate(seed || 'hios')}>{t('ui.useSeed')}</Button>
         <Button disabled={!role} onClick={regenerateTrack}
-          title={role ? 'Nueva versión de la pista activa con la misma armonía' : 'Generá una idea y elegí una de sus pistas'}>
-          Regenerar solo la pista activa
+          title={role ? t('ui.regenTip') : t('ui.regenNeed')}>
+          {t('ui.regenTrack')}
         </Button>
-        <Button onClick={c.varyActiveMelody} title="Crea una variación melódica sobre la pista activa">Mutar melodía</Button>
-        <span className={styles.hint}>Tocá un preset rápido arriba o ajustá los parámetros. Podés Deshacer (Ctrl+Z) en cualquier momento.</span>
+        <Button onClick={c.varyActiveMelody} title={t('ui.mutateTip')}>{t('ui.mutate')}</Button>
+        <span className={styles.hint}>{t('ui.genHint')}</span>
       </div>
     </div>
   );
@@ -90,31 +78,44 @@ interface FieldsProps {
 }
 
 function GeneratorFields(p: FieldsProps) {
+  const { t, style: styleLabel, complexity: complexityLabel, rootNames: ROOT_NAMES } = useComposerText();
+  const trackOptions = [
+    { value: 0, label: t('ui.tracks0') },
+    { value: 3, label: t('ui.tracks3') },
+    { value: 4, label: t('ui.tracks4') },
+    { value: 5, label: t('ui.tracks5') },
+    { value: 6, label: t('ui.tracks6') },
+  ];
+  const soundOptions = [
+    { value: 'real', label: t('ui.soundReal') },
+    { value: 'retro', label: t('ui.soundRetro') },
+  ];
   return (
     <div className={styles.fields}>
-      <label>Estilo<Select aria-label="Estilo musical" value={p.style} onChange={p.setStyle}
-        options={Object.entries(SONG_STYLES).map(([value, item]) => ({ value, label: item.label }))} /></label>
-      <label>Tonalidad<Select aria-label="Tonalidad" value={p.root} onChange={p.setRoot}
-        options={ROOT_NAMES.map((label, value) => ({ value, label: `${label} ${p.isMinor ? 'menor' : 'mayor'}` }))} /></label>
-      <label>Duración<Select aria-label="Duración de la idea" value={p.bars} onChange={p.setBars}
-        options={[2, 4, 8, 16].map((value) => ({ value, label: `${value} compases` }))} /></label>
-      <label>Complejidad<Select aria-label="Complejidad" value={p.complexity} onChange={p.setComplexity}
-        options={Object.entries(COMPLEXITY_LABELS).map(([value, label]) => ({ value, label }))} /></label>
-      <label>Sonido<Select aria-label="Tipo de sonido" value={p.sound} onChange={p.setSound} options={SOUND_OPTIONS} /></label>
-      <label>Instrumentación<Select aria-label="Cantidad de pistas e instrumentación" value={p.trackCount} onChange={p.setTrackCount} options={TRACK_OPTIONS} /></label>
-      <label>Semilla<Input aria-label="Semilla" value={p.seed} maxLength={40} onChange={(e) => p.setSeed(e.target.value)} /></label>
+      <label>{t('ui.fStyle')}<Select aria-label={t('ui.fStyleAria')} value={p.style} onChange={p.setStyle}
+        options={Object.entries(SONG_STYLES).map(([value, item]) => ({ value, label: styleLabel(value, item.label) }))} /></label>
+      <label>{t('ui.fKey')}<Select aria-label={t('ui.fKey')} value={p.root} onChange={p.setRoot}
+        options={ROOT_NAMES.map((label, value) => ({ value, label: `${label} ${p.isMinor ? t('ui.modeMinor') : t('ui.modeMajor')}` }))} /></label>
+      <label>{t('ui.fDuration')}<Select aria-label={t('ui.fDurationAria')} value={p.bars} onChange={p.setBars}
+        options={[2, 4, 8, 16].map((value) => ({ value, label: t('ui.barsN', { n: value }) }))} /></label>
+      <label>{t('ui.fComplexity')}<Select aria-label={t('ui.fComplexity')} value={p.complexity} onChange={p.setComplexity}
+        options={Object.entries(COMPLEXITY_LABELS).map(([value, label]) => ({ value, label: complexityLabel(value, label) }))} /></label>
+      <label>{t('ui.fSound')}<Select aria-label={t('ui.fSoundAria')} value={p.sound} onChange={p.setSound} options={soundOptions} /></label>
+      <label>{t('ui.fInstrumentation')}<Select aria-label={t('ui.fInstrumentationAria')} value={p.trackCount} onChange={p.setTrackCount} options={trackOptions} /></label>
+      <label>{t('ui.fSeed')}<Input aria-label={t('ui.fSeed')} value={p.seed} maxLength={40} onChange={(e) => p.setSeed(e.target.value)} /></label>
     </div>
   );
 }
 
 function StylePresets({ active, onPick }: { active: SongStyle; onPick: (s: SongStyle) => void }) {
+  const { t, style: styleLabel } = useComposerText();
   return (
-    <div className={styles.styleChips} role="group" aria-label="Presets rápidos por género">
+    <div className={styles.styleChips} role="group" aria-label={t('ui.presetsAria')}>
       {(Object.entries(SONG_STYLES) as [SongStyle, (typeof SONG_STYLES)[SongStyle]][]).map(([key, item]) => (
         <button key={key} type="button" className={`${styles.styleChip} ${active === key ? styles.styleChipActive : ''}`}
           aria-pressed={active === key} onClick={() => onPick(key)}>
-          <span className={styles.styleChipTitle}>{item.label}</span>
-          <span className={styles.styleChipMeta}>{item.bpm[0]}–{item.bpm[1]} BPM · {item.mode === 'minor' ? 'Menor' : 'Mayor'}</span>
+          <span className={styles.styleChipTitle}>{styleLabel(key, item.label)}</span>
+          <span className={styles.styleChipMeta}>{item.bpm[0]}–{item.bpm[1]} BPM · {item.mode === 'minor' ? t('ui.modeMinorCap') : t('ui.modeMajorCap')}</span>
         </button>
       ))}
     </div>

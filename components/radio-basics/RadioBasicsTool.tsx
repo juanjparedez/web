@@ -3,7 +3,7 @@
 import { useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useLocale } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { useAllInventoryEntities } from '@/lib/inventory/store';
 import { SectionHub } from '@/components/learning/SectionHub';
 import { LEARN_SECTIONS } from '@/components/learning/learningNav';
@@ -32,12 +32,13 @@ function useLegacyCourseLinks() {
 
 function StartBanner() {
   const locale = useLocale();
+  const t = useTranslations('RadioProgram.start');
   return (
     <section className={styles.startCard} aria-labelledby="radio-start-title">
-      <span className={styles.startEyebrow}>Radioaficionado · Novicio</span>
-      <h2 id="radio-start-title">Estudiá el temario, practicá con el banco, rendí</h2>
-      <p>Cuatro bloques con teoría, ejemplos resueltos y simuladores. Al final de cada uno están las preguntas del examen con su respuesta.</p>
-      <Link className={styles.continueLink} href={`/${locale}/radio/a-electricidad`}>Empezar por el bloque A →</Link>
+      <span className={styles.startEyebrow}>{t('eyebrow')}</span>
+      <h2 id="radio-start-title">{t('title')}</h2>
+      <p>{t('text')}</p>
+      <Link className={styles.continueLink} href={`/${locale}/radio/a-electricidad`}>{t('cta')}</Link>
     </section>
   );
 }
@@ -47,22 +48,27 @@ const NAV_PATHS = new Set(LEARN_SECTIONS.radio.groups.flatMap((group) => group.i
 
 export function RadioBasicsTool() {
   const locale = useLocale();
+  const t = useTranslations('RadioProgram.start');
   const extras = useAllInventoryEntities('radio').filter((entity) => !(entity.builtIn && NAV_PATHS.has(entity.href)));
   useLegacyCourseLinks();
   return (
     <div className={styles.home} data-testid="radio-course-home">
       <SectionHub section="radio" banner={<StartBanner />} testIds={{ learn: 'radio-lesson-list', reference: 'radio-resource-list' }}>
         <section aria-labelledby="radio-extra-title" hidden={extras.length === 0}>
-          <h2 id="radio-extra-title">También en el taller</h2>
+          <h2 id="radio-extra-title">{t('extraTitle')}</h2>
           <div className={styles.hubGrid} data-testid="radio-hub-entities">
-            {extras.map((entity) => (
-              <Link key={entity.id} href={`/${locale}${entity.href}`} className={styles.hubCard} data-tone="reference">
-                <span className={styles.hubBadge}>{entity.badge}</span>
-                <h3>{entity.title}</h3>
-                <p>{entity.summary}</p>
-                <span className={styles.hubCta}>Abrir →</span>
-              </Link>
-            ))}
+            {extras.map((entity) => {
+              const key = `extras.${entity.id.replace(/[^a-z0-9]/gi, '_')}`;
+              const builtIn = entity.builtIn && t.has(`${key}.title`);
+              return (
+                <Link key={entity.id} href={`/${locale}${entity.href}`} className={styles.hubCard} data-tone="reference">
+                  <span className={styles.hubBadge}>{entity.badge}</span>
+                  <h3>{builtIn ? t(`${key}.title`) : entity.title}</h3>
+                  <p>{builtIn ? t(`${key}.summary`) : entity.summary}</p>
+                  <span className={styles.hubCta}>{t('open')}</span>
+                </Link>
+              );
+            })}
           </div>
         </section>
       </SectionHub>

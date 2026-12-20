@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
-import { setRequestLocale } from 'next-intl/server';
-import { createSpanishOnlyMetadata } from '@/lib/seo';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { createPageMetadata } from '@/lib/seo';
 import { CHAPTERS, getChapter } from '@/lib/radio/chapters';
 import { ChapterView } from '@/components/radio/ChapterView';
 
@@ -21,7 +21,8 @@ export async function generateMetadata({ params }: PageProps) {
   const { locale, chapter } = await params;
   const c = getChapter(chapter);
   if (!c) return {};
-  return createSpanishOnlyMetadata(locale, `/radio/${c.slug}`, `${c.title} · Radioaficionado | HIOS`, c.summary);
+  const t = await getTranslations({ locale, namespace: 'RadioChapters' });
+  return createPageMetadata(locale, `/radio/${c.slug}`, `${t(`chapters.${c.slug}.title`)} · ${t('ui.metaSuffix')} | HIOS`, t(`chapters.${c.slug}.summary`));
 }
 
 export default async function RadioChapterPage({ params }: PageProps) {

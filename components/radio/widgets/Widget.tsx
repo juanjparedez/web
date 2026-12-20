@@ -2,6 +2,7 @@
 
 import dynamic from 'next/dynamic';
 import type { ComponentType } from 'react';
+import { useRadioText } from '../ui/useRadioText';
 
 // Los widgets son 100 % cliente (animación, audio, azar): sin SSR evitamos
 // diferencias de hidratación y el HTML estático queda liviano.
@@ -33,6 +34,7 @@ const WIDGETS = {
 export type WidgetName = keyof typeof WIDGETS;
 
 export function Widget({ name }: { name: WidgetName }) {
+  useRadioText();
   const Component = WIDGETS[name];
   return <Component />;
 }

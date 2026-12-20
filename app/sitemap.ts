@@ -7,7 +7,7 @@ import { getProjectSlugs } from '@/lib/projects';
 import type { PagePath } from '@/lib/seo';
 import { CHAPTERS } from '@/lib/radio/chapters';
 import { radioPages, radioPagePath } from '@/config/radio-course';
-import { createLocalizedSitemap, createSpanishOnlySitemap } from '@/lib/seo-sitemap';
+import { createLocalizedSitemap } from '@/lib/seo-sitemap';
 import { LABS } from '@/lib/spectrum/labs';
 
 // Filesystem-backed catalogs are read at build time, including on Workers.
@@ -34,7 +34,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/radio/programa',
     '/radio/tutoriales',
     ...radioPages.map(({ id }) => radioPagePath(id)),
-    '/radio/morse',
+    ...CHAPTERS.map((c): PagePath => `/radio/${c.slug}`),
     ...MORSE_TRAINERS.map((t): PagePath => `/radio/morse/${t.slug}`),
     '/radio/imprimir',
     '/pinouts',
@@ -52,6 +52,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...getProjectSlugs().map((slug): PagePath => `/projects/${encodeURIComponent(slug)}`),
     ...getAllPostMeta().map((post): PagePath => `/blog/${encodeURIComponent(post.slug)}`),
   ];
-  const spanishOnly = CHAPTERS.filter((c) => c.slug !== 'morse').map((c): PagePath => `/radio/${c.slug}`);
-  return [...createLocalizedSitemap(paths), ...createSpanishOnlySitemap(spanishOnly)];
+  return createLocalizedSitemap(paths);
 }

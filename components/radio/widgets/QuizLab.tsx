@@ -5,6 +5,7 @@ import { buildMock, questionsFor, shuffle, answerText, MOCK_LAYOUT, type ExamPoo
 import { Instrument, Chips, Readouts } from '../ui/Instrument';
 import { QuizResult } from './QuizResult';
 import styles from '../radio.module.css';
+import { useRadioText } from '../ui/useRadioText';
 
 type Mode = ExamPool | 'exam';
 /** `order`: índices de opciones en el orden mostrado. */
@@ -21,6 +22,7 @@ const same = (a: number[], b: number[]) => a.length === b.length && a.every((x) 
 
 /** Práctica con los bancos de examen y simulacro cronometrado. Admite preguntas con varias correctas. */
 export function QuizLab() {
+  const tr = useRadioText();
   const [mode, setMode] = useState<Mode>('A');
   const [seed, setSeed] = useState(0);
   // eslint-disable-next-line react-hooks/exhaustive-deps -- seed rearma la tanda
@@ -58,17 +60,17 @@ export function QuizLab() {
   const show = checked && mode !== 'exam';
   const ok = cur ? same(sel, cur.q.correct) : false;
   return (
-    <Instrument badge="QUIZ" title="Práctica con el banco de examen" hint={`Técnica: banco de Novicio del Cuyo Radio Club (LU1MA). Reglamento: banco oficial de ENACOM, texto literal y respuestas oficiales. Simulacro: ${MOCK_LAYOUT.tecnica} técnicas + ${MOCK_LAYOUT.reglamento} de reglamento en ${MOCK_LAYOUT.minutes} minutos.`}>
+    <Instrument badge="QUIZ" title="Práctica con el banco de examen" hint={tr.msg('dyn.quizHint', { tec: MOCK_LAYOUT.tecnica, reg: MOCK_LAYOUT.reglamento, min: MOCK_LAYOUT.minutes })}>
       <Chips label="Modo" value={mode} onChange={restart} options={[
-        { value: 'A', label: `Técnica A (${questionsFor('A').length})` }, { value: 'B', label: `Técnica B (${questionsFor('B').length})` },
-        { value: 'C', label: `Técnica C (${questionsFor('C').length})` }, { value: 'D', label: `Reglamento (${questionsFor('D').length})` },
+        { value: 'A', label: tr.msg('dyn.techA', { n: questionsFor('A').length }) }, { value: 'B', label: tr.msg('dyn.techB', { n: questionsFor('B').length }) },
+        { value: 'C', label: tr.msg('dyn.techC', { n: questionsFor('C').length }) }, { value: 'D', label: tr.msg('dyn.rules', { n: questionsFor('D').length }) },
         { value: 'repaso', label: 'Repaso conceptual' }, { value: 'exam', label: '⏱ Simulacro' },
       ]} />
       {done ? <QuizResult score={score} total={answered} misses={misses} onRestart={() => restart(mode)} /> : (
         <>
           <p style={{ margin: 0, fontSize: '1.05rem' }}>
             <span style={{ color: '#94a3b8', fontFamily: 'var(--font-stack-mono)', fontSize: '0.8rem' }}>{idx + 1}/{items.length} · {cur.q.source}</span><br />{cur.q.q}
-            {multi ? <><br /><span style={{ color: '#facc15', fontSize: '0.85rem' }}>Marcá todas las correctas ({cur.q.correct.length}) y confirmá.</span></> : null}
+            {multi ? <><br /><span style={{ color: '#facc15', fontSize: '0.85rem' }}>{tr.msg('dyn.markAll', { n: cur.q.correct.length })}</span></> : null}
           </p>
           <div style={{ display: 'grid', gap: 8 }}>
             {cur.order.map((i) => {
@@ -77,12 +79,12 @@ export function QuizLab() {
               return <button key={i} type="button" className={styles.chip} onClick={() => toggle(i)} style={{ textAlign: 'left', borderRadius: 10, padding: '10px 14px', background: color, borderColor: sel.includes(i) && !show ? '#22d3ee' : undefined }} aria-pressed={sel.includes(i)}>{mark}{cur.q.options[i]}</button>;
             })}
           </div>
-          {multi && !checked ? <div><button type="button" className={styles.chip} disabled={!sel.length} onClick={() => check(sel)}>Confirmar</button></div> : null}
+          {multi && !checked ? <div><button type="button" className={styles.chip} disabled={!sel.length} onClick={() => check(sel)}>{tr('Confirmar')}</button></div> : null}
           {show ? (
             <div style={{ display: 'grid', gap: 8 }}>
-              <span style={{ color: ok ? '#4ade80' : '#f87171' }}>{ok ? '✓ Correcto.' : `✗ Correcta${multi ? 's' : ''}: ${answerText(cur.q)}.`} <span style={{ color: '#cbd5e1' }}>{cur.q.explain}</span></span>
+              <span style={{ color: ok ? '#4ade80' : '#f87171' }}>{ok ? tr('✓ Correcto.') : tr.msg(multi ? 'dyn.correctMany' : 'dyn.correctOne', { text: answerText(cur.q) })} <span style={{ color: '#cbd5e1' }}>{cur.q.explain}</span></span>
               {cur.q.warn ? <span style={{ color: '#facc15', fontSize: '0.88rem' }}>⚠ {cur.q.warn}</span> : null}
-              <div><button type="button" className={styles.chip} onClick={next}>Siguiente →</button></div>
+              <div><button type="button" className={styles.chip} onClick={next}>{tr("Siguiente →")}</button></div>
             </div>
           ) : null}
         </>

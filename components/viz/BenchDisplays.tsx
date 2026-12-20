@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { useEffect, useRef } from 'react';
 import {
   drawHorizontalMarker,
@@ -123,6 +124,7 @@ export function NanoVnaCanvas({
   calibrated: boolean;
   elementLengthCm: number;
 }) {
+  const t = useTranslations('Composer.viz');
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   const draw = () => {
@@ -245,7 +247,7 @@ export function NanoVnaCanvas({
     <canvas
       ref={canvasRef}
       role="img"
-      aria-label="Barrido de ROE y Carta de Smith del NanoVNA"
+      aria-label={t('vnaAria')}
       style={{ display: 'block', width: '100%', height: 168, borderRadius: 6 }}
     />
   );

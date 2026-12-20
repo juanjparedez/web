@@ -6,6 +6,7 @@ import { Instrument, Controls, Readouts } from '../ui/Instrument';
 import { RangeField } from '../ui/RangeField';
 import { playMorse } from './morseAudio';
 import styles from '../radio.module.css';
+import { useRadioText } from '../ui/useRadioText';
 
 const STORE = 'hios.radio.koch';
 
@@ -18,6 +19,7 @@ function loadLevel(): number {
  * Con 90 % de aciertos en 20 intentos se suma la próxima letra.
  */
 export function MorseTrainer() {
+  const tr = useRadioText();
   const [level, setLevel] = useState(2);
   const [wpm, setWpm] = useState(18);
   const [target, setTarget] = useState<string | null>(null);
@@ -55,14 +57,14 @@ export function MorseTrainer() {
   return (
     <Instrument badge="KOCH" title="Entrenador de Morse (método Koch)" hint="Se aprende por sonido, no contando puntos. Arrancás con 2 letras a velocidad real; al llegar a 90 % se suma otra. Tu nivel queda guardado en este navegador.">
       <div className={styles.screen} style={{ padding: 18, textAlign: 'center', minHeight: 90 }} aria-live="polite">
-        {target ? <span style={{ color: '#facc15', fontSize: '1.4rem' }}>¿Qué letra es? 🎧</span>
+        {target ? <span style={{ color: '#facc15', fontSize: '1.4rem' }}>{tr("¿Qué letra es? 🎧")}</span>
           : last ? <span style={{ color: last.ok ? '#4ade80' : '#f87171', fontSize: '1.4rem' }}>
-            {last.ok ? '✓ ' : '✗ era '}<strong>{last.char}</strong> <span style={{ color: '#94a3b8' }}>{MORSE[last.char].replace(/\./g, '·').replace(/-/g, '−')}</span>
+            {last.ok ? '✓ ' : `✗ ${tr('era')} `}<strong>{last.char}</strong> <span style={{ color: '#94a3b8' }}>{MORSE[last.char].replace(/\./g, '·').replace(/-/g, '−')}</span>
           </span>
-          : <span style={{ color: '#94a3b8' }}>Tocá «Empezar» y escuchá.</span>}
+          : <span style={{ color: '#94a3b8' }}>{tr("Tocá «Empezar» y escuchá.")}</span>}
       </div>
       <div className={styles.chips}>
-        <button type="button" className={styles.chip} onClick={target ? () => play(target) : next}>{target ? '↻ Repetir' : hist.length ? '▶ Siguiente' : '▶ Empezar'}</button>
+        <button type="button" className={styles.chip} onClick={target ? () => play(target) : next}>{tr(target ? '↻ Repetir' : hist.length ? '▶ Siguiente' : '▶ Empezar')}</button>
         {pool.map((ch) => (
           <button key={ch} type="button" className={styles.chip} onClick={() => answer(ch)} disabled={!target} style={{ minWidth: 56, minHeight: 48, fontFamily: 'var(--font-stack-mono)', fontSize: '1.2rem', fontWeight: 600 }}>{ch}</button>
         ))}

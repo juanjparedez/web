@@ -7,15 +7,17 @@ import { FAMOUS_SONGS } from '@/lib/workbench/chiptuneSongs';
 import { parseSong } from '@/lib/workbench/chiptune';
 import { decodeShare, encodeShare } from './registry';
 import type { ComposerState } from './useComposerState';
+import { useComposerText } from './useComposerText';
 import styles from './composer.module.css';
 
 export function SongLibrary({ c }: { c: ComposerState }) {
+  const { t, song: songLabel } = useComposerText();
   const file = useRef<HTMLInputElement>(null);
   const [error, setError] = useState<string | null>(null);
   const importFile = async (input: File | undefined) => {
     if (!input) return;
     if (input.size > 2_000_000) {
-      setError('El proyecto es demasiado grande (máximo 2 MB).');
+      setError(t('ui.tooBig'));
       return;
     }
     try {
@@ -24,29 +26,26 @@ export function SongLibrary({ c }: { c: ComposerState }) {
       c.resetTo(song);
       setError(null);
     } catch {
-      setError('No se pudo abrir. Elegí un proyecto JSON descargado desde este compositor.');
+      setError(t('ui.cantOpen'));
     }
   };
 
   return (
     <div className={styles.generator}>
-      <p>
-        El borrador se guarda en este navegador. Guardá una configuración con nombre o descargá el proyecto
-        para conservarlo.
-      </p>
+      <p>{t('ui.libIntro')}</p>
       <div className={styles.actions}>
         <Select
-          aria-label="Cargar canción"
-          placeholder="Cargar un ejemplo"
+          aria-label={t('ui.loadSongAria')}
+          placeholder={t('ui.loadExample')}
           style={{ width: 220, maxWidth: '100%' }}
           value={null}
-          options={FAMOUS_SONGS.map((s) => ({ value: s.id, label: s.label }))}
+          options={FAMOUS_SONGS.map((s) => ({ value: s.id, label: songLabel(s.id, s.label) }))}
           onChange={(id) => {
             const song = FAMOUS_SONGS.find((s) => s.id === id);
             if (song) c.resetTo(song.make());
           }}
         />
-        <Button onClick={c.clear}>Nueva canción</Button>
+        <Button onClick={c.clear}>{t('ui.newSong')}</Button>
         <UrlPresets
           storageKey="composer"
           getQuery={() => `s=${encodeShare(c.song)}`}
@@ -56,15 +55,15 @@ export function SongLibrary({ c }: { c: ComposerState }) {
               c.resetTo(song);
               setError(null);
             } else {
-              setError('Esta configuración no contiene una canción. Guardala de nuevo desde tu borrador.');
+              setError(t('ui.noSong'));
             }
           }}
         />
         <Button icon={<UploadOutlined aria-hidden="true" />} onClick={() => file.current?.click()}>
-          Abrir proyecto
+          {t('ui.openProject')}
         </Button>
         <Button icon={<ShareAltOutlined aria-hidden="true" />} onClick={c.copyShareLink}>
-          Compartir enlace
+          {t('ui.shareLink')}
         </Button>
         <input
           ref={file}

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Button } from 'antd';
 import { inScale, type MusicalScale } from '@/lib/workbench/chiptuneMusic';
 import { getDrumInfo } from '@/lib/workbench/drumMap';
+import { useComposerText } from './useComposerText';
 import styles from './composer.module.css';
 
 const KEY_LAYOUT = [
@@ -31,17 +32,19 @@ interface TouchKeyboardProps {
 }
 
 export function TouchKeyboard({ melodic, scale, onPreview }: TouchKeyboardProps) {
+  const { t, drumShort } = useComposerText();
   const [octave, setOctave] = useState(4);
 
   if (!melodic) {
     return (
-      <div className={styles.touchDeck} role="group" aria-label="Pads de percusión">
+      <div className={styles.touchDeck} role="group" aria-label={t('ui.padsAria')}>
         <div className={styles.touchBar}>
-          <span className={styles.touchTitle}>DRUM PADS · AUDICIÓN RÁPIDA</span>
+          <span className={styles.touchTitle}>{t('ui.padsTitle')}</span>
         </div>
         <div className={styles.drumPads}>
           {DRUM_PAD_PITCHES.map((pitch) => {
-            const label = getDrumInfo(pitch)?.shortName ?? `Perc ${pitch}`;
+            const info = getDrumInfo(pitch);
+            const label = info ? drumShort(pitch, info.shortName) : t('ui.percN', { pitch });
             return (
               <button
                 key={pitch}
@@ -71,27 +74,27 @@ export function TouchKeyboard({ melodic, scale, onPreview }: TouchKeyboardProps)
   const baseMidi = (octave + 1) * 12;
 
   return (
-    <div className={styles.touchDeck} role="group" aria-label="Teclado táctil de audición">
+    <div className={styles.touchDeck} role="group" aria-label={t('ui.keyboardAria')}>
       <div className={styles.touchBar}>
         <span className={styles.touchTitle}>
-          TECLADO · C{octave}–C{octave + 1}
+          {t('ui.keyboardTitle', { o: octave, o2: octave + 1 })}
         </span>
         <div className={styles.actions}>
           <Button
             size="small"
-            aria-label="Bajar octava"
+            aria-label={t('ui.lowerOct')}
             disabled={octave <= 2}
             onClick={() => setOctave((o) => Math.max(2, o - 1))}
           >
-            Oct −
+            {t('ui.octMinus')}
           </Button>
           <Button
             size="small"
-            aria-label="Subir octava"
+            aria-label={t('ui.raiseOct')}
             disabled={octave >= 6}
             onClick={() => setOctave((o) => Math.min(6, o + 1))}
           >
-            Oct +
+            {t('ui.octPlus')}
           </Button>
         </div>
       </div>

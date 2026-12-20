@@ -8,6 +8,7 @@ import { useAnimationTime, toPath } from '../ui/useAnimationTime';
 import { fmt } from '../ui/format';
 import { sample, spectrum, type Mode } from './modulation';
 import styles from '../radio.module.css';
+import { useRadioText } from '../ui/useRadioText';
 
 const W = 600; const H = 200; const SH = 120;
 
@@ -20,6 +21,7 @@ const INFO: Record<Mode, { bw: string; text: string }> = {
 
 /** Osciloscopio + analizador de espectro para CW, AM, FM y SSB. */
 export function ModulationScope() {
+  const tr = useRadioText();
   const [mode, setMode] = useState<Mode>('AM');
   const [level, setLevel] = useState(0.8);
   const [beta, setBeta] = useState(1.5);
@@ -39,19 +41,19 @@ export function ModulationScope() {
         { value: 'CW', label: 'CW' }, { value: 'AM', label: 'AM' }, { value: 'FM', label: 'FM' }, { value: 'USB', label: 'SSB (USB)' },
       ]} />
       <Screen>
-        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Señal ${mode} en el tiempo`}>
+        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={tr.msg('dyn.signalTime', { mode })}>
           <ScopeGrid w={W} h={H} />
           <path d={toPath(msg)} fill="none" stroke="var(--trace-2)" strokeWidth={1.5} opacity={0.9} />
           <path d={toPath(rf)} fill="none" stroke="var(--trace-1)" strokeWidth={1.4} />
         </svg>
       </Screen>
       <Screen>
-        <svg viewBox={`0 0 ${W} ${SH}`} role="img" aria-label={`Espectro ${mode}`}>
+        <svg viewBox={`0 0 ${W} ${SH}`} role="img" aria-label={tr.msg('dyn.spectrumOf', { mode })}>
           <line x1={10} x2={W - 10} y1={SH - 22} y2={SH - 22} stroke="var(--scope-axis)" />
           {lines.map((l) => (
             <line key={l.offset} x1={sx(l.offset)} x2={sx(l.offset)} y1={SH - 22} y2={SH - 22 - l.amp * (SH - 34)} stroke={l.offset === 0 ? 'var(--trace-1)' : 'var(--trace-3)'} strokeWidth={6} strokeLinecap="round" />
           ))}
-          <text x={sx(0)} y={SH - 6} textAnchor="middle" className={styles.svgLabel}>portadora fc</text>
+          <text x={sx(0)} y={SH - 6} textAnchor="middle" className={styles.svgLabel}>{tr('portadora fc')}</text>
           <text x={sx(-4)} y={SH - 6} textAnchor="middle" className={styles.svgLabel}>LSB ←</text>
           <text x={sx(4)} y={SH - 6} textAnchor="middle" className={styles.svgLabel}>→ USB</text>
         </svg>
@@ -64,7 +66,7 @@ export function ModulationScope() {
         { label: 'Ancho de banda', value: INFO[mode].bw, tone: 'good' },
         { label: 'Portadora presente', value: mode === 'USB' ? 'No' : mode === 'CW' ? 'Pulsada' : 'Sí' },
       ]} />
-      <p className={styles.instrumentHint}>{INFO[mode].text}</p>
+      <p className={styles.instrumentHint}>{tr(INFO[mode].text)}</p>
     </Instrument>
   );
 }

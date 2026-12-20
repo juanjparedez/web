@@ -1,4 +1,5 @@
 import { markActivity } from '@/lib/analytics/activity';
+import { useComposerText } from '@/components/tools/composer/useComposerText';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { acquireAudioContext, ensureAudioRunning, releaseAudioContext } from '@/lib/audio/runtime';
 import { loopLengthTicks, type ChiptuneSong } from '@/lib/workbench/chiptune';
@@ -10,6 +11,7 @@ import { scheduleTrackNote, type VoiceTrack } from './voices';
 const SAMPLE_WAIT_MS = 2500;
 
 export function usePlayback(song: ChiptuneSong) {
+  const { t } = useComposerText();
   const [isPlaying, setPlaying] = useState(false);
   const [loop, setLoop] = useState(true);
   const [metronome, setMetronome] = useState(false);
@@ -56,9 +58,9 @@ export function usePlayback(song: ChiptuneSong) {
     } catch {
       if (id !== request.current) return;
       stop();
-      setError('No se pudo iniciar el audio. Volvé a presionar Reproducir.');
+      setError(t('ui.audioStartFail'));
     }
-  }, [stop]);
+  }, [stop, t]);
 
   useEffect(() => {
     engine.current?.update(song);
@@ -102,9 +104,9 @@ export function usePlayback(song: ChiptuneSong) {
         ),
       );
     } catch {
-      setError('No se pudo escuchar la nota. Probá Reproducir para activar el audio.');
+      setError(t('ui.previewFail'));
     }
-  }, []);
+  }, [t]);
 
   const getPlayheadTicks = useCallback(() => engine.current?.tick ?? startTick.current, []);
   const getAnalyser = useCallback(() => engine.current?.analyser ?? null, []);

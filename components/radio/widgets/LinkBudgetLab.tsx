@@ -6,6 +6,7 @@ import { pathLossDb, radioHorizonKm, wattsToDbm } from '@/lib/radio/physics';
 import { Instrument, Controls, Readouts, Chips } from '../ui/Instrument';
 import { RangeField } from '../ui/RangeField';
 import { fmt, si } from '../ui/format';
+import { useRadioText } from '../ui/useRadioText';
 
 const RADIOS = [
   { value: 'fm2', label: 'Handy FM 2 m', mhz: 146, w: 5, sens: -122, gain: -3 },
@@ -24,6 +25,7 @@ const FADE_MARGIN = 10;
 
 /** "¿Llego a 5 km?": presupuesto de enlace con horizonte radioeléctrico. */
 export function LinkBudgetLab() {
+  const tr = useRadioText();
   const [radio, setRadio] = useState<(typeof RADIOS)[number]['value']>('fm2');
   const [env, setEnv] = useState<(typeof ENV)[number]['value']>('city');
   const [km, setKm] = useState(5);
@@ -51,7 +53,7 @@ export function LinkBudgetLab() {
       </Controls>
       <Readouts items={[
         { label: 'Potencia', value: `${si(r.w, 'W')} = ${fmt(wattsToDbm(r.w), 3)} dBm` },
-        { label: 'Pérdida del trayecto', value: `${fmt(path, 3)} dB + ${e.extra} dB obstáculos` },
+        { label: 'Pérdida del trayecto', value: tr.msg('dyn.pathLoss', { path: fmt(path, 3), extra: e.extra }) },
         { label: 'Señal recibida', value: `${fmt(rx, 3)} dBm` },
         { label: 'Margen sobre sensibilidad', value: `${fmt(margin, 3)} dB`, tone: margin >= FADE_MARGIN ? 'good' : margin >= 0 ? 'warn' : 'bad' },
         { label: 'Horizonte radio', value: `${fmt(horizon, 3)} km`, tone: horizon >= km ? 'good' : 'bad' },

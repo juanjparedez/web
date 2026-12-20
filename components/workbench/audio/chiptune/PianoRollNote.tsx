@@ -4,6 +4,7 @@ import type { PointerEvent as ReactPointerEvent } from 'react';
 import { TICKS_PER_STEP, clamp, noteOnset, type ChiptuneNote } from '@/lib/workbench/chiptune';
 import { NOTE_NAMES } from '@/lib/workbench/noteFreq';
 import { ROW_H, STEP_W, PITCH_MIN, PITCH_MAX, pitchToY, tickToX, durToWidth } from './grid';
+import { useComposerText } from '@/components/tools/composer/useComposerText';
 import styles from './chiptune.module.css';
 
 interface Props {
@@ -35,6 +36,7 @@ export function PianoRollNote({
   onChange,
   onDelete,
 }: Props) {
+  const { t } = useComposerText();
   const drag = useRef<DragState | null>(null);
   const move = (event: ReactPointerEvent) => {
     const d = drag.current;
@@ -70,7 +72,7 @@ export function PianoRollNote({
     <div
       role="button"
       tabIndex={0}
-      aria-label={`Nota ${label}`}
+      aria-label={t('ui.noteAriaShort', { label })}
       aria-pressed={selected}
       className={`${styles.note} ${selected ? styles.noteSelected : ''}`}
       style={{

@@ -1,4 +1,5 @@
-import { setRequestLocale } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { makeRadioText } from '@/lib/radio/uiText';
 import { createPageMetadata } from '@/lib/seo';
 import { MorseHub } from '@/components/radio/morse/MorseHub';
 
@@ -16,8 +17,9 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps) {
   const { locale } = await params;
-  return createPageMetadata(locale, '/radio/morse', 'Código Morse · Radioaficionado | HIOS',
-    'Seis entrenadores de Código Morse: árbol de letras, reconocimiento de oído, transmisión con llave, método Koch, alfabeto sonoro y traductor.');
+  const tr = makeRadioText(await getTranslations({ locale, namespace: 'RadioUi' }));
+  return createPageMetadata(locale, '/radio/morse', `${tr('Código Morse')} · ${tr('Radioaficionado')} | HIOS`,
+    tr('Seis entrenadores de Código Morse: árbol de letras, reconocimiento de oído, transmisión con llave, método Koch, alfabeto sonoro y traductor.'));
 }
 
 export default async function MorsePage({ params }: PageProps) {

@@ -5,11 +5,13 @@ import { textToMorse } from '@/lib/radio/codes';
 import { MorseTable } from './MorseTable';
 import { playMorse, type MorseTiming } from './widgets/morseAudio';
 import styles from './teach.module.css';
+import { useRadioText } from './ui/useRadioText';
 
 const TIMING: MorseTiming = { wpm: 18, farnsworth: 12 };
 
 /** Tabla Morse interactiva: tocar una celda la hace sonar y la suma a un mensaje que se puede escuchar entero. */
 export function MorseKeypad() {
+  const tr = useRadioText();
   const [msg, setMsg] = useState('');
   const [sound, setSound] = useState(true);
   const [active, setActive] = useState<string>();
@@ -40,17 +42,17 @@ export function MorseKeypad() {
   return (
     <div className={styles.keypad}>
       <div className={styles.composer} aria-live="polite">
-        <div className={styles.composerText}>{msg || <span>Tocá letras de la tabla para escribir un mensaje</span>}</div>
+        <div className={styles.composerText}>{msg || <span>{tr('Tocá letras de la tabla para escribir un mensaje')}</span>}</div>
         <div className={styles.composerCode}>
           {letters.map((l, i) => <span key={i} data-on={i === playing ? '' : undefined}>{l === '/' ? '/' : l.replace(/\./g, '·').replace(/-/g, '−')}</span>)}
         </div>
         <div className={styles.composerBar}>
-          <button type="button" onClick={playAll} disabled={!code}>{playing >= 0 ? '■ Parar' : '▶ Escuchar'}</button>
-          <button type="button" onClick={() => setMsg((m) => (m.endsWith(' ') || !m ? m : `${m} `))}>Espacio</button>
-          <button type="button" onClick={() => setMsg((m) => m.slice(0, -1))} disabled={!msg} aria-label="Borrar la última letra">⌫</button>
-          <button type="button" onClick={() => { stop(); setPlaying(-1); setMsg(''); }} disabled={!msg}>Limpiar</button>
-          <button type="button" onClick={() => void navigator.clipboard?.writeText(code)} disabled={!code}>Copiar</button>
-          <label><input type="checkbox" checked={sound} onChange={(e) => setSound(e.target.checked)} /> Sonido</label>
+          <button type="button" onClick={playAll} disabled={!code}>{tr(playing >= 0 ? '■ Parar' : '▶ Escuchar')}</button>
+          <button type="button" onClick={() => setMsg((m) => (m.endsWith(' ') || !m ? m : `${m} `))}>{tr('Espacio')}</button>
+          <button type="button" onClick={() => setMsg((m) => m.slice(0, -1))} disabled={!msg} aria-label={tr('Borrar la última letra')}>⌫</button>
+          <button type="button" onClick={() => { stop(); setPlaying(-1); setMsg(''); }} disabled={!msg}>{tr('Limpiar')}</button>
+          <button type="button" onClick={() => void navigator.clipboard?.writeText(code)} disabled={!code}>{tr('Copiar')}</button>
+          <label><input type="checkbox" checked={sound} onChange={(e) => setSound(e.target.checked)} /> {tr('Sonido')}</label>
         </div>
       </div>
       <MorseTable onPick={pick} active={active} />

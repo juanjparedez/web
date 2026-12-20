@@ -24,6 +24,7 @@ import {
 } from '@/lib/workbench/chiptune';
 import { compileArrangement } from '@/lib/workbench/arrange';
 import { makeDefaultSong } from '@/lib/workbench/chiptuneSongs';
+import { useComposerText } from './useComposerText';
 import { encodeMidi } from '@/lib/workbench/chiptuneMidi';
 import { downloadBlob } from '@/lib/workbench/download';
 import { renderSongToWav, renderSongToBuffer } from '@/components/workbench/audio/chiptune/render';
@@ -60,9 +61,10 @@ export function useComposerState() {
   const searchParams = useSearchParams();
   const hydrated = useRef(false);
   const [messageApi, contextHolder] = message.useMessage();
+  const { t, localizeSong } = useComposerText();
   const copyRaw = useCopyToClipboard(messageApi);
 
-  const [song, setSong] = useState<ChiptuneSong>(() => readSong() ?? makeDefaultSong());
+  const [song, setSong] = useState<ChiptuneSong>(() => readSong() ?? localizeSong(makeDefaultSong()));
   const [activeTrackId, setActiveTrackId] = useState<string>(() => song.tracks[0]?.id ?? '');
   const [selectedNoteId, setSelectedNoteId] = useState<string | null>(null);
   const [selectedRange, setSelectedRange] = useState<{ startTick: number; endTick: number } | null>(null);
@@ -309,12 +311,12 @@ export function useComposerState() {
   );
   const onAddTrack = useCallback(() => {
     if (songRef.current.tracks.length >= 6) return;
-    const track = createTrack(`Pista ${songRef.current.tracks.length + 1}`, 'pulse-lead');
+    const track = createTrack(t('ui.trackN', { n: songRef.current.tracks.length + 1 }), 'pulse-lead');
     update(song => ({ ...song, tracks: [...song.tracks, track] }));
     setActiveTrackId(track.id);
     setSelectedNoteId(null);
     setSelectedRange(null);
-  }, [update]);
+  }, [update, t]);
   const onRemoveTrack = useCallback((id: string) => {
     if (songRef.current.tracks.length <= 1) return;
     const tracks = songRef.current.tracks.filter(track => track.id !== id);
@@ -329,13 +331,13 @@ export function useComposerState() {
     update((song) => {
       const pattern: ChiptunePattern = {
         id: uid(),
-        name: name.trim() || `Sección ${(song.patterns?.length ?? 0) + 1}`,
+        name: name.trim() || t('ui.sectionN', { n: (song.patterns?.length ?? 0) + 1 }),
         lengthBars: song.lengthBars,
         tracks: song.tracks.map((t) => ({ ...t, notes: t.notes.map((n) => ({ ...n })) })),
       };
       return { ...song, patterns: [...(song.patterns ?? []), pattern] };
     });
-  }, [update]);
+  }, [update, t]);
 
   const loadPattern = useCallback((id: string) => {
     const pat = songRef.current.patterns?.find((p) => p.id === id);
@@ -379,7 +381,7 @@ export function useComposerState() {
   const compileArrangementNow = useCallback(() => {
     const song = songRef.current;
     if (!song.patterns?.length || !song.arrangement?.length) {
-      messageApi.error('Guardá secciones y armá el arreglo primero');
+      messageApi.error(t('ui.saveSectionsFirst'));
       return;
     }
     const compiled = compileArrangement(song.patterns, song.arrangement, {
@@ -388,8 +390,8 @@ export function useComposerState() {
     update((s) => ({ ...s, tracks: compiled.tracks, lengthBars: compiled.lengthBars }));
     setActiveTrackId(compiled.tracks[0]?.id ?? '');
     setSelectedNoteId(null);
-    messageApi.success('Arreglo compilado al piano-roll');
-  }, [update, messageApi]);
+    messageApi.success(t('ui.arrangementDone'));
+  }, [update, messageApi, t]);
 
   const setName = useCallback((name: string) => update((song) => ({ ...song, name }), true), [update]);
   const setBpm = useCallback((value: number) => update((song) => ({ ...song, bpm: clampInt(value, 40, 300) }), true), [update]);
@@ -399,43 +401,45 @@ export function useComposerState() {
     setSelectedRange(null);
   }, [update]);
 
-  const resetTo = useCallback((next: ChiptuneSong) => {
+  const resetTo = useCallback((raw: ChiptuneSong) => {
+    const next = localizeSong(raw);
     stop();
     commit(next);
     setActiveTrackId(next.tracks[0]?.id ?? '');
     setSelectedNoteId(null);
     setSelectedRange(null);
-  }, [stop, commit]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stop, commit, t]);
 
   // --- exportaciones ---------------------------------------------------------
   const exportMidi = useCallback(() => {
     downloadBlob(encodeMidi(song), `${slugify(song.name)}.mid`, 'audio/midi');
-    messageApi.success('MIDI exportado');
-  }, [song, messageApi]);
+    messageApi.success(t('ui.midiExported'));
+  }, [song, messageApi, t]);
   const exportWav = useCallback(async () => {
     setRendering(true);
     try {
       downloadBlob(await renderSongToWav(song, masterVolume), `${slugify(song.name)}.wav`, 'audio/wav');
-      messageApi.success('WAV exportado');
+      messageApi.success(t('ui.wavExported'));
     } catch {
-      messageApi.error('No se pudo exportar el WAV. Intentá de nuevo.');
+      messageApi.error(t('ui.wavFail'));
     } finally {
       setRendering(false);
     }
-  }, [song, masterVolume, messageApi]);
+  }, [song, masterVolume, messageApi, t]);
   const exportMp3 = useCallback(async () => {
     setRendering(true);
     try {
       const { sampleRate, channelData } = await renderSongToBuffer(song, masterVolume);
       const { encodeMp3 } = await import('@/lib/workbench/mp3'); // lazy: lamejs baja solo al exportar
       downloadBlob(encodeMp3(channelData, sampleRate), `${slugify(song.name)}.mp3`, 'audio/mpeg');
-      messageApi.success('MP3 exportado');
+      messageApi.success(t('ui.mp3Exported'));
     } catch {
-      messageApi.error('No se pudo exportar el MP3. Probá descargar el WAV.');
+      messageApi.error(t('ui.mp3Fail'));
     } finally {
       setRendering(false);
     }
-  }, [song, masterVolume, messageApi]);
+  }, [song, masterVolume, messageApi, t]);
   const exportDevice = useCallback(() => {
     const code = serializeDeviceSong(song);
     downloadBlob(new TextEncoder().encode(code), `${slugify(song.name)}.device.json`, 'application/json');
@@ -444,12 +448,12 @@ export function useComposerState() {
         .then(() => { setDeviceCopied(true); window.setTimeout(() => setDeviceCopied(false), 2000); })
         .catch(() => {});
     }
-    messageApi.success('Archivo para el parlante descargado');
-  }, [song, messageApi]);
+    messageApi.success(t('ui.deviceDownloaded'));
+  }, [song, messageApi, t]);
   const copyShareLink = useCallback(async () => {
     const url = `${window.location.origin}${pathname}?s=${encodeShare(song)}`;
-    await copyRaw(url, 'Link copiado — la canción viaja en la URL');
-  }, [song, pathname, copyRaw]);
+    await copyRaw(url, t('ui.linkCopied'));
+  }, [song, pathname, copyRaw, t]);
 
   // --- hidratación one-shot desde ?s= (código de compartir) ------------------
   useEffect(() => {

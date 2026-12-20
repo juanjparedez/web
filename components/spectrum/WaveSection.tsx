@@ -4,17 +4,19 @@ import { useEffect, useRef, useState } from 'react';
 import { bandAt } from '@/lib/spectrum/bands';
 import { spectralLinear, toSrgb } from '@/lib/spectrum/color';
 import { duration, length, sci } from '@/lib/spectrum/format';
-import { closestScale, orderOf } from '@/lib/spectrum/landmarks';
+import { closestScale } from '@/lib/spectrum/landmarks';
 import { wavelength } from '@/lib/spectrum/physics';
 import { mountWave, type Polarization, type WaveHandle, type WaveView } from '@/lib/spectrum/waveScene';
 import { prefersReducedMotion, useActive } from './useRenderer';
+import { useSpectrumText } from './useSpectrumText';
 import styles from './spectrum.module.css';
 
-const POLS: readonly [Polarization, string][] = [['linear', 'Lineal'], ['circular', 'Circular']];
-const VIEWS: readonly [WaveView, string][] = [['oblique', 'Perspectiva'], ['side', 'De costado'], ['front', 'De frente']];
+const POLS: readonly Polarization[] = ['linear', 'circular'];
+const VIEWS: readonly WaveView[] = ['oblique', 'side', 'front'];
 
 /** E and B of the selected frequency in 3D, powered by lightweight lib/viz/wave3d (no Three.js). */
 export function WaveSection({ logF }: { logF: number }) {
+  const { t, order } = useSpectrumText();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
   const handle = useRef<WaveHandle | null>(null);
@@ -47,24 +49,24 @@ export function WaveSection({ logF }: { logF: number }) {
         <canvas
           ref={canvasRef}
           className={styles.waveCanvas}
-          aria-label="Onda electromagnética plana en 3D: campo eléctrico y magnético perpendiculares"
+          aria-label={t('ui.waveAria')}
           role="img"
         />
-        <ul className={styles.legend} aria-label="Referencias">
-          <li data-k="e"><b>E</b> campo eléctrico</li>
-          <li data-k="b"><b>B</b> campo magnético (×c)</li>
-          <li data-k="k"><b>k</b> propagación</li>
+        <ul className={styles.legend} aria-label={t('ui.legend')}>
+          <li data-k="e"><b>E</b> {t('ui.legendE')}</li>
+          <li data-k="b"><b>B</b> {t('ui.legendB')}</li>
+          <li data-k="k"><b>k</b> {t('ui.legendK')}</li>
         </ul>
       </div>
       <div className={styles.waveControls}>
-        <div role="group" aria-label="Polarización">
-          {POLS.map(([id, name]) => (
-            <button key={id} type="button" aria-pressed={pol === id} onClick={() => setPol(id)}>{name}</button>
+        <div role="group" aria-label={t('ui.polarization')}>
+          {POLS.map((id) => (
+            <button key={id} type="button" aria-pressed={pol === id} onClick={() => setPol(id)}>{t(`ui.${id}`)}</button>
           ))}
         </div>
-        <div role="group" aria-label="Vista">
-          {VIEWS.map(([id, name]) => (
-            <button key={id} type="button" onClick={() => handle.current?.setView(id)} disabled={!ready}>{name}</button>
+        <div role="group" aria-label={t('ui.viewGroup')}>
+          {VIEWS.map((id) => (
+            <button key={id} type="button" onClick={() => handle.current?.setView(id)} disabled={!ready}>{t(`ui.${id}`)}</button>
           ))}
         </div>
         <button
@@ -73,12 +75,12 @@ export function WaveSection({ logF }: { logF: number }) {
           disabled={!ready}
           onClick={() => { handle.current?.setRunning(!running); setRunning(!running); }}
         >
-          {running ? 'Pausar' : 'Reanudar'}
+          {running ? t('ui.pause') : t('ui.resume')}
         </button>
       </div>
       <p className={styles.waveFacts}>
-        <span>Se ven 3 longitudes de onda: <strong>{length(3 * lambda)}</strong>, {orderOf(closestScale(3 * lambda).name)}.</span>
-        <span>Cámara lenta ×{sci(2 * f, 2)}: en la realidad cada ciclo dura <strong>{duration(1 / f)}</strong>. Arrastrá sobre la onda para rotar la cámara.</span>
+        <span>{t.rich('ui.threeWaves', { len: length(3 * lambda), order: order(closestScale(3 * lambda).name), b: (c) => <strong>{c}</strong> })}</span>
+        <span>{t.rich('ui.slowMo', { x: sci(2 * f, 2), dur: duration(1 / f), b: (c) => <strong>{c}</strong> })}</span>
       </p>
     </div>
   );
