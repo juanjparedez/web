@@ -3,7 +3,7 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { ArrowRightOutlined } from '@ant-design/icons';
-import { useLocale } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { KIND_META, LEARN_SECTIONS, type LearnKind, type LearnSectionId } from './learningNav';
 import { useLearnText } from './useLearnText';
 import s from './sectionHub.module.css';
@@ -20,11 +20,12 @@ interface Props {
 export function SectionHub({ section, banner, testIds = {}, children }: Props) {
   const locale = useLocale();
   const text = useLearnText();
+  const tA = useTranslations('A11y');
   const { groups } = LEARN_SECTIONS[section];
   return (
     <div className={s.hub} data-testid="section-hub" data-section={section}>
       {banner}
-      <nav className={s.strip} aria-label="Ir a un tipo de contenido">
+      <nav className={s.strip} aria-label={tA('hubJump')}>
         {groups.map((group) => (
           <a key={group.kind} href={`#hub-${group.kind}`} className={s.stripChip} data-kind={group.kind}>
             <span className={s.stripCode}>{KIND_META[group.kind].code}</span>

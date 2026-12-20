@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { useLocale } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { usePathname } from 'next/navigation';
 import { RadioOfflineButton } from '@/components/radio/RadioOfflineButton';
 import { KIND_META, LEARN_SECTIONS, findItem, type LearnSectionId } from './learningNav';
@@ -31,6 +31,7 @@ function useSheet() {
  */
 export function SectionNav({ section, page = 'home' }: { section: LearnSectionId; page?: string }) {
   const locale = useLocale();
+  const tA = useTranslations('A11y');
   const [open, setOpen] = useSheet();
   const closeRef = useRef<HTMLButtonElement>(null);
   useEffect(() => { if (open) closeRef.current?.focus(); }, [open]);
@@ -55,7 +56,7 @@ export function SectionNav({ section, page = 'home' }: { section: LearnSectionId
         </div>
 
         <div className={s.topActions}>
-          <nav className={s.switch} aria-label="Cambiar de sección">
+          <nav className={s.switch} aria-label={tA('switchSection')}>
             {Object.values(LEARN_SECTIONS).map((entry) => (
               <Link key={entry.id} href={`/${locale}${entry.path}`} prefetch={false}
                 aria-current={entry.id === section ? (page === 'home' ? 'page' : 'true') : undefined}>
@@ -72,7 +73,7 @@ export function SectionNav({ section, page = 'home' }: { section: LearnSectionId
             className={s.menuButton}
             aria-expanded={open}
             aria-controls="section-sheet"
-            aria-label={`Menú de ${current.title}`}
+            aria-label={tA('sectionMenu', { title: current.title })}
             onClick={() => setOpen(!open)}
           >
             Índice ▾
@@ -86,7 +87,7 @@ export function SectionNav({ section, page = 'home' }: { section: LearnSectionId
 
       {open ? (
         <div className={s.backdrop} onClick={() => setOpen(false)}>
-          <div id="section-sheet" className={s.sheet} role="dialog" aria-modal="true" aria-label={`Menú de ${current.title}`}
+          <div id="section-sheet" className={s.sheet} role="dialog" aria-modal="true" aria-label={tA('sectionMenu', { title: current.title })}
             onClick={(event) => event.stopPropagation()}>
             <div className={s.sheetHead}>
               <span>{current.title}</span>

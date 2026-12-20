@@ -23,3 +23,12 @@ export function createLocalizedSitemap(
   }
   return [...entries.values()];
 }
+
+/** Spanish-only pages: a single /es entry with no hreflang cluster. */
+export function createSpanishOnlySitemap(
+  paths: readonly PagePath[],
+  siteUrl = SITE_URL,
+): MetadataRoute.Sitemap {
+  const site = siteUrl.replace(/\/$/, '');
+  return paths.map((path) => ({ url: `${site}${getLocalizedPaths(path).es}` }));
+}

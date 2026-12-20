@@ -2,10 +2,12 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { createPageMetadata, getPageAlternates, localizedMetadata } from '../lib/seo.ts';
+import { CHAPTERS } from '../lib/radio/chapters.ts';
 import { verifyPageMetadata } from './seo-metadata-check.ts';
 import { verifyToolContent } from './tool-content-check.ts';
 
 const languages = ['en', 'es', 'de', 'it'];
+const chapterSlugs = new Set(CHAPTERS.filter((c) => c.slug !== 'morse').map((c) => c.slug));
 
 for (const locale of languages) {
   const alternates = getPageAlternates(locale, '/pinouts/btdac/');
@@ -64,6 +66,12 @@ function verifyBuild() {
     }
     assert.equal(canonical.length, 1, `${route}: exactly one canonical`);
     const url = new URL(canonical[0].href);
+    if (segments[0] === 'radio' && segments.length === 2 && chapterSlugs.has(segments[1])) {
+      assert.equal(url.pathname, `/es/${segments.join('/')}`, `${route}: canonical to /es`);
+      assert.equal(alternates.length, 0, `${route}: Spanish-only has no hreflang`);
+      if (locale !== 'es') assert.match(html, /name="robots" content="noindex/);
+      continue;
+    }
     assert.equal(url.pathname, route, `${route}: self canonical`);
     assert.equal(alternates.length, 5, `${route}: all languages plus x-default`);
     for (const language of [...languages, 'x-default']) {

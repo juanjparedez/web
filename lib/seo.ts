@@ -58,3 +58,18 @@ export function localizedMetadata(path: PagePath, metadata: Metadata = {}) {
     return { ...metadata, alternates: getPageAlternates(locale, path) };
   };
 }
+
+/** Spanish-only content: canonical points at /es, other locales stay reachable but out of the index. */
+export function createSpanishOnlyMetadata(
+  locale: string,
+  path: PagePath,
+  title: string,
+  description: string,
+): Metadata {
+  const base = createPageMetadata('es', path, title, description);
+  return {
+    ...base,
+    alternates: { canonical: getLocalizedPaths(path).es },
+    ...(locale === 'es' ? {} : { robots: { index: false, follow: true } }),
+  };
+}
